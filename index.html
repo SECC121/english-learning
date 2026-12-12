@@ -172,3 +172,242 @@ if(version)version.textContent='V1.5';
 render();
 })();
 </script>
+<script>
+(function(){
+const oldRender=render;
+const places=[
+['Costco','Costco超市'],
+['Walmart','沃尔玛'],
+['the hospital','医院'],
+['the shopping mall','商场'],
+['the movie theatre','电影院'],
+['the supermarket','超市'],
+['the pharmacy','药房'],
+['the bank','银行'],
+['the library','图书馆'],
+['the post office','邮局'],
+['the community centre','社区中心'],
+['the bus stop','公交车站'],
+['the train station','火车站'],
+['the subway station','地铁站'],
+['the washroom','洗手间'],
+['the church','教堂'],
+['the airport','机场'],
+['the coffee shop','咖啡店'],
+['the restaurant','餐馆'],
+['the park','公园'],
+['the school','学校'],
+['the police station','警察局'],
+['the walk-in clinic','免预约诊所'],
+['the dental clinic','牙科诊所'],
+['the swimming pool','游泳池'],
+['the recreation centre','康乐中心'],
+['the parking lot','停车场'],
+['the entrance','入口'],
+['the exit','出口'],
+['the seniors centre','长者活动中心']
+];
+
+const patterns1=[
+['Excuse me, how do I get to ','请问，怎么去','？'],
+['Where is ','','在哪里？'],
+['Can I walk to ','我可以步行去','吗？'],
+['Is it far from here to ','从这里到','远吗？'],
+['How long does it take to get to ','去','需要多长时间？'],
+['Which bus goes to ','哪路公交车去','？'],
+['Could you show me the way to ','您能告诉我去','的路吗？'],
+['Is this the right way to ','这是去','的正确路线吗？']
+];
+
+const patterns2=[
+['Does this bus go to ','这辆公交车去','吗？'],
+['Which bus should I take to get to ','去','应该坐哪路车？'],
+['How long does it take to get to ','去','需要多长时间？'],
+['Do I need to transfer to get to ','去','需要换乘吗？'],
+['Where should I get off for ','去','应该在哪里下车？'],
+['How much is the fare to ','去','的车费是多少？'],
+['Is this the right bus for ','这是去','的公交车吗？'],
+['Can I take a bus to ','我可以坐公交车去','吗？']
+];
+
+const extra1=[
+['Go straight ahead.','一直往前走。'],
+['Turn left.','向左转。'],
+['Turn right.','向右转。'],
+['Cross the street.','穿过马路。'],
+['Turn left at the traffic lights.','在红绿灯处左转。'],
+['It is on your left.','在您的左边。'],
+['It is on your right.','在您的右边。'],
+['It is next to the bank.','在银行旁边。'],
+['It is across from the library.','在图书馆对面。'],
+['It is around the corner.','就在拐角附近。'],
+['It is a five-minute walk.','步行五分钟。'],
+['It is not far from here.','离这里不远。'],
+['Keep walking for two blocks.','继续走两个街区。'],
+['Take the elevator upstairs.','乘电梯上楼。'],
+['You cannot miss it.','您很容易找到它。']
+];
+
+const extra2=[
+['When does the next bus leave?','下一班车什么时候出发？'],
+['Is there a senior discount?','有老人优惠吗？'],
+['How much is the senior fare?','老人票价是多少？'],
+['Can I pay with my PRESTO card?','可以用PRESTO卡付款吗？'],
+['Do I need to tap my card?','我需要刷卡吗？'],
+['Where do I transfer?','我在哪里换乘？'],
+['How long is the wait?','要等多久？'],
+['Is the bus running late?','公交车晚点了吗？'],
+['Is this the last bus?','这是最后一班车吗？'],
+['Did I miss my stop?','我坐过站了吗？'],
+['I think I am on the wrong bus.','我想我坐错车了。'],
+['Could you please tell me when to get off?','请您提醒我下车好吗？'],
+['Could you open the back door?','请打开后门好吗？'],
+['Is this seat taken?','这个座位有人吗？'],
+['Thank you for your help.','谢谢您的帮助。']
+];
+
+let pi=0,si=0,ei=0;
+let visible=true;
+
+function selectBox(arr,current,fn,p){
+let s=document.createElement('select');
+s.style.cssText='width:100%;font:inherit;padding:12px;margin:10px 0;border:1px solid #17685c;border-radius:10px';
+arr.forEach((t,i)=>{
+let o=document.createElement('option');
+o.value=i;
+o.textContent=t;
+s.append(o);
+});
+s.value=current;
+s.onchange=()=>fn(Number(s.value));
+p.append(s);
+}
+
+function norm(s){
+return s.toLowerCase()
+.replace(/[’‘]/g,"'")
+.replace(/[.,?!。？！]/g,'')
+.replace(/\s+/g,' ').trim();
+}
+
+function practice(en,cn,p){
+el('h2','✍️ 写作练习',p);
+el('p',cn,p);
+let t=document.createElement('textarea');
+t.rows=3;
+t.lang='en';
+t.spellcheck=false;
+t.setAttribute('autocorrect','off');
+t.setAttribute('autocapitalize','off');
+t.placeholder='请输入英文答案';
+t.style.cssText='width:100%;font:inherit;padding:15px;border:2px solid #17685c;border-radius:12px';
+p.append(t);
+let r=el('p','',p);
+r.style.cssText='font-size:25px;font-weight:bold';
+r.setAttribute('aria-live','polite');
+btn('检查答案',()=>{
+t.blur();
+if(!t.value.trim()){
+r.textContent='请先输入答案';
+return;
+}
+let ok=norm(t.value)===norm(en);
+r.textContent=ok?'✓ 回答正确！Very good!':'✗ 与参考答案不一致：'+en;
+r.className=ok?'good':'bad';
+},p).className='primary';
+btn('查看答案',()=>{
+r.textContent=en;
+r.className='muted';
+},p);
+btn('重新练习',()=>{
+t.value='';
+r.textContent='';
+},p);
+el('p','其他正确英文表达也可能成立。',p,'muted');
+}
+
+function expand(p){
+el('h2','🌍 生活拓展',p);
+let arr=lesson===0?extra1:extra2;
+el('h2','常用地点',p);
+places.forEach(([en,cn])=>{
+let b=el('div','',p);
+b.style.cssText='border-bottom:1px solid #ddd;padding:12px 0';
+el('div',en,b,'en');
+el('p',cn,b);
+audio(en,b,false);
+});
+el('h2','实用英语表达',p);
+arr.forEach(([en,cn])=>{
+let b=el('div','',p);
+b.style.cssText='border-bottom:1px solid #ddd;padding:12px 0';
+el('div',en,b,'en');
+el('p',cn,b);
+audio(en,b);
+});
+}
+
+function combine(p){
+el('h2','🔄 举一反三',p);
+el('p','学一句，会十句！',p,'good');
+let patterns=lesson===0?patterns1:patterns2;
+el('p','选择目的地：',p);
+selectBox(places.map(x=>x[1]),pi,i=>{
+pi=i;render();
+},p);
+el('p','选择句型：',p);
+selectBox(patterns.map(x=>x[1]+'……'+x[2]),si,i=>{
+si=i;render();
+},p);
+let place=places[pi];
+let pat=patterns[si];
+let en=pat[0]+place[0]+'?';
+let cn=pat[1]+place[1]+pat[2];
+el('p',cn,p);
+if(visible)el('p',en,p,'en');
+btn(visible?'隐藏英文':'显示英文',()=>{
+visible=!visible;
+render();
+},p);
+audio(en,p);
+btn('随机练习',()=>{
+pi=Math.floor(Math.random()*places.length);
+si=Math.floor(Math.random()*patterns.length);
+visible=false;
+render();
+},p);
+practice(en,cn,p);
+}
+
+render=function(){
+let current=tab;
+let extra=current===6||current===7;
+if(extra)tab=4;
+oldRender();
+tab=current;
+let nav=$('nav');
+let record=nav.lastElementChild;
+let a=btn('举一反三',()=>{
+visible=true;
+switchTab(6);
+},nav);
+nav.insertBefore(a,record);
+let b=btn('生活拓展',()=>{
+switchTab(7);
+},nav);
+nav.insertBefore(b,record);
+if(extra){
+record.classList.remove('active');
+(current===6?a:b).className='active';
+$('content').replaceChildren();
+let p=el('section','',$('content'));
+if(current===6)combine(p);
+else expand(p);
+}
+updateMic();
+};
+
+document.querySelector('header small').textContent='V1.6';
+render();
+})();
+</script>
