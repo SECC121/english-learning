@@ -32,3 +32,143 @@ el('p','网站视频文件：'+path+'。本地选择仅供预览；上传到 Git
 }
 function videoScene(p){let box=el('div','',p,'scene');el('h2','🎬 动画情景对话',box);let art=el('div','',box);art.innerHTML=`<svg viewBox="0 0 360 265" role="img" aria-label="两位动画人物进行英语对话"><rect width="360" height="265" rx="15" fill="#dceef4"/><rect x="12" y="12" width="336" height="35" rx="8" fill="#fff"/><text x="180" y="35" text-anchor="middle" font-size="16" fill="#17685c">${lesson===1?'BUS · Pickering GO':'Union GO · Directions'}</text><rect y="232" width="360" height="33" fill="#c7dedc"/>${sceneCharacter(92,0,'#e8bd9c','#e6e3df','#a74359',true)}${sceneCharacter(268,1,'#c99570','#594537','#285b79',false)}</svg>`;let sub=el('div','',box,'subtitle');let en=el('div','',sub,'en'),cn=el('div','',sub);let controls=el('div','',box);let speed=el('select','',controls);[['1','正常语速'],['0.7','慢速']].forEach(([v,t])=>{let o=el('option',t,speed);o.value=v});speed.setAttribute('aria-label','动画语速');let line=idx,show=true;function display(i){line=i;en.textContent=dialogue[i][0];cn.textContent=show?dialogue[i][1]:'';document.querySelectorAll('.actor').forEach(a=>a.classList.remove('talking'));}function play(i,all){if(micBusy()){setStatus('请先停止录音或识别。');return}stopPlayback();stopScene();let token=sceneToken;if(!window.speechSynthesis){setStatus('浏览器不支持朗读。');return}function next(j){if(token!==sceneToken||j>=dialogue.length||!box.isConnected)return;display(j);let u=new SpeechSynthesisUtterance(dialogue[j][0]);u.lang='en-CA';u.rate=Number(speed.value);let voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.lang==='en-CA')||voices.find(v=>v.lang==='en-US')||null;u.onstart=()=>{if(token===sceneToken&&box.isConnected)$('actor'+(j%2))?.classList.add('talking')};u.onend=()=>{if(token!==sceneToken)return;document.querySelectorAll('.talking').forEach(a=>a.classList.remove('talking'));if(all&&j+1<dialogue.length)setTimeout(()=>next(j+1),650)};u.onerror=e=>{if(token===sceneToken&&e.error!=='canceled'&&e.error!=='interrupted'){stopScene();setStatus('动画语音播放失败，请尝试逐句播放。')}};speechSynthesis.speak(u)}next(i)}btn('▶ 完整对话',()=>play(0,true),box);btn('▶ 当前句',()=>play(line,false),box);btn('⏹ 停止',stopScene,box);btn('← 上一句',()=>{stopScene();display(Math.max(0,line-1))},box);btn('下一句 →',()=>{stopScene();display(Math.min(dialogue.length-1,line+1))},box);let toggle=btn('隐藏中文',()=>{show=!show;cn.textContent=show?dialogue[line][1]:'';toggle.textContent=show?'隐藏中文':'显示中文'},box);el('p','人物嘴部随语音播放进行模拟动画，并非精准口型同步。下方保留原有逐句跟读、录音和回听。',box,'muted');display(line)}
 function switchTab(i){tab=i;idx=0;hidden=false;answers={};review=false;render()}function render(){document.querySelectorAll("video").forEach(v=>{v.pause();if(v.dataset.local)URL.revokeObjectURL(v.dataset.local);});stopScene();if(micBusy()){stopMic()}stopPlayback();if('speechSynthesis'in window)speechSynthesis.cancel();$('status').textContent='';let nav=$('nav');nav.replaceChildren();['学单词','学句子','情景对话','听力测试','学习记录'].forEach((t,i)=>{let b=btn(t,()=>switchTab(i),nav);if(tab===i)b.className='active'});let c=$('content');c.replaceChildren();let p=el('section','',c);if(tab<3){let label=el('label','识别语言：',p,'muted');let select=document.createElement('select');select.id='recognitionLang';select.style.fontSize='18px';[['en-US','英语（美国）'],['en-CA','英语（加拿大）']].forEach(([v,n])=>{let o=document.createElement('option');o.value=v;o.textContent=n;select.append(o)});select.value=window.preferredLang||'en-US';select.onchange=()=>window.preferredLang=select.value;label.append(select);let m=el('p','先听标准发音，再录音或跟读识别。录音仅保留本次网页会话。',p,'muted');m.id='micStatus';m.setAttribute('role','status');}if(tab<3){let arr=[words,sentences,dialogue][tab];let item=arr[idx];if(tab===2){realVideo(p);videoScene(p);}el('div',`${idx+1} / ${arr.length}`,p,'muted');el('div',(tab===2?(idx%2?'B: ':'A: '):'')+item[0],p,'en');el('p',hidden?'（中文已隐藏）':item[1],p);audio(item[0],p);if(tab===0){el('p',item[2],p,'en');audio(item[2],p)}btn(hidden?'显示中文':'隐藏中文',()=>{hidden=!hidden;render()},p);let key=tab+':'+idx;if(!saved.seen.includes(key)){saved.seen.push(key);save()}let q=el('div','',p);btn('← 上一个',()=>{idx--;hidden=false;render()},q).disabled=idx===0;btn('下一个 →',()=>{idx++;hidden=false;render()},q).disabled=idx===arr.length-1;}else if(tab===3){let ids=review?queue:qs.map((_,i)=>i);if(!ids.length){el('h2','暂无错题',p);return}let id=ids[idx],q=qs[id];el('h2',`听力题 ${idx+1} / ${ids.length}`,p);el('p','先听英语，选择正确的中文意思。',p);audio(q.en,p,false);q.opts.forEach((o,i)=>{let line=el('div','',p);let b=btn(o,()=>{answers[id]=i;if(i!==q.a&&!saved.wrong.includes(id))saved.wrong.push(id);if(i===q.a&&review)saved.wrong=saved.wrong.filter(x=>x!==id);if(!review)saved.best=Math.max(saved.best,Object.keys(answers).filter(k=>answers[k]===qs[k].a).length);save();render()},line);b.disabled=answers[id]!==undefined;if(answers[id]!==undefined&&i===q.a)b.className='primary'});if(answers[id]!==undefined){el('p',answers[id]===q.a?'✓ 回答正确！':'请记住绿色正确答案。',p,answers[id]===q.a?'good':'bad');el('p',q.en,p,'en');btn(idx===ids.length-1?'查看成绩':'下一题 →',()=>{if(idx===ids.length-1){let correct=ids.filter(k=>answers[k]===qs[k].a).length;tab=4;render();$('status').textContent=`本次成绩：${correct} / ${ids.length}`}else{idx++;render()}},p)}}else{el('h2','我的学习记录',p);el('p',`已浏览学习卡片：${saved.seen.length} / ${words.length+sentences.length+dialogue.length}`,p);el('p',`听力最高成绩：${saved.best} / ${qs.length}`,p);el('p',`待复习错题：${saved.wrong.length}`,p);btn('复习错题',()=>{queue=[...saved.wrong];tab=3;idx=0;answers={};review=true;render()},p).disabled=!saved.wrong.length;btn('重新练习听力',()=>switchTab(3),p);btn('清空学习记录',()=>{if(confirm('确定清空学习记录？')){saved={seen:[],wrong:[],best:0};save();render()}},p)}updateMic()}$("lessonSelect").onchange=e=>chooseLesson(Number(e.target.value));chooseLesson(0);</script></html>
+<script>
+(function(){
+const oldRender=render;
+const modes=['单词拼写','单词听写','句子填空','句子听写','中译英','写作错题本'];
+let mode=0,pos=0;
+function norm(s){
+return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,?!。？！]/g,'').replace(/\s+/g,' ').trim();
+}
+function questions(){
+let list=[];
+words.forEach(([en,cn],i)=>{
+list.push({id:'w'+i,type:0,q:cn,a:en});
+list.push({id:'d'+i,type:1,q:'请听单词并拼写',a:en});
+});
+sentences.forEach(([en,cn],i)=>{
+let parts=en.replace(/[?.!]$/,'').split(' ');
+let k=parts.reduce((best,v,j)=>v.length>parts[best].length?j:best,0);
+let answer=parts[k];
+parts[k]='____';
+list.push({id:'f'+i,type:2,q:parts.join(' ')+'\n'+cn,a:answer});
+list.push({id:'s'+i,type:3,q:'请听英语并写出完整句子',a:en});
+list.push({id:'t'+i,type:4,q:cn,a:en});
+});
+return list;
+}
+function records(){
+if(!saved.write)saved.write={correct:[],wrong:[]};
+return saved.write;
+}
+function writing(p){
+el('h2','✍️ 写作练习',p);
+el('p','请选择练习方式',p,'muted');
+let menu=el('div','',p);
+modes.forEach((name,i)=>{
+let b=btn(name,()=>{
+mode=i;pos=0;render();
+},menu);
+if(mode===i)b.className='active';
+});
+let r=records();
+let list=questions().filter(q=>mode===5?r.wrong.includes(q.id):q.type===mode);
+if(!list.length){
+el('p','暂无写作错题，继续努力！',p,'good');
+return;
+}
+pos=Math.min(pos,list.length-1);
+let q=list[pos];
+el('h2',`${pos+1} / ${list.length}`,p);
+let prompt=el('p',q.q,p,'en');
+prompt.style.whiteSpace='pre-line';
+if(q.type===1||q.type===3){
+btn('🔊 听发音',()=>speak(q.a),p);
+btn('🐢 慢速',()=>speak(q.a,.7),p);
+btn('🔁 听三遍',()=>speak(q.a,.8,3),p);
+}
+let input=document.createElement('textarea');
+input.rows=3;
+input.placeholder='请在这里输入英文答案';
+input.lang='en';
+input.spellcheck=false;
+input.setAttribute('autocorrect','off');
+input.setAttribute('autocapitalize','off');
+input.style.cssText='width:100%;font:inherit;padding:15px;border:2px solid #17685c;border-radius:12px;margin:12px 0';
+p.append(input);
+let result=el('p','',p);
+result.setAttribute('aria-live','polite');
+function check(){
+if(!input.value.trim()){
+result.textContent='请先输入英文答案。';
+return;
+}
+let ok=norm(input.value)===norm(q.a);
+if(ok){
+result.textContent='✓ 完全正确！太棒了！';
+result.className='good';
+if(!r.correct.includes(q.id))r.correct.push(q.id);
+r.wrong=r.wrong.filter(x=>x!==q.id);
+}else{
+result.textContent='参考答案：'+q.a;
+result.className='bad';
+if(!r.wrong.includes(q.id))r.wrong.push(q.id);
+}
+save();
+}
+btn('检查答案',check,p).className='primary';
+btn('查看参考答案',()=>{
+result.textContent=q.a;
+result.className='muted';
+},p);
+btn('重新写',()=>{
+input.value='';
+result.textContent='';
+input.focus();
+},p);
+btn('🔊 朗读答案',()=>speak(q.a,.8),p);
+let controls=el('div','',p);
+btn('← 上一题',()=>{
+pos--;render();
+},controls).disabled=pos===0;
+btn(pos===list.length-1?'完成练习':'下一题 →',()=>{
+if(pos===list.length-1){
+switchTab(4);
+}else{
+pos++;render();
+}
+},controls);
+el('p','自动检查以参考答案为准。其他正确英文表达可能需要人工判断。',p,'muted');
+}
+render=function(){
+let writingTab=tab===5;
+if(writingTab)tab=4;
+oldRender();
+if(writingTab)tab=5;
+let nav=$('nav');
+let recordButton=nav.lastElementChild;
+let b=btn('写作练习',()=>{
+mode=0;pos=0;switchTab(5);
+},nav);
+nav.insertBefore(b,recordButton);
+if(writingTab){
+recordButton.classList.remove('active');
+b.className='active';
+$('content').replaceChildren();
+writing(el('section','',$('content')));
+}else if(tab===4){
+let p=$('content').querySelector('section');
+let r=records();
+el('h2','✍️ 写作学习记录',p);
+el('p','已正确完成：'+r.correct.length+' / '+questions().length,p);
+el('p','待复习写作错题：'+r.wrong.length,p);
+btn('复习写作错题',()=>{
+mode=5;pos=0;switchTab(5);
+},p).disabled=!r.wrong.length;
+}
+};
+let version=document.querySelector('header small');
+if(version)version.textContent='V1.5';
+render();
+})();
+</script>
