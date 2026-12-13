@@ -2,12 +2,47 @@
 const words1=[['Excuse me','打扰一下','Excuse me, can you help me?'],['station','车站','Where is the station?'],['straight','直行','Go straight ahead.'],['left','左边','Turn left.'],['right','右边','Turn right.'],['near','附近','Is it near here?'],['far','远','Is it far from here?'],['walk','步行','Can I walk there?']];const sentences1=[['Excuse me, how do I get to Union GO Station?','请问，怎么去 Union GO 车站？'],['Go straight ahead.','一直往前走。'],['Turn left at the traffic lights.','在红绿灯处左转。'],['Is it far from here?','离这里远吗？'],['Can I walk there?','我可以走路去那里吗？'],['Thank you very much.','非常感谢。']];const dialogue1=[sentences1[0],['Go straight and turn left.','一直往前走，然后左转。'],sentences1[3],['No. It’s a five-minute walk.','不远，步行五分钟。'],sentences1[5],['You’re welcome.','不客气。']];const qs1=[{en:sentences1[0][0],cn:sentences1[0][1],opts:['请问，怎么去 Union GO 车站？','你住在哪里？','多少钱？'],a:0},{en:sentences1[1][0],cn:sentences1[1][1],opts:['右转。','一直往前走。','左转。'],a:1},{en:sentences1[3][0],cn:sentences1[3][1],opts:['开门了吗？','免费吗？','离这里远吗？'],a:2},{en:sentences1[4][0],cn:sentences1[4][1],opts:['我可以走路去那里吗？','我可以坐这里吗？','我能帮你吗？'],a:0}];const lessons=[{title:"第1课 · Asking for directions 问路",words:words1,sentences:sentences1,dialogue:dialogue1,qs:qs1},{title:"第2课 · Taking the bus 乘坐公交车",words:[["bus stop", "公交车站", "Where is the bus stop?"], ["route", "公交线路", "Which route should I take?"], ["fare", "车费", "How much is the fare?"], ["PRESTO card", "PRESTO 公交卡", "Can I pay with my PRESTO card?"], ["get on", "上车", "Where do I get on the bus?"], ["get off", "下车", "Where should I get off?"], ["transfer", "换乘", "Do I need to transfer?"], ["next bus", "下一班公交车", "When is the next bus?"]],sentences:[["Does this bus go to Pickering GO Station?", "这辆公交车去 Pickering GO 车站吗？"], ["When is the next bus?", "下一班公交车什么时候来？"], ["How much is the fare?", "车费多少钱？"], ["Can I pay with my PRESTO card?", "我可以用 PRESTO 卡付款吗？"], ["Do I need to transfer?", "我需要换乘吗？"], ["Could you please tell me when to get off?", "您能告诉我什么时候下车吗？"]],dialogue:[["Does this bus go to Pickering GO Station?", "这辆公交车去 Pickering GO 车站吗？"], ["Yes, it does.", "是的，这辆车去那里。"], ["Can I pay with my PRESTO card?", "我可以用 PRESTO 卡付款吗？"], ["Yes, just tap your card.", "可以，刷一下卡就行。"], ["Could you please tell me when to get off?", "您能告诉我什么时候下车吗？"], ["Sure. I will let you know.", "当然，我会告诉你的。"], ["Thank you for your help.", "谢谢您的帮助。"], ["You’re welcome.", "不客气。"]],qs:[{"en": "Does this bus go to Pickering GO Station?", "cn": "这辆公交车去 Pickering GO 车站吗？", "opts": ["这辆车去哪里修理？", "这辆公交车去 Pickering GO 车站吗？", "火车什么时候开？"], "a": 1}, {"en": "When is the next bus?", "cn": "下一班公交车什么时候来？", "opts": ["下一班公交车什么时候来？", "公交站在哪里？", "车费多少？"], "a": 0}, {"en": "How much is the fare?", "cn": "车费多少钱？", "opts": ["我需要换乘吗？", "我可以坐这里吗？", "车费多少钱？"], "a": 2}, {"en": "Can I pay with my PRESTO card?", "cn": "我可以用 PRESTO 卡付款吗？", "opts": ["我可以步行去吗？", "我可以用 PRESTO 卡付款吗？", "我需要买新卡吗？"], "a": 1}, {"en": "Do I need to transfer?", "cn": "我需要换乘吗？", "opts": ["我需要换乘吗？", "我要下车吗？", "这是最后一班车吗？"], "a": 0}, {"en": "Could you please tell me when to get off?", "cn": "您能告诉我什么时候下车吗？", "opts": ["请您说慢一点。", "请您帮我买票。", "您能告诉我什么时候下车吗？"], "a": 2}]},
 {"title":"第3课 · GO Transit 自动售票机购票","words":[["ticket machine","自动售票机","Where is the ticket machine?"],["language","语言","Choose your language."],["destination","目的地","Select your destination."],["one-way ticket","单程票","I need a one-way ticket."],["round-trip ticket","往返票","Do you sell round-trip tickets?"],["senior fare","老年优惠票价","Is there a senior fare?"],["quantity","数量","Check the quantity."],["confirm","确认","Confirm your selection."],["debit card","借记卡","Can I use my debit card?"],["cash","现金","Does it take cash?"],["receipt","收据","May I have a receipt?"],["slot","取票口、狭槽","Take your ticket from the slot."]],"sentences":[["Excuse me, where is the ticket machine?","请问，自动售票机在哪里？"],["Could you help me buy a ticket?","您能帮我买张票吗？"],["I'm going to Union Station.","我要去联合车站。"],["Can I buy a round-trip ticket here?","这里可以买往返票吗？"],["How do I get the senior fare?","怎样才能买老年优惠票？"],["Just one, please. Can I pay by card?","只要一张。可以用银行卡付款吗？"],["Where do I pick up my ticket?","我在哪里取票？"],["Does this machine take cash?","这台机器收现金吗？"],["Can I go back one step?","我能返回上一步吗？"],["My ticket didn't print.","我的车票没有打印出来。"]],"dialogue":[["Excuse me, where is the ticket machine?","请问，自动售票机在哪里？"],["It's right here. Select English to start.","就在这里。请选择英语开始。"],["Could you help me buy a ticket?","您能帮我买张票吗？"],["Of course. Where are you going?","当然可以。您要去哪里？"],["I'm going to Union Station.","我要去联合车站。"],["Select Union Station as your destination.","请选择联合车站作为目的地。"],["Can I buy a round-trip ticket here?","这里可以买往返票吗？"],["I only see a one-way option on this screen.","这个屏幕上我只看到单程选项。"],["How do I get the senior fare?","怎样才能买老年优惠票？"],["Select Senior, then choose the number of tickets.","选择老年乘客，再选购票数量。"],["Just one, please. Can I pay by card?","只要一张。可以用银行卡付款吗？"],["Yes. Check the details and select Card.","可以。请核对信息，然后选择银行卡。"],["Where do I pick up my ticket?","我在哪里取票？"],["In the slot below. Remember your receipt.","在下面的取票口。别忘了拿收据。"]],"qs":[{"en":"Excuse me, where is the ticket machine?","cn":"请问，自动售票机在哪里？","a":1,"opts":["您能帮我买张票吗？","请问，自动售票机在哪里？","我要去联合车站。"]},{"en":"I'm going to Union Station.","cn":"我要去联合车站。","a":2,"opts":["这里可以买往返票吗？","怎样才能买老年优惠票？","我要去联合车站。"]},{"en":"Can I buy a round-trip ticket here?","cn":"这里可以买往返票吗？","a":0,"opts":["这里可以买往返票吗？","怎样才能买老年优惠票？","只要一张。可以用银行卡付款吗？"]},{"en":"Does this machine take cash?","cn":"这台机器收现金吗？","a":2,"opts":["我能返回上一步吗？","我的车票没有打印出来。","这台机器收现金吗？"]},{"en":"My ticket didn't print.","cn":"我的车票没有打印出来。","a":1,"opts":["请问，自动售票机在哪里？","我的车票没有打印出来。","您能帮我买张票吗？"]}]}
 ,{"title":"第4课 · Ordering at McDonald's 麦当劳点餐","words":[["menu","菜单","May I see the menu?"],["order","点餐","I'd like to order."],["Big Mac","巨无霸汉堡","I'd like a Big Mac."],["fries","薯条","Small fries, please."],["combo","套餐","I'd like a combo."],["coffee","咖啡","A medium coffee, please."],["cream","奶油","One cream, please."],["sugar","糖","No sugar, please."],["medium","中号","A medium Coke, please."],["for here","堂食","For here, please."],["to go","外带","To go, please."],["receipt","收据","Could I have a receipt?"],["kiosk","自助点餐机","Can I order at the kiosk?"],["server","餐饮服务员","Could you ask the server for help?"],["total","总价","What's the total?"],["debit card","借记卡","Can I pay by debit?"]],"sentences":[["I'd like a Big Mac, please.","我想要一个巨无霸汉堡。"],["Can I get a medium coffee?","我可以要一杯中杯咖啡吗？"],["Would you like a combo?","您想要套餐吗？"],["No sugar, please.","请不要加糖。"],["For here or to go?","堂食还是外带？"],["For here, please.","请在这里吃。"],["Anything else?","还需要别的吗？"],["That's all, thank you.","就这些，谢谢。"],["How much is it?","多少钱？"],["Can I pay by debit?","我可以用借记卡付款吗？"],["Could I have a receipt?","能给我一张收据吗？"],["Could you help me use the kiosk?","您能帮我使用自助点餐机吗？"],["Could you please speak more slowly?","您能说慢一点吗？"]],"dialogue":[["Hi! What can I get for you?","您好！您想要点什么？"],["I'd like a Big Mac, please.","我想要一个巨无霸汉堡。"],["Would you like a combo?","您想要套餐吗？"],["No, just the burger and a medium coffee, please.","不用，只要汉堡和一杯中杯咖啡。"],["Any cream or sugar?","需要奶油或糖吗？"],["One cream and no sugar, please.","请加一份奶油，不加糖。"],["For here or to go?","堂食还是外带？"],["For here, please.","请在这里吃。"],["Anything else?","还需要别的吗？"],["That's all, thank you.","就这些，谢谢。"],["That comes to twelve dollars, please.","一共十二元。（模拟价格）"],["Can I pay by debit?","我可以用借记卡付款吗？"],["Sure. Just tap your card.","可以，请轻触刷卡。"],["Thank you!","谢谢！"]],"qs":[{"en":"I'd like a Big Mac, please.","cn":"我想要一个巨无霸汉堡。","opts":["我想要一个巨无霸汉堡。","请问洗手间在哪里？","我想买一张车票。"],"a":0},{"en":"Would you like a combo?","cn":"您想要套餐吗？","opts":["请问洗手间在哪里？","您想要套餐吗？","我想买一张车票。"],"a":1},{"en":"No sugar, please.","cn":"请不要加糖。","opts":["请问洗手间在哪里？","我想买一张车票。","请不要加糖。"],"a":2},{"en":"For here or to go?","cn":"堂食还是外带？","opts":["堂食还是外带？","请问洗手间在哪里？","我想买一张车票。"],"a":0},{"en":"Anything else?","cn":"还需要别的吗？","opts":["请问洗手间在哪里？","还需要别的吗？","我想买一张车票。"],"a":1},{"en":"That's all, thank you.","cn":"就这些，谢谢。","opts":["请问洗手间在哪里？","我想买一张车票。","就这些，谢谢。"],"a":2},{"en":"Can I pay by debit?","cn":"我可以用借记卡付款吗？","opts":["我可以用借记卡付款吗？","请问洗手间在哪里？","我想买一张车票。"],"a":0},{"en":"Could you help me use the kiosk?","cn":"您能帮我使用自助点餐机吗？","opts":["请问洗手间在哪里？","您能帮我使用自助点餐机吗？","我想买一张车票。"],"a":1}]}];let lesson=0,{words,sentences,dialogue,qs}=lessons[0];
-function explainWriting(actual,expected,box){
+
+const wordCoaching={
+station:['车站','/ˈsteɪʃən/','sta + tion','注意 sta 中有字母 a，-tion 通常读 /ʃən/，不要把听到的音直接写成 shun。','station（车站）与 situation（情况）不要混淆；bus station / train station。'],
+destination:['目的地','/ˌdɛstəˈneɪʃən/','des + ti + na + tion','注意中间的 na 和结尾 -tion。','destination 是目的地，station 是车站。'],
+receipt:['收据','/rɪˈsiːt/','re + ceipt','字母 p 不发音；注意 ei 的顺序。','receipt（收据）与 recipe（食谱）拼写相近，含义不同。'],
+straight:['直行','/streɪt/','str + aigh + t','aigh 在这里读 /eɪ/，gh 不发音。','straight（直的）与 street（街道）不同；go straight 一直走。'],
+right:['右边；正确','/raɪt/','r + igh + t','igh 读 /aɪ/，gh 不发音。','right 与 write（写）同音不同义；turn right 右转。'],
+fare:['车费','/fɛr/','f + are','fare 与 fair 同音，注意拼写。','bus fare 车费；fair 公平的。'],
+transfer:['换乘','/trænsˈfɜr/（动词）','trans + fer','注意 trans 中的 n 和 s。','transfer 换乘；get off 下车。'],
+ticket:['车票','/ˈtɪkɪt/','tick + et','注意 ck 组合和末尾 et。','ticket 是票，receipt 是付款收据。'],
+quantity:['数量','/ˈkwɑntəti/','quan + ti + ty','qu 在这里读 /kw/，注意两个 t 的位置。','quantity 数量；quality 质量。'],
+medium:['中号','/ˈmiːdiəm/','me + di + um','注意结尾 -ium，不是 -iam。','small 小号、medium 中号、large 大号。'],
+coffee:['咖啡','/ˈkɔfi/','co + ff + ee','注意双 f 和双 e。','coffee 咖啡；tea 茶。'],
+sugar:['糖','/ˈʃʊɡər/','su + gar','开头 s 在这里读 /ʃ/，但仍写 s。','sugar 糖；cream 奶油。'],
+cream:['奶油','/kriːm/','cr + ea + m','ea 在此读 /iː/。','one cream 一份奶油；no sugar 不加糖。'],
+kiosk:['自助服务机','/ˈkiːɑsk/','ki + osk','注意 i 后面是 o，结尾是 sk。','ticket kiosk 售票机；ordering kiosk 点餐机。'],
+get:['到达；获得','/ɡɛt/','g + e + t','末尾 t 不能漏写。','get to 到达；get on 上车；get off 下车。'],
+walk:['步行','/wɔk/','w + al + k','字母 l 通常不发音，但拼写时不能漏。','walk 步行；work 工作。'],
+language:['语言','/ˈlæŋɡwɪdʒ/','lan + guage','注意 gu 和结尾 age 的拼写。','language 语言；English 英语。'],
+senior:['老年人；年长的','/ˈsiːnjər/','sen + ior','注意结尾 -ior，不是 -er。','senior fare 老年票价；adult fare 成人票价。'],
+confirm:['确认','/kənˈfɜrm/','con + firm','注意第二部分 firm。','confirm 确认；cancel 取消。'],
+debit:['借记','/ˈdɛbɪt/','de + bit','注意中间 b，不要写成 debt。','debit card 借记卡；credit card 信用卡。'],
+fries:['薯条','/fraɪz/','fr + ies','fry 变复数时 y 改为 ies。','fries 薯条；fried 油炸的。'],
+order:['点餐；订单','/ˈɔrdər/','or + der','注意两个 r 的位置。','order 点餐；menu 菜单。'],
+server:['餐饮服务员','/ˈsɜrvər/','serve + r','serve 加 r 构成 server。','server 餐饮服务员；clerk 店员或办事员。'],
+excuse:['原谅；打扰','/ɪkˈskjuːz/','ex + cuse','注意 ex 后还有 c。','Excuse me 用于引起注意；Sorry 常用于道歉。']
+};
+function letterChanges(x,y){
+ let d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=0;j<=y.length;j++)d[0][j]=j;
+ for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));
+ let i=x.length,j=y.length,missing=[],added=[],changed=[];
+ while(i||j){if(i&&j&&x[i-1]===y[j-1]){i--;j--;}else if(j&&d[i][j]===d[i][j-1]+1){missing.unshift(y[--j]);}else if(i&&d[i][j]===d[i-1][j]+1){added.unshift(x[--i]);}else{changed.unshift(x[i-1]+' → '+y[j-1]);i--;j--;}}
+ return [missing.length?'漏写字母 '+missing.join('、'):'',added.length?'多写字母 '+added.join('、'):'',changed.length?'字母写错：'+changed.join('；'):''].filter(Boolean).join('；');
+}
+
+function explainWriting(actual,expected,box,context=expected,strict=false){
  box.replaceChildren();
  const clean=x=>x.replace(/[’‘]/g,"'").trim();
  const tokens=x=>clean(x).match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g)||[];
  const A=tokens(actual),B=tokens(expected),a=A.map(x=>x.toLowerCase()),b=B.map(x=>x.toLowerCase());
- const notes=[];
+ const notes=[], coaching=new Set();
  function dist(x,y){let d=Array.from({length:x.length+1},(_,i)=>[i]);for(let j=0;j<=y.length;j++)d[0][j]=j;for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));return d[x.length][y.length]}
  const same=a.join(' ')===b.join(' ');
  if(!same&&a.length===b.length&&[...a].sort().join(' ') === [...b].sort().join(' ')){notes.push('语序：单词基本齐全，但排列顺序与参考答案不同。请按正确句子的顺序重写。')}
@@ -16,7 +51,7 @@ function explainWriting(actual,expected,box){
  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
  let i=a.length,j=b.length,edits=[];
  while(i||j){if(i&&j&&a[i-1]===b[j-1]){if(A[i-1]!==B[j-1])edits.push('大小写：'+A[i-1]+' → '+B[j-1]+'。');i--;j--;}
- else if(i&&j&&d[i][j]===d[i-1][j-1]+1){let x=a[i-1],y=b[j-1];let k=dist(x,y);let spelling=k===1&&Math.max(x.length,y.length)>=3;let tip='请记住正确拼写。';if(spelling&&y.length===x.length+1){let z=[...y].findIndex((_,n)=>y.slice(0,n)+y.slice(n+1)===x);if(z>=0)tip='少写了字母 '+y[z]+'。'}if(spelling&&x.length===y.length+1){let z=[...x].findIndex((_,n)=>x.slice(0,n)+x.slice(n+1)===y);if(z>=0)tip='多写了字母 '+x[z]+'。'}edits.push((spelling?'可能的拼写错误：':'用词差异：')+A[i-1]+' → '+B[j-1]+'。'+(spelling?tip:'请结合句意对照参考答案，其他表达也可能正确。'));i--;j--;}
+ else if(i&&j&&d[i][j]===d[i-1][j-1]+1){let x=a[i-1],y=b[j-1];let k=dist(x,y);let spelling=(strict&&a.length===1&&b.length===1)||(k===1&&Math.max(x.length,y.length)>=3)||(k<=Math.max(2,Math.floor(y.length/4))&&y.length>=5&&x[0]===y[0]&&!wordCoaching[x]);if(spelling){edits.push('拼写错误：'+A[i-1]+' → '+B[j-1]+'。'+letterChanges(x,y)+'。');coaching.add(y);}else{edits.push('用词差异：'+A[i-1]+' → '+B[j-1]+'。请结合句意比较；不同表达不一定错误。');if(wordCoaching[y])coaching.add(y);}i--;j--;}
  else if(j&&d[i][j]===d[i][j-1]+1){edits.push('参考答案中的遗漏词：'+B[j-1]+'。请注意完整表达。');j--;}
  else{edits.push('参考答案中没有这个词：'+A[i-1]+'。请检查是否需要。');i--;}}
  notes.push(...edits.reverse());}
@@ -26,9 +61,11 @@ function explainWriting(actual,expected,box){
  if(/Excuse me,/i.test(expected)&&/excuse me(?!\s*,)/i.test(actual))notes.push('Excuse me 用于引起对方注意，接着说问题时通常加逗号。');
  let tips=[[/how do i get to/i,'How do I get to…? = 怎样去……？get to 表示到达，to 后接地点。'],[/does this bus go to/i,'Does this bus go to…? 用 Does 提问，后面的动词用原形 go。'],[/can i (pay|use)/i,'Can I + 动词原形…? 用来询问是否可以做某事。'],[/could you/i,'Could you + 动词原形…? 用来礼貌地请求帮助。'],[/would you like/i,'Would you like…? 用来礼貌地询问对方想要什么。'],[/i['’]d like/i,"I'd like = I would like，表示我想要，比 I want 更委婉。"],[/how much/i,'How much…? 用来询问价格或不可数事物的数量。'],[/for here|to go/i,'For here 表示堂食，to go 表示外带。'],[/where (is|do|can|should)/i,'Where 用来询问地点，注意疑问句的词序。'],[/do i need to/i,'Do I need to + 动词原形？表示我是否需要做某事。'],[/when to get off/i,'get off 表示下车，when to get off 表示什么时候下车。']];
  if(notes.length){el('h3',same?'✍️ 书写规范提醒':'📝 错题讲解',box);el('p','你的答案：'+actual,box);el('p','参考答案：'+expected,box,'good');notes.forEach(n=>el('p','• '+n,box));}
- let matched=tips.filter(([re])=>re.test(expected));if(matched.length){el('h3','句型与知识点',box);matched.forEach(([,tip])=>el('p',tip,box));}
+ for(const word of coaching){const info=wordCoaching[word];if(info){el('h3','易错点与记忆方法 · '+word,box);el('p',word+' '+info[1]+' — '+info[0],box,'en');el('p','分段记忆：'+info[2],box);el('p','容易出错：'+info[3],box);el('p','易混辨析：'+info[4],box);btn('🔊 听单词',()=>speak(word,.7),box);}else{el('p','拼写巩固：仔细观察 '+word+' 的字母顺序，听发音后遮住答案再写。',box);btn('🔊 听单词',()=>speak(word,.7),box);}}
+ if(context!==expected){el('h3','放回原句理解',box);el('p',context,box,'en');btn('🔊 听完整句子',()=>speak(context,.8),box);}
+ let matched=tips.filter(([re])=>re.test(context));if(matched.length){el('h3','句型与知识点',box);matched.forEach(([,tip])=>el('p',tip,box));}
  if(notes.length){el('p',same?'句子内容正确，请注意书写规范。':'建议：先朗读参考答案，再隐藏答案重新写一遍。',box,'muted');}
- if(!same)el('p','本讲解基于参考答案对照，并非完整AI语法判断；其他正确表达可能成立。',box,'muted');
+ if(!same&&!strict)el('p','句子按参考答案对照；其他正确表达也可能成立。',box,'muted');
 }
 
 function storageKey(){return lesson===0?"seniorEnglishV1":"seniorEnglishLesson"+(lesson+1)}function loadProgress(){let v={seen:[],wrong:[],best:0};try{v={...v,...JSON.parse(localStorage.getItem(storageKey())||"{}")}}catch(e){}return v}function chooseLesson(i){if(micBusy()){setStatus("请先结束录音或识别，再切换课程。");$("lessonSelect").value=lesson;return}lesson=i;({words,sentences,dialogue,qs}=lessons[i]);saved=loadProgress();$("lessonTitle").textContent=lessons[i].title;$("lessonSelect").value=i;switchTab(0)};let tab=0,idx=0,hidden=false,answers={},review=false,queue=[];let saved={seen:[],wrong:[],best:0};try{saved={...saved,...JSON.parse(localStorage.getItem('seniorEnglishV1')||'{}')}}catch(e){}const $=id=>document.getElementById(id);function save(){try{localStorage.setItem(storageKey(),JSON.stringify(saved))}catch(e){$('status').textContent='浏览器不允许保存记录。'}}function speak(t,rate=1,n=1){stopScene();if(micBusy()){setStatus("请先结束录音或语音识别。");return}stopPlayback();if(!('speechSynthesis'in window)){$('status').textContent='此浏览器不支持朗读，请使用 Chrome 或 Edge。';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=rate;let v=speechSynthesis.getVoices();u.voice=v.find(x=>x.lang==='en-CA')||v.find(x=>x.lang==='en-US')||null;u.onerror=e=>{$('status').textContent='语音播放失败，请检查浏览器和声音设置。'};u.onend=()=>{if(n>1)speak(t,rate,n-1)};speechSynthesis.speak(u)}let recognition=null,recorder=null,stream=null,pending=false,recordUrl=null,recordTarget='',recordTimer=null,player=null,recordGeneration=0;
@@ -83,7 +120,7 @@ let parts=en.replace(/[?.!]$/,'').split(' ');
 let k=parts.reduce((best,v,j)=>v.length>parts[best].length?j:best,0);
 let answer=parts[k];
 parts[k]='____';
-list.push({id:'f'+i,type:2,q:parts.join(' ')+'\n'+cn,a:answer});
+list.push({id:'f'+i,type:2,q:parts.join(' ')+'\n'+cn,a:answer,context:en});
 list.push({id:'s'+i,type:3,q:'请听英语并写出完整句子',a:en});
 list.push({id:'t'+i,type:4,q:cn,a:en});
 });
@@ -148,7 +185,7 @@ result.textContent='请对照下方讲解，再试一次。';
 result.className='bad';
 if(!r.wrong.includes(q.id))r.wrong.push(q.id);
 }
-explainWriting(input.value,q.a,explanation);
+explainWriting(input.value,q.a,explanation,q.context||q.a,[0,1,2].includes(q.type));
 save();
 }
 btn('检查答案',check,p).className='primary';
@@ -510,7 +547,7 @@ else expand(p);
 updateMic();
 };
 
-document.querySelector('header small').textContent='V1.9';
+document.querySelector('header small').textContent='V2.0';
 render();
 })();
 </script>
