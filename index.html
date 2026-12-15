@@ -541,7 +541,7 @@ render();
 
 <script>
 (function(){
-  const version='V2.6';
+  const version='V2.7';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus');
   const current=new URL(location.href);
@@ -573,15 +573,15 @@ render();
 </script>
 
 <style>
-.listen-mode{background:#362224;color:white;padding:14px;border-radius:14px}
+.listen-mode{background:#17685c;color:white;padding:14px;border-radius:14px}
 .listen-mode h2{margin:0 0 12px;color:white}
 .listen-mode video{width:100%;aspect-ratio:16/9;background:#111;border-radius:10px;display:block}
 .listen-lines{max-height:360px;overflow:auto;margin-top:12px;overscroll-behavior:contain}
 .listen-mode .listen-line{display:block;width:100%;margin:0;padding:15px 10px;border:0;border-bottom:1px solid #ffffff30;border-radius:0;background:transparent;color:white;text-align:left}
 .listen-line .listen-en{display:block;color:#ffe16a;font-size:30px;font-weight:700;line-height:1.4}
 .listen-line .listen-cn{display:block;color:white;font-size:25px;line-height:1.5;margin-top:7px}
-.listen-mode .listen-line.selected{background:#754238;box-shadow:inset 4px 0 #ffe16a}
-.listen-mode .listen-note{font-size:17px;color:#fff1e4;line-height:1.5}
+.listen-mode .listen-line.selected{background:#0d4c43;box-shadow:inset 4px 0 #ffe16a}
+.listen-mode .listen-note{font-size:17px;color:#e5f5ee;line-height:1.5}
 .listen-mode button:not(.listen-line){font-size:19px;min-height:48px}
 @media(max-width:500px){.listen-line .listen-en{font-size:26px}.listen-line .listen-cn{font-size:22px}}
 </style>
@@ -622,8 +622,43 @@ function build(p){
  v.addEventListener('error',()=>message('视频暂时无法播放，请检查网络。'));
  paint(0,false);message(times.filter(Number.isFinite).length?'点击已校准的句子可定位播放。':'先观看视频；字幕时间尚未核对，需首次校准。');
 }
-render=function(){const listening=tab===9;if(listening)tab=4;previousRender();if(listening)tab=9;const nav=$('nav');const b=btn('每日听读',()=>switchTab(9),nav);if(listening){nav.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));b.className='active';$('content').replaceChildren();const p=el('section','',$('content'));if(lesson===0){build(p);}else{el('h2','每日听读',p);el('p','目前先试用第一课，其他课程暂未校准字幕。',p);btn('进入第一课',()=>{chooseLesson(0);switchTab(9);},p);}}};
-document.getElementById('appVersion').textContent='V2.6';
+
+function expandedListening(p){
+ const panel=el('div','',p,'listen-mode');
+ el('h2','实用句子 · 问路与指路',panel);
+ const groups=[
+ ['方向与动作',[
+ ['Go straight ahead.','一直往前走。'],['Turn left.','向左转。'],['Turn right.','向右转。'],['Go back the way you came.','沿原路返回。'],['Cross the street.','穿过马路。'],['Turn left at the traffic lights.','在红绿灯处左转。'],['Turn right at the next intersection.','在下一个路口右转。'],['Keep walking for two blocks.','继续走两个街区。'],['Go straight for one block, then turn right.','直走一个街区，然后右转。'],['Take the second left.','在第二个路口左转。']]],
+ ['位置与距离',[
+ ['It’s on your left.','它在您的左边。'],['It’s on your right.','它在您的右边。'],['It’s next to the bank.','它在银行旁边。'],['It’s across from the library.','它在图书馆对面。'],['It’s between the bank and the pharmacy.','它在银行和药房之间。'],['It’s around the corner.','就在拐角附近。'],['It’s just past the supermarket.','就在超市过去一点的地方。'],['It’s a five-minute walk.','步行五分钟。'],['It’s not far from here.','离这里不远。']]],
+ ['寻找附近的地方',[
+ ['What’s nearby?','附近有什么？'],['Is there a bus stop near here?','这附近有公交车站吗？'],['Is there a pharmacy nearby?','附近有药房吗？'],['Where is the nearest supermarket?','最近的超市在哪里？'],['Where is the nearest washroom?','最近的洗手间在哪里？'],['Is there a coffee shop around here?','这附近有咖啡店吗？'],['How do I get to the hospital?','怎样去医院？'],['Where can I find a bank?','我在哪里能找到银行？']]],
+ ['确认路线与求助',[
+ ['Is this the right way to Union GO Station?','这是去 Union GO 车站的正确路线吗？'],['How far is it from here?','离这里有多远？'],['How long does it take to walk there?','走路去那里需要多长时间？'],['Can I walk there?','我可以走路去那里吗？'],['Could you show me on the map?','您能在地图上指给我看吗？'],['Could you please say that again?','您能再说一遍吗？'],['Could you speak more slowly, please?','请您说慢一点好吗？'],['Thank you for your help.','谢谢您的帮助。']]]
+ ];
+ const controls=el('div','',panel);
+ const category=document.createElement('select');category.style.cssText='font:inherit;width:100%;padding:10px;border-radius:8px;margin-bottom:10px';groups.forEach((g,i)=>{const o=document.createElement('option');o.value=i;o.textContent=g[0];category.append(o);});controls.append(category);
+ let group=0,index=0,show=true,rate=1,continuous=false,token=0;
+ const list=el('div','',panel,'listen-lines'),practice=el('div','',panel),notice=el('p','',panel,'listen-note');let rows=[];
+ function stop(){continuous=false;token++;if('speechSynthesis'in window)speechSynthesis.cancel();}
+ function paint(scroll){rows.forEach((b,j)=>{b.classList.toggle('selected',j===index);b.setAttribute('aria-current',j===index?'true':'false');});if(scroll&&rows[index])list.scrollTop+=rows[index].getBoundingClientRect().top-list.getBoundingClientRect().top;}
+ function play(repeat=1,all=false){stop();if(micBusy()){notice.textContent='请先结束录音或识别。';return;}if(!('speechSynthesis'in window)){notice.textContent='此浏览器不支持合成朗读，请使用 Safari 或 Chrome。';return;}stopScene();stopPlayback();const id=token;continuous=all;let remaining=repeat;
+ function next(){if(id!==token||!panel.isConnected||micBusy())return;paint(true);const u=new SpeechSynthesisUtterance(groups[group][1][index][0]);u.lang='en-CA';u.rate=rate;const voices=speechSynthesis.getVoices();u.voice=voices.find(x=>x.lang==='en-CA')||voices.find(x=>x.lang==='en-US')||null;
+ u.onend=()=>{if(id!==token||!panel.isConnected)return;if(--remaining>0){next();return;}if(continuous&&index+1<rows.length){index++;remaining=1;next();}else continuous=false;};u.onerror=()=>{if(id===token){continuous=false;notice.textContent='朗读未完成，请检查浏览器语音支持。';}};speechSynthesis.speak(u);}
+ notice.textContent='';next();
+ }
+ function draw(){stop();practice.replaceChildren();list.replaceChildren();rows=[];groups[group][1].forEach((pair,i)=>{const b=document.createElement('button');b.type='button';b.className='listen-line';el('span',pair[0],b,'listen-en');const cn=el('span',pair[1],b,'listen-cn');cn.style.display=show?'block':'none';b.onclick=()=>{index=i;practice.replaceChildren();play();};list.append(b);rows.push(b);});paint(false);}
+ category.onchange=()=>{group=Number(category.value);index=0;draw();};
+ btn('连续听读',()=>play(1,true),controls);btn('暂停朗读',stop,controls);
+ let speed=btn('正常语速',()=>{rate=rate===1?.75:rate===.75?.5:1;speed.textContent=rate===1?'正常语速':rate+'倍语速';},controls);
+ btn('本句听三遍',()=>play(3),controls);
+ let hide=btn('隐藏中文',()=>{show=!show;hide.textContent=show?'隐藏中文':'显示中文';list.querySelectorAll('.listen-cn').forEach(x=>x.style.display=show?'block':'none');},controls);
+ btn('跟读当前句',()=>{stop();practice.replaceChildren();audio(groups[group][1][index][0],practice);updateMic();},controls);
+ draw();notice.textContent='点击任意句子即可朗读；连续听读会逐句高亮。扩展句使用浏览器朗读，无需视频。';
+}
+
+render=function(){const listening=tab===9;if(listening)tab=4;previousRender();if(listening)tab=9;const nav=$('nav');const b=btn('每日听读',()=>switchTab(9),nav);if(listening){nav.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));b.className='active';$('content').replaceChildren();const p=el('section','',$('content'));if(lesson===0){const menu=el('div','',p);const area=el('div','',p);const a=btn('实用句子听读',()=>{stopPlayback();if('speechSynthesis'in window)speechSynthesis.cancel();if(micBusy())stopMic();area.replaceChildren();expandedListening(area);a.className='active';b2.className='';},menu);const b2=btn('真人视频听读',()=>{stopPlayback();if('speechSynthesis'in window)speechSynthesis.cancel();if(micBusy())stopMic();area.replaceChildren();build(area);b2.className='active';a.className='';},menu);a.className='active';expandedListening(area);}else{el('h2','每日听读',p);el('p','目前先试用第一课，其他课程暂未校准字幕。',p);btn('进入第一课',()=>{chooseLesson(0);switchTab(9);},p);}}};
+document.getElementById('appVersion').textContent='V2.7';
 render();
 })();
 </script>
