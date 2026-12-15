@@ -533,7 +533,7 @@ render();
 
 <script>
 (function(){
-  const version='V3.8';
+  const version='V3.9';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus');
   const current=new URL(location.href);
@@ -625,7 +625,7 @@ function expandedListening(p){
  const panel=el('div','',p,'listen-mode');
  el('h2','举一反三 · '+['问路与指路','乘坐公交车','自动售票机购票','麦当劳点餐','超市购物','乘飞机','看医生'][lesson],panel);
  const groups=listeningGroups(lesson);
- const count=groups.reduce((n,g)=>n+g[1].length,0); groups.unshift(['全部连续听读（'+count+'句）',groups.flatMap(g=>g[1])]);
+ const count=groups.reduce((n,g)=>n+g[1].length,0); el('p','共 '+groups.length+' 个学习主题 · '+count+' 句中英文对照',panel); groups.unshift(['全部连续听读（'+count+'句）',groups.flatMap(g=>g[1])]);
  const controls=el('div','',panel);
  const category=document.createElement('select');category.style.cssText='font:inherit;width:100%;padding:10px;border-radius:8px;margin-bottom:10px';groups.forEach((g,i)=>{const o=document.createElement('option');o.value=i;o.textContent=g[0];category.append(o);});controls.append(category);
  let group=0,index=0,show=true,rate=1,continuous=false,token=0;
@@ -649,7 +649,7 @@ function expandedListening(p){
 
 render=function(){const listening=tab===9;if(listening)tab=4;previousRender();if(listening)tab=9;const nav=$('nav');const b=btn('举一反三',()=>switchTab(9),nav);const record=Array.from(nav.children).find(x=>x.textContent==='学习记录');if(record)nav.insertBefore(b,record);if(listening){nav.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));b.className='active';$('content').replaceChildren();const p=el('section','',$('content'));expandedListening(p);}};
 integrateListening();
-document.getElementById('appVersion').textContent='V3.8';
+document.getElementById('appVersion').textContent='V3.9';
 render();
 })();
 </script>
