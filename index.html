@@ -590,14 +590,14 @@ render();
 
 <script>
 (function(){
-  const version='V5.2';
+  const version='V5.3';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus');
   const current=new URL(location.href);
   if(current.searchParams.has('refresh')){
     const n=Number(current.searchParams.get('course'));
     if(current.searchParams.has('course')&&Number.isInteger(n)&&n>=0&&n<lessons.length)chooseLesson(n);
-    status.textContent='课程已重新加载。当前版本 '+version;
+    window.addEventListener('DOMContentLoaded',()=>{status.textContent='课程已重新加载。当前版本 '+document.getElementById('appVersion').textContent;},{once:true});
   }
   button.addEventListener('click',async function(){
     if(typeof micBusy==='function'&&micBusy()){status.textContent='请先结束录音或识别，再检查更新。';return;}
