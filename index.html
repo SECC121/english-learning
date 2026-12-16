@@ -681,6 +681,13 @@ function integrateListening(){
 function expandedListening(p){
  const panel=el('div','',p,'listen-mode');
  el('h2','举一反三 · '+['问路与指路','乘坐公交车','自动售票机购票','麦当劳点餐','超市购物','乘飞机','看医生'][lesson],panel);
+ if(lesson===5){
+  const film=el('div','',panel,'scene');
+  el('h3','🎬 机场英语 · 第1–10句',film);
+  const clip=document.createElement('video');clip.controls=true;clip.playsInline=true;clip.preload='none';clip.src='./lesson6-1-10.mp4';clip.style.cssText='display:block;width:100%;max-width:430px;aspect-ratio:9/16;object-fit:contain;background:#11243f;border-radius:12px;margin:8px auto';clip.setAttribute('aria-label','第6课 举一反三 第1至10句视频');film.append(clip);
+  clip.addEventListener('play',()=>{if(micBusy()){clip.pause();setStatus('请先结束跟读或录音。');return;}stop();stopScene();if(player){player.pause();player=null;}document.querySelectorAll('video').forEach(v=>{if(v!==clip)v.pause();});});
+  clip.addEventListener('error',()=>{if(!film.querySelector('.videoNotice'))el('p','视频暂时无法播放，请刷新网页后重试。',film,'videoNotice muted');});
+ }
  const groups=listeningGroups(lesson);
  if(lesson===0){const help=groups.find(g=>g[0]==='出门问路与礼貌开场');if(help)help[1].unshift(['Excuse me, how do I get to Union GO Station?','请问，怎么去 Union GO 车站？'],['Could you please help me?','您能帮帮我吗？']);}const allPairs=groups.flatMap(g=>g[1]);const count=allPairs.length;el('p','共 '+groups.length+' 个学习主题 · '+count+' 句中英文对照',panel);groups.unshift(['全部连续听读（'+count+'句）',allPairs]);const demo=Array.from(new Map(allPairs.filter(pair=>ursulaClip(pair[0])).map(pair=>[pair[0],pair])).values());if(demo.length)groups.splice(1,0,['数字人示范（'+demo.length+'句）',demo]);
  const controls=el('div','',panel);
@@ -718,7 +725,7 @@ render=function(){const listening=tab===9;if(listening)tab=4;previousRender();if
 integrateListening();
 const renderBeforeSpeechReview=render;
 render=function(){const reviewTab=tab===10;if(reviewTab)tab=4;renderBeforeSpeechReview();if(reviewTab)tab=10;const nav=$('nav');const button=btn('跟读错词本',()=>switchTab(10),nav);if(reviewTab){nav.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));button.className='active';$('content').replaceChildren();speechReviewPanel(el('section','',$('content')));}};
-document.getElementById('appVersion').textContent='V5.2';
+document.getElementById('appVersion').textContent='V5.3';
 render();
 })();
 </script>
