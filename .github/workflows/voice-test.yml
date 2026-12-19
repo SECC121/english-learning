@@ -1,0 +1,30 @@
+name: English Voice Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  voice-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Edge TTS
+        run: pip install edge-tts
+
+      - name: Generate English Voice
+        run: |
+          edge-tts --voice en-US-AriaNeural --rate=-20% --text "Welcome to our English learning class. You are never too old to learn." --write-media voice-test.mp3
+
+      - name: Save Audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: English-Voice-Test
+          path: voice-test.mp3
