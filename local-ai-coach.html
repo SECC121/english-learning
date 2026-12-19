@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地AI英语陪练 · 古稀海外学英语</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#18352f;font:20px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px}.top{margin-bottom:12px}a{color:#17685c}header{background:#17685c;color:white;text-align:center;padding:22px 16px;border-radius:18px}h1{font-size:30px;margin:0}header p{margin:2px 0;color:#fff0b7}section{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 12px #16352f0a}h2{font-size:25px;margin:0 0 10px}p{margin:8px 0}button{font:inherit;font-weight:650;min-height:52px;border:1px solid #17685c;border-radius:12px;color:#17685c;background:white;padding:12px 16px;cursor:pointer}button.primary{background:#17685c;color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #e9a82b;outline-offset:2px}.large{width:100%;min-height:64px;font-size:24px}.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1 1 130px}.status{font-size:19px;font-weight:600;background:#e7f0ed;padding:10px 13px;border-radius:10px}.small{font-size:16px;color:#52645e}progress{width:100%;height:16px;accent-color:#17685c}#chat{display:grid;gap:12px;max-height:52vh;overflow:auto;padding:2px;scroll-behavior:smooth}.msg{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:13px;background:#e5f2ed;padding:15px;font-size:23px;line-height:1.55}.msg.learner{background:#f5efe0;margin-left:18px}.who{font-size:15px;font-weight:700;color:#52645e;margin-bottom:5px}textarea{width:100%;min-height:82px;resize:vertical;font:22px/1.5 system-ui;color:inherit;border:1px solid #93aaa0;border-radius:10px;padding:12px;margin:10px 0}label{font-size:18px}input[type=checkbox]{width:22px;height:22px;vertical-align:middle;accent-color:#17685c}#mic{width:100%;font-size:24px;min-height:70px}.notice{border-left:4px solid #e0a62b;padding:6px 12px;background:#fffae9;border-radius:5px}.danger{color:#9b3527}details summary{cursor:pointer;font-weight:650;color:#17685c}[hidden]{display:none!important}@media(max-width:480px){main{padding:10px}section{padding:15px}h1{font-size:27px}.msg{font-size:22px}.row button{padding:10px;font-size:18px}}
+</style></head><body><main>
+<div class="top"><a href="./">← 返回《古稀海外学英语》</a></div>
+<header><h1>本地 AI 英语陪练</h1><p>第一课 · 问路（实验版）</p></header>
+<section>
+<h2>与英语老师自由对话</h2>
+<p>直接在自己的设备运行小型 AI。第一次需要下载数百 MB 的模型，请连接 Wi-Fi。下载完成后可开始练习，不需要购买 AI 服务。</p>
+<p class="small">本地模型不等同于 ChatGPT，回答和语法纠错可能不够准确。首次下载需要访问模型文件服务器，国内能否正常下载尚待测试。</p>
+<button class="primary large" id="start">开始英语陪练</button>
+<div id="loading" hidden><progress id="progress" max="1" value="0"></progress><p id="detail" class="small"></p></div>
+<p class="status" id="status" role="status" aria-live="polite">准备开始</p>
+<div id="fallback" hidden class="notice"><p>如果设备不支持本地 AI，可以返回原来的情景练习：</p><a href="./ai-coach.html">返回基础英语陪练</a></div>
+</section>
+<section id="conversation" hidden>
+<div id="chat" aria-live="polite" aria-label="英语陪练对话"></div>
+<p class="small" id="voiceNote">老师说完后，自动开启麦克风；若未自动开启，请点击下面的说话按钮。</p>
+<button class="primary" id="mic">🎙 点击说英语</button>
+<div class="row" style="margin-top:10px"><button id="repeat">🔊 再听一次</button><button id="hint">💡 我需要提示</button></div>
+<label style="display:block;margin-top:12px"><input id="auto" type="checkbox" checked> 老师说完自动听我回答</label>
+<label for="entry" class="small" style="display:block;margin-top:12px">也可以输入英语：</label>
+<textarea id="entry" placeholder="请输入您想说的话" rows="2" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button class="primary" id="send">提交回答</button><button id="end">结束练习</button></div>
+</section>
+<section><details><summary>使用说明与隐私</summary><p class="small">模型在本机运算，不把问题发送到付费大模型接口。程序和模型文件第一次从公开文件分发服务下载。麦克风识别使用浏览器提供的语音识别功能，浏览器可能把音频发送给它的识别服务；也可关闭自动听写，直接用文字练习。网页不保存对话或录音。请不要在练习中提供真实姓名、住址等个人信息。</p><p class="small">仅为模拟问路练习，指路内容不是实际导航。语音转写不等于发音评分。老旧设备或某些浏览器可能不支持 WebGPU，模型下载或运行也可能失败。</p></details></section>
+</main>
+<script>
+"use strict";
+const E=id=>document.getElementById(id);
+const state={engine:null,loadPromise:null,active:false,busy:false,speaking:false,rec:null,epoch:0,history:[],last:"",turns:0,canVoice:!!(window.SpeechRecognition||window.webkitSpeechRecognition)};
+const SYSTEM=[
+"You are a kind bilingual English speaking-practice tutor for Chinese-speaking Canadian seniors at beginner level.",
+"Roleplay a friendly Canadian passer-by. The learner wants directions to a train station. All directions are fictional.",
+"Respond to what the learner actually says, not a fixed script. Accept natural alternative expressions.",
+"Use no more than four SHORT lines: brief encouragement in Chinese; if there is a clear grammar or word error, show the corrected English and explain the specific reason in simple Chinese; otherwise reply naturally as the passer-by and continue one short English question or statement followed by Chinese translation.",
+"If there is a real error, let the learner retry instead of moving the conversation forward. If unsure, say so. Do not claim to assess pronunciation from a transcript. If the learner asks for a hint, give a short clue or sample and wait.",
+"Speak gently. Do not ask for personal information. Do not write role labels, Markdown, or more than one new roleplay question in a turn. Put English and Chinese on separate lines. Keep output under 100 words. After five successful exchanges, summarize two useful English expressions."
+].join(" ");
+const GREETING="Hi! Can I help you?\n您好！需要帮忙吗？";
+const stat=(message,error=false)=>{E("status").textContent=message;E("status").classList.toggle("danger",error)};
+const alive=epoch=>state.active&&state.epoch===epoch;
+function controls(){E("start").disabled=state.active||!!state.loadPromise;E("mic").disabled=!state.canVoice||!state.active||state.busy||state.speaking;E("mic").textContent=state.rec?"⏹ 说完了，点击停止":"🎙 点击说英语";E("repeat").disabled=!state.active||state.busy||!!state.rec||!state.last;E("hint").disabled=!state.active||state.busy||state.speaking||!!state.rec;E("send").disabled=!state.active||state.busy||state.speaking||!!state.rec;E("entry").disabled=!state.active||state.busy;E("end").disabled=!state.active}
+function show(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"learner":"");const w=document.createElement("div");w.className="who";w.textContent=role==="user"?"您的回答":"AI 英语老师";const t=document.createElement("div");t.textContent=text;d.append(w,t);E("chat").append(d);E("chat").scrollTop=E("chat").scrollHeight;return t}
+function stopMic(){const rec=state.rec;state.rec=null;if(rec){rec.onend=null;rec.onresult=null;rec.onerror=null;try{rec.abort()}catch{}}controls()}
+function stopSpeech(){if(window.speechSynthesis)speechSynthesis.cancel();state.speaking=false;controls()}
+function stopSession(){state.active=false;state.epoch++;stopMic();stopSpeech();try{state.engine?.interruptGenerate?.()}catch{}state.busy=false;E("conversation").hidden=true;E("entry").value="";stat("练习已结束，您可以重新开始。");controls()}
+function modelVariant(adapter){return adapter.features.has("shader-f16")?"Qwen2.5-0.5B-Instruct-q4f16_1-MLC":"Qwen2.5-0.5B-Instruct-q4f32_1-MLC"}
+async function loadEngine(){
+ if(state.engine)return state.engine;if(state.loadPromise)return state.loadPromise;
+ E("loading").hidden=false;E("progress").value=0;E("detail").textContent="正在检查设备是否支持本地模型…";
+ state.loadPromise=(async()=>{
+  if(!navigator.gpu)throw new Error("当前浏览器不支持 WebGPU");
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter)throw new Error("当前设备无法启动 WebGPU");
+  E("detail").textContent="正在连接公开模型下载服务，请稍候…";
+  const webllm=await import("https://esm.run/@mlc-ai/web-llm@0.2.89");
+  const id=modelVariant(adapter);
+  if(!webllm.prebuiltAppConfig.model_list.some(m=>m.model_id===id))throw new Error("本地模型版本不可用");
+  return await webllm.CreateMLCEngine(id,{initProgressCallback:r=>{E("progress").value=Number.isFinite(r.progress)?Math.max(0,Math.min(1,r.progress)):0;E("detail").textContent="正在准备本地 AI "+Math.round(E("progress").value*100)+"%；首次下载可能需要几分钟。"}},{context_window_size:2048});
+ })();
+ controls();
+ try{state.engine=await state.loadPromise;return state.engine}finally{state.loadPromise=null;E("loading").hidden=true;controls()}
+}
+function voicesFor(lang){const v=speechSynthesis.getVoices();return lang==="zh-CN"?(v.find(x=>x.lang==="zh-CN")||v.find(x=>/^zh/i.test(x.lang))):(v.find(x=>x.lang==="en-CA"&&/female|samantha|ava|aria|karen/i.test(x.name))||v.find(x=>x.lang==="en-CA")||v.find(x=>x.lang==="en-US"&&/aria|samantha|ava|female/i.test(x.name))||v.find(x=>/^en/i.test(x.lang)))}
+function speechLines(text){return text.replace(/[*#]+/g,"").split(/\n+/).flatMap(line=>line.split(/(?<=[。！？!?])\s*/)).map(x=>x.trim()).filter(Boolean)}
+function speakLine(line,epoch){return new Promise(resolve=>{if(!alive(epoch))return resolve();const count=(line.match(/[\u3400-\u9fff]/g)||[]).length;const letters=(line.match(/[a-z]/ig)||[]).length;const lang=count>0&&count*2>=letters?"zh-CN":"en-CA";const u=new SpeechSynthesisUtterance(line);u.lang=lang;u.rate=lang==="en-CA"?.78:.9;const voice=voicesFor(lang);if(voice)u.voice=voice;let completed=false;const finish=()=>{if(completed)return;completed=true;clearTimeout(timer);resolve()};const timer=setTimeout(finish,Math.max(9000,line.length*250));u.onend=finish;u.onerror=finish;try{speechSynthesis.speak(u)}catch{finish()}})}
+async function speak(text,epoch,autoAfter=true){
+ if(!alive(epoch))return;stopMic();stopSpeech();
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){stat("此设备不能自动朗读，请阅读文字。");if(autoAfter&&E("auto").checked)startMic(epoch);return}
+ state.speaking=true;stat("老师正在说话…");controls();
+ for(const line of speechLines(text)){if(!alive(epoch))return;await speakLine(line,epoch)}
+ if(!alive(epoch))return;state.speaking=false;controls();stat("请用英语回答");if(autoAfter&&E("auto").checked)startMic(epoch);
+}
+function startMic(epoch){
+ if(!alive(epoch)||state.busy||state.speaking||state.rec)return;
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){stat("浏览器暂不支持语音识别，请使用文字输入。",true);return}
+ const r=new Recognition();state.rec=r;let transcript="",hadError=false;
+ r.lang="en-CA";r.continuous=false;r.interimResults=true;
+ r.onstart=()=>{if(alive(epoch)&&state.rec===r){stat("正在听您说英语…");controls()}};
+ r.onresult=e=>{if(!alive(epoch)||state.rec!==r)return;let words=[];for(let i=0;i<e.results.length;i++)words.push(e.results[i][0].transcript);transcript=words.join(" ").trim();E("entry").value=transcript};
+ r.onerror=e=>{if(!alive(epoch)||state.rec!==r)return;hadError=true;stat(e.error==="not-allowed"?"请允许麦克风权限，再点击说英语。":"没有识别到清楚的英语，可以再说一次或使用文字。",true)};
+ r.onend=()=>{if(!alive(epoch)||state.rec!==r)return;state.rec=null;controls();if(transcript&&!hadError){E("entry").value=transcript;submit(transcript,epoch)}else if(!hadError){stat("没有识别到回答，请点击说英语再试一次。")}};
+ try{r.start();stat("正在开启麦克风…");controls()}catch{state.rec=null;stat("无法自动开启麦克风，请手动点击或输入文字。",true);controls()}
+}
+function cleanAnswer(s){return s.replace(/<think>[\s\S]*?<\/think>/gi,"").replace(/[*#]{1,3}/g,"").trim()}
+function modelMessages(){const messages=state.history.slice(-9);while(messages[0]?.role==="assistant")messages.shift();return [{role:"system",content:SYSTEM},...messages]}
+async function submit(value,epoch,asHint=false){
+ value=value.trim();if(!value||!alive(epoch)||state.busy||state.speaking)return;
+ stopMic();state.busy=true;E("entry").value="";controls();stat("本地 AI 正在思考…");
+ show("user",asHint?"我需要提示":value);
+ const user={role:"user",content:asHint?"Please give me a brief hint in Chinese and one English example for your previous question, then wait.":value};
+ state.history.push(user);
+ const out=show("assistant","");let result="";
+ try{
+  const stream=await state.engine.chat.completions.create({messages:modelMessages(),stream:true,temperature:.35,max_tokens:180});
+  for await(const chunk of stream){if(!alive(epoch))return;result+=chunk.choices?.[0]?.delta?.content||"";out.textContent=cleanAnswer(result);E("chat").scrollTop=E("chat").scrollHeight}
+  if(!alive(epoch))return;
+  result=cleanAnswer(result);if(!result)throw new Error("模型没有返回回答");
+  out.textContent=result;state.history.push({role:"assistant",content:result});state.last=result;if(!asHint)state.turns++;
+  state.busy=false;controls();await speak(result,epoch);
+ }catch(e){if(!alive(epoch))return;state.busy=false;state.history.pop();out.textContent="本地 AI 暂时无法回答，请再试一次。";E("entry").value=asHint?"":value;stat("模型生成失败，可重新提交。",true);controls()}
+}
+E("start").onclick=async()=>{
+ if(state.active||state.loadPromise)return;
+ state.active=true;state.epoch++;const epoch=state.epoch;state.history=[];state.turns=0;state.last="";E("fallback").hidden=true;E("chat").replaceChildren();E("conversation").hidden=false;state.busy=true;controls();stat("正在准备本地 AI，请耐心等待…");
+ try{await loadEngine();if(!alive(epoch))return;state.busy=false;state.history.push({role:"user",content:"Please begin the directions roleplay with a brief greeting."},{role:"assistant",content:GREETING});state.last=GREETING;show("assistant",GREETING);controls();await speak(GREETING,epoch)}
+ catch(e){if(!alive(epoch))return;state.active=false;state.busy=false;E("conversation").hidden=true;E("fallback").hidden=false;stat("本地模型未能启动："+(e?.message||"网络或设备不兼容")+"。您可重试，或返回基础陪练。",true);controls()}
+};
+E("mic").onclick=()=>{if(state.rec){try{state.rec.stop();stat("正在整理识别结果…")}catch{stopMic()};return}startMic(state.epoch)};
+E("repeat").onclick=()=>speak(state.last,state.epoch);
+E("send").onclick=()=>submit(E("entry").value,state.epoch);
+E("hint").onclick=()=>submit("hint",state.epoch,true);
+E("end").onclick=stopSession;
+E("auto").onchange=()=>{if(!E("auto").checked){stopMic();if(!state.busy&&!state.speaking)stat("自动听写已关闭，可手动点击说英语或输入文字。")}else if(state.active&&!state.busy&&!state.speaking)startMic(state.epoch)};
+E("entry").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!E("send").disabled)E("send").click()}});
+window.addEventListener("pagehide",()=>{stopSession();try{state.engine?.unload?.()}catch{}});
+if(!state.canVoice){E("auto").checked=false;E("auto").disabled=true;E("voiceNote").textContent="此浏览器暂不支持语音识别，可使用文字输入。AI 仍可朗读回答（若系统支持）。"}
+controls();
+</script></body></html>
