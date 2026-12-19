@@ -1,0 +1,50 @@
+name: English Voice Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'English story'
+        required: true
+        type: string
+      speed:
+        description: 'Reading speed'
+        default: '-20%'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  generate-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Edge TTS
+        run: pip install edge-tts
+
+      - name: Generate audio and subtitles
+        env:
+          STORY: ${{ inputs.story }}
+          SPEED: ${{ inputs.speed }}
+        run: |
+          printf '%s' "$STORY" > story.txt
+          edge-tts \
+            --voice en-US-AriaNeural \
+            --rate="$SPEED" \
+            --file story.txt \
+            --write-media story.mp3 \
+            --write-subtitles story.srt
+
+      - name: Save audio and subtitles
+        uses: actions/upload-artifact@v4
+        with:
+          name: English-Story
+          path: |
+            story.mp3
+            story.srt
+            story.txt
