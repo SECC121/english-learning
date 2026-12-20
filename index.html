@@ -1413,6 +1413,8 @@ select.addEventListener('change',()=>{if(!course.hidden){updateCourseAI();histor
 window.addEventListener('popstate',()=>{const i=urlCourse();const ok=i===null?showHome(false):showCourse(i,false);if(!ok)history.replaceState(null,'',urlFor(lesson));});
 const previousRender=render;
 render=function(){
+ const showAICoachEntry=false; // Preserve the code for future use.
+ if(!showAICoachEntry){if(tab===13)tab=4;previousRender();$c('courseAI').hidden=true;return;}
  const aiActive=tab===13;
  if(aiActive)tab=4;
  try{previousRender();}finally{if(aiActive)tab=13;}
