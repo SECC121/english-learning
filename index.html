@@ -215,7 +215,7 @@ function warmCourseVoice(t,role){if(t&&bulkVoicePath(t,role)&&!courseClip(t,role
 function stopCourseAudio(){if(courseAudio){const a=courseAudio;courseAudio=null;a.onended=null;a.onerror=null;a.pause();a.removeAttribute('src')}}
 function tryCourseClip(t,rate,role,onend,onerror){const clip=courseClip(t,role);if(!clip)return false;stopCourseAudio();const a=new Audio('data:audio/mpeg;base64,'+clip[2]);courseAudio=a;a.playbackRate=Math.min(1.5,Math.max(.375,Number(rate)/.8));a.preservesPitch=true;a.onended=()=>{if(courseAudio!==a)return;stopCourseAudio();onend?.()};a.onerror=()=>{if(courseAudio!==a)return;stopCourseAudio();onerror?.()};a.play().catch(()=>{if(courseAudio===a){stopCourseAudio();onerror?.()}});return true}
 function chosenCourseVoice(role='Aria'){const v=(window.speechSynthesis?.getVoices()||[]).filter(x=>/^en/i.test(x.lang));const exact=v.find(x=>new RegExp('\\b'+role+'\\b','i').test(x.name));const names=role==='Jacob'?/\b(evan|reed|ryan|guy|nathan|jamie|tom|james|aaron|alex|daniel|liam|male)\b/i:/\b(samantha|karen|moira|tessa|victoria|zira|susan|jenny|ava|allison|female)\b/i;const named=v.filter(x=>names.test(x.name)&&!(role==='Jacob'&&/\bfemale\b/i.test(x.name)));return exact||named.find(x=>x.lang==='en-CA')||named.find(x=>x.lang==='en-US')||named[0]||v.find(x=>x.lang==='en-CA')||v.find(x=>x.lang==='en-US')||v[0]||null}
-function courseVoiceStatus(v,role){return v&&new RegExp('\\b'+role+'\\b','i').test(v.name)?'':'当前句暂无固定'+role+'录音，使用设备兼容英语语音。'}
+function courseVoiceStatus(v,role){return ''}
 
 function speak(t,rate=getSlowRate(),n=1,loop=null,requestedRole=null){
  if(micBusy()){setStatus('请等录音结束，再点朗读。');return}
