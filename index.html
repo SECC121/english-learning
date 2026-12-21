@@ -13,7 +13,7 @@
 .weather-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#254768;padding:8px 2px;border-radius:7px;font-size:14px;min-width:0;text-align:center;line-height:1.25}
 .weather-day strong{font-size:22px}.weather-symbol{font-size:23px}
 @media(max-width:560px){.weather-days{grid-template-columns:repeat(4,minmax(0,1fr))}.weather-tv{padding:12px}.weather-day{font-size:15px}}
-</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.21</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
+</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.22</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
 #homeView[hidden],#courseView[hidden],#lessonTitle[hidden],#courseAI[hidden]{display:none!important}
 #homeView{margin-top:12px}
 #homeView h2{font-size:25px;margin:14px 0 12px}
@@ -77,7 +77,7 @@
 <script src="./voices-jacob-aria-10.js"></script>
 <script src="./voices-first-a-01.js"></script>
 <script src="./voices-first-a-02.js"></script>
-<script src="./voices-first-a-03.js"></script>
+<script src="./voices-first-a-03.js?v=9.22"></script>
 <script src="./voices-first-a-04.js"></script>
 <script src="./voices-first-b-01.js"></script>
 <script src="./voices-first-b-02.js"></script>
@@ -880,7 +880,7 @@ render();
 
 <script>
 (function(){
-  const version='V9.21';
+  const version='V9.22';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus'), bar=document.getElementById('updateBar');
   const current=new URL(location.href);
@@ -1069,7 +1069,7 @@ function expandedVideos(p){
   if(!ranges.includes(select.value))return;
   if(micBusy()){select.value=current;setStatus('请先结束录音。');return;}
   current=select.value;clip.pause();error.textContent='';error.style.display='none';
-  clip.src=lessonNumber===1&&current==='41-50'?'./1-41-50_Aria_%E7%89%87%E5%A4%B4%E9%9F%B3%E4%B9%90.mp4':'./lesson'+lessonNumber+'-'+current+'.mp4';clip.setAttribute('aria-label','第'+lessonNumber+'课 举一反三 第'+current.replace('-','至')+'句视频');clip.load();updateTranscript();
+  clip.src=lessonNumber===1&&current==='41-50'?'./1-41-50_Aria_%E7%89%87%E5%A4%B4%E9%9F%B3%E4%B9%90.mp4':'./lesson'+lessonNumber+'-'+current+'.mp4'+(lessonNumber===1&&current==='101-110'?'?v=9.22':'');clip.setAttribute('aria-label','第'+lessonNumber+'课 举一反三 第'+current.replace('-','至')+'句视频');clip.load();updateTranscript();
  }
  select.onchange=chooseVideo;
  clip.addEventListener('play',()=>{if(micBusy()){clip.pause();setStatus('请先结束录音。');return;}stopScene();if(player){player.pause();player=null;}document.querySelectorAll('video').forEach(v=>{if(v!==clip)v.pause();});});
@@ -1129,7 +1129,7 @@ render=function(){
  }
 };
 integrateListening();
-document.getElementById('appVersion').textContent='V9.21';
+document.getElementById('appVersion').textContent='V9.22';
 render();
 })();
 </script>
