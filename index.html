@@ -13,7 +13,7 @@
 .weather-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#254768;padding:8px 2px;border-radius:7px;font-size:14px;min-width:0;text-align:center;line-height:1.25}
 .weather-day strong{font-size:22px}.weather-symbol{font-size:23px}
 @media(max-width:560px){.weather-days{grid-template-columns:repeat(4,minmax(0,1fr))}.weather-tv{padding:12px}.weather-day{font-size:15px}}
-</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.43</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
+</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.44</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
 #homeView[hidden],#courseView[hidden],#lessonTitle[hidden],#courseAI[hidden]{display:none!important}
 #homeView{margin-top:12px}
 #homeView h2{font-size:25px;margin:14px 0 12px}
@@ -899,7 +899,7 @@ render();
 
 <script>
 (function(){
-  const version='V9.43';
+  const version='V9.44';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus'), bar=document.getElementById('updateBar');
   const current=new URL(location.href);
@@ -1150,7 +1150,7 @@ render=function(){
  }
 };
 integrateListening();
-document.getElementById('appVersion').textContent='V9.43';
+document.getElementById('appVersion').textContent='V9.44';
 render();
 })();
 </script>
@@ -1535,7 +1535,29 @@ function touristStory(p){
  }
  btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,touristStoryData.map(r=>r.slice(0,2)),read);
 }
-window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory};
+const jointAccountStoryData=[["An elderly friend of mine went to the bank to open a joint account with her husband.","有位老年朋友到银行办理与丈夫的联名账户。",1.82,6.92],["She thought all she needed to do was sign a few papers.","本以为不过是签几个字的事，",8.13,11.66],["Little did she know how complicated it would become!","没想到竟一波三折！",12.8,16.02],["On her first visit, she was told that her husband had to come in and sign in person.","第一次去银行，被告知丈夫必须亲自到场签字。",17.17,22.54],["On their second visit, the couple invited me to go with them,","第二次，夫妻俩特意邀我一起去，",23.74,27.6],["saying that my English was a little better than theirs.","说我的英语比他们强些。",27.94,31.03],["In fact, it wasn't much better!","其实也强不到哪里去！",32.2,34.44],["After signing all the papers, we thought everything was finally taken care of.","好不容易把该签的字都签了，大家以为事情总算办妥了。",35.65,40.93],["Before long, she received an email from the bank","没过多久，她又收到银行邮件，",42.06,45.61],["saying that some documents were missing and that she needed to sign more papers.","说资料不全，需要补签，",45.61,50.58],["Otherwise, her account would be frozen.","否则将冻结账户。",51.76,54.45],["She had to go back to the bank again.","她只好再次跑银行。",55.61,57.9],["It turned out that the bank had not properly filed their documents!","经核查，原来问题出在银行，工作人员没有将资料妥善归档！",59.09,63.26],["Surely everything was fine this time, right?","这下总该没事了吧？",64.44,67.5],["But later, she received another letter from the bank.","谁知后来又收到银行来信，",68.65,72.05],["It said that the account had to be activated, or it would be frozen.","通知必须激活账户，否则账户将被冻结。",73.23,77.44],["Because she did not activate it in time,","由于没有及时办理，",78.59,81.13],["the account was finally frozen, after all that trouble!","折腾了这么久的联名账户，最终还是被冻结了！",81.43,85.06],["This experience taught us an important lesson.","这件事给海外老年朋友提了个醒。",86.26,89.27],["After completing the paperwork, make sure all the documents are in order","办完手续还要问清楚资料是否齐全，",90.45,95.36],["and ask if anything else needs to be done.","有没有后续事项需要办理。",95.36,98.05],["Above all, read and respond to letters and emails from the bank promptly.","尤其是银行发来的邮件和信件，一定要及时看懂、及时处理。",99.26,104.34],["For many seniors living abroad, limited English has caused countless embarrassing and frustrating experiences.","海外老年朋友因英语不好，经历的尴尬与挫败不计其数。",105.49,113.4],["Each one is a painful memory, but also a valuable lesson.","桩桩件件都是伤心事，也是实实在在的教训。",114.58,118.8],["We don't need to speak perfect English.","不求英语说得多流利，",119.99,122.3],["We just want to feel less embarrassed and more independent in our daily lives.","只求出门办事少一点尴尬，多一点自主。",123.5,128.44],["Don't you think we seniors living abroad still need to learn some English?","你说，我们这些海外老年朋友，是不是还得学点 ABC？",129.58,133.85]];
+function jointAccountStory(p){
+ el('h2','📖 小故事阅读',p);el('h3','The Frozen Joint Account',p,'story-title');el('p','联名账户被冻结',p,'en');el('p','英语小故事 · 原声朗读 · 中英文逐词滚动字幕',p,'story-rate');
+ const box=el('div','',p);box.style.cssText='margin:16px auto 20px;max-width:512px';
+ const video=el('video','',box);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster='./story-joint-account.jpg';video.src='./story-joint-account.mp4';video.setAttribute('aria-label','联名账户被冻结：逐词朗读视频');video.style.cssText='display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#103333;border-radius:14px';
+ const hint=el('p','',box,'muted');hint.setAttribute('role','status');
+ video.addEventListener('error',()=>{hint.textContent='视频暂时无法播放，请刷新网页后重试。'});
+ video.addEventListener('play',()=>{if(micBusy()){video.pause();setStatus('请先结束录音。');return}stopScene();cancelSpeech();document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()});if(player){player.pause();player=null}});
+ const controls=el('div','',p),audio=el('audio','',p);audio.hidden=true;audio.preload='metadata';audio.src='./story-joint-account.mp3';
+ let limit=null,seekTo=null;
+ function stop(){limit=null;seekTo=null;audio.pause();if(player===audio)player=null}
+ audio.addEventListener('loadedmetadata',()=>{if(seekTo!==null){audio.currentTime=seekTo;seekTo=null}});
+ audio.addEventListener('timeupdate',()=>{if(limit!==null&&seekTo===null&&audio.currentTime>=limit)stop()});
+ audio.addEventListener('ended',stop);audio.addEventListener('error',()=>{stop();hint.textContent='录音暂时无法播放，请检查网络后重试。'});
+ function read(start=0,end=jointAccountStoryData.length){
+  if(micBusy()){setStatus('请先结束录音。');return}stopScene(false);stopPlayback();cancelSpeech();hint.textContent='';
+  const row=jointAccountStoryData[start],last=jointAccountStoryData[end-1];limit=last[3]+.09;seekTo=Math.max(0,row[2]-.03);
+  if(audio.readyState>=1){try{audio.currentTime=seekTo;seekTo=null}catch(e){}}
+  player=audio;audio.play().catch(()=>{stop();hint.textContent='录音暂时无法播放，请再点一次。'});
+ }
+ btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,jointAccountStoryData.map(r=>r.slice(0,2)),read);
+}
+window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory,jointAccount:jointAccountStory};
 
 render();
 })();
@@ -2022,7 +2044,8 @@ render();
   {id:'ninth',course:8,title:'一句简单的英语，竟给我惹来了大麻烦！'},
   {id:'tourist',course:8,title:'海关惊魂记'},
   {id:'tenth',course:9,title:'一个STOP牌和一张200加元的罚单'},
-  {id:'pharmacy',course:10,title:'Refill？还是填表？'}
+  {id:'pharmacy',course:10,title:'Refill？还是填表？'},
+  {id:'jointAccount',course:11,title:'联名账户被冻结'}
  ];
  const selections={};const previous=render;
  render=function(){
