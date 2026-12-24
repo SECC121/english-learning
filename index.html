@@ -13,7 +13,7 @@
 .weather-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#254768;padding:8px 2px;border-radius:7px;font-size:14px;min-width:0;text-align:center;line-height:1.25}
 .weather-day strong{font-size:22px}.weather-symbol{font-size:23px}
 @media(max-width:560px){.weather-days{grid-template-columns:repeat(4,minmax(0,1fr))}.weather-tv{padding:12px}.weather-day{font-size:15px}}
-</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.42</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
+</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.43</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
 #homeView[hidden],#courseView[hidden],#lessonTitle[hidden],#courseAI[hidden]{display:none!important}
 #homeView{margin-top:12px}
 #homeView h2{font-size:25px;margin:14px 0 12px}
@@ -899,7 +899,7 @@ render();
 
 <script>
 (function(){
-  const version='V9.42';
+  const version='V9.43';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus'), bar=document.getElementById('updateBar');
   const current=new URL(location.href);
@@ -1150,7 +1150,7 @@ render=function(){
  }
 };
 integrateListening();
-document.getElementById('appVersion').textContent='V9.42';
+document.getElementById('appVersion').textContent='V9.43';
 render();
 })();
 </script>
@@ -1486,7 +1486,9 @@ el('div','朗读语速：0.72×',controls,'story-rate');
 storyLanguageToggle(p,controls);
 renderStoryParagraphs(p,rows,allRead);
 el('h2','阅读理解',p);
-const record=saved.storyReading||(saved.storyReading={answers:{}});
+let storyProgress=saved;if(lesson!==0){try{storyProgress=JSON.parse(localStorage.getItem('seniorEnglishV1')||'{}')}catch(e){storyProgress={}}}
+const record=storyProgress.storyReading||(storyProgress.storyReading={answers:{}});
+function saveStory(){if(lesson===0){saved.storyReading=record;save();return}try{const progress=JSON.parse(localStorage.getItem('seniorEnglishV1')||'{}');progress.storyReading=record;localStorage.setItem('seniorEnglishV1',JSON.stringify(progress))}catch(e){setStatus('浏览器不允许保存记录。')}}
 const area=el('div','',p,'story-quiz');
 function draw(){
  area.replaceChildren();
@@ -1495,35 +1497,46 @@ function draw(){
  el('p',(i+1)+'. '+q,card,'story-en');
  opts.forEach((opt,k)=>{
  const b=btn(String.fromCharCode(65+k)+'. '+opt,()=>{
- record.answers[i]=k;save();draw();speakAnswerFeedback(k===correct);
+ record.answers[i]=k;saveStory();draw();speakAnswerFeedback(k===correct);
  },card);
  if(record.answers[i]===k)b.className='active';
  });
  if(record.answers[i]!==undefined)el('p',record.answers[i]===correct?'👏 太棒了！回答正确！':'再试一次！',card,record.answers[i]===correct?'answer-celebration':'bad');
  });
  el('p','已答对 '+questions.filter((q,i)=>record.answers[i]===q[2]).length+' / '+questions.length+' 题',area,'muted');
- btn('重新练习',()=>{record.answers={};save();draw()},area);
+ btn('重新练习',()=>{record.answers={};saveStory();draw()},area);
 }
 draw();
 }
-render=function(){
- const pharmacyStoryRows=[["A few years ago, an elderly newcomer went to a pharmacy in Canada.","几年前，一位刚到加拿大的老人走进了药房。"],["She had brought her health card, her prescription and a little notebook.","她带了健康卡、处方和一个小本子。"],["The pharmacist handed her a bottle of medicine and explained the label.","药剂师递给她一个药瓶，并解释上面的用法。"],["She nodded politely, but the words were unfamiliar.","她礼貌地点着头，可那些英文单词对她很陌生。"],["The word refill caught her eye.","refill这个词引起了她的注意。"],["She thought the pharmacy was asking her to fill out another form.","她还以为药房叫她再填一张表。"],["She pulled out her notebook and pen.","她赶紧掏出小本子和笔。"],["\"Where is the form?\" she asked.","“表格在哪里？”她问道。"],["The pharmacist smiled and explained that a refill meant getting more medicine under the existing prescription, if authorized.","药剂师笑着解释，refill是指在原处方允许的情况下再次配药。"],["\"Oh! Not another form!\" she laughed.","“哦！原来不是再填一张表！”她笑了。"],["Then she asked the pharmacist to write the instructions down and read them with her.","接着，她请药剂师把用法写下来，和她一起核对。"],["She also learned to ask about the remaining refills.","她还学会了如何询问剩余的补配药次数。"],["Before leaving, she repeated what she had understood, and asked the pharmacist to confirm it.","离开前，她复述自己理解的内容，请药剂师确认。"],["That day she learned something more important than a new English word.","那一天，她懂得了一件比学会一个英文单词更重要的事。"],["At the pharmacy, it is better to ask one more question than to pretend to understand.","在药房，宁可多问一句，也不要不懂装懂。"]];
-const reading=(lesson===0||lesson===1||lesson===2||lesson===3||lesson===8||lesson===10)&&tab===12;
- if(reading)tab=4;
- previousRender();
- if(reading)tab=12;
- if(lesson!==0&&lesson!==1&&lesson!==2&&lesson!==3&&lesson!==8&&lesson!==10)return;
- const nav=$('nav'),b=btn('小故事阅读',()=>switchTab(12),nav);
- const record=Array.from(nav.children).find(x=>x.textContent==='学习记录');
- if(record)nav.insertBefore(b,record);
- if(reading){
- nav.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));b.className='active';
- $('content').replaceChildren();if(lesson===10){
-  const p=el('section','',$('content')),rows=pharmacyStoryRows;el('h2','📖 小故事阅读 · 第11课',p);el('h3','Refill or Fill Out a Form?',p,'story-title');el('p','Refill？还是填表？',p,'en');el('p','虚构的英语情景故事 · 英文朗读及中英文对照',p,'muted');
-  const controls=el('div','',p),read=fixedStoryReader(p,rows);btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,rows,read);
- }else (lesson===8?lesson9Story:lesson===3?lesson4Story:lesson===2?lesson3Story:lesson===1?lesson2Story:story)(el('section','',$('content')));
+const pharmacyStoryRows=[["A few years ago, an elderly newcomer went to a pharmacy in Canada.","几年前，一位刚到加拿大的老人走进了药房。"],["She had brought her health card, her prescription and a little notebook.","她带了健康卡、处方和一个小本子。"],["The pharmacist handed her a bottle of medicine and explained the label.","药剂师递给她一个药瓶，并解释上面的用法。"],["She nodded politely, but the words were unfamiliar.","她礼貌地点着头，可那些英文单词对她很陌生。"],["The word refill caught her eye.","refill这个词引起了她的注意。"],["She thought the pharmacy was asking her to fill out another form.","她还以为药房叫她再填一张表。"],["She pulled out her notebook and pen.","她赶紧掏出小本子和笔。"],["\"Where is the form?\" she asked.","“表格在哪里？”她问道。"],["The pharmacist smiled and explained that a refill meant getting more medicine under the existing prescription, if authorized.","药剂师笑着解释，refill是指在原处方允许的情况下再次配药。"],["\"Oh! Not another form!\" she laughed.","“哦！原来不是再填一张表！”她笑了。"],["Then she asked the pharmacist to write the instructions down and read them with her.","接着，她请药剂师把用法写下来，和她一起核对。"],["She also learned to ask about the remaining refills.","她还学会了如何询问剩余的补配药次数。"],["Before leaving, she repeated what she had understood, and asked the pharmacist to confirm it.","离开前，她复述自己理解的内容，请药剂师确认。"],["That day she learned something more important than a new English word.","那一天，她懂得了一件比学会一个英文单词更重要的事。"],["At the pharmacy, it is better to ask one more question than to pretend to understand.","在药房，宁可多问一句，也不要不懂装懂。"]];
+function pharmacyStory(p){
+ const rows=pharmacyStoryRows;el('h2','📖 小故事阅读 · 第11课',p);el('h3','Refill or Fill Out a Form?',p,'story-title');el('p','Refill？还是填表？',p,'en');el('p','虚构的英语情景故事 · 英文朗读及中英文对照',p,'muted');
+ const controls=el('div','',p),read=fixedStoryReader(p,rows);btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,rows,read);
+}
+const touristStoryData=[["Once, when I was going through customs, there was a very long line.","有一次过海关，队伍排得老长。",2.09,6.61],["Suddenly, there was a commotion.","突然，前面传来一阵骚动。",7.79,9.87],["Several police officers surrounded a man standing at the customs counter.","几名警察围住了一个正站在海关窗口前的男子。",11.08,15.75],["The man looked very nervous and kept saying loudly,","只见那男子神情紧张，不停地大声说：",16.97,20.43],["“I am a terrorist! A terrorist!”","“我是恐怖分子！恐怖分子！”",20.65,24.13],["Someone standing next to me told me that the man was saying he was a terrorist.","旁边一位懂英语的人告诉我，那男子说自己是恐怖分子。",25.37,30.15],["I thought to myself, “That doesn't make sense!","我心想：“不对呀！",31.41,34.34],["What kind of terrorist would openly admit that he was a terrorist?”","哪有恐怖分子主动承认自己是恐怖分子的呢？”",35.57,39.69],["About five or six minutes later, the misunderstanding was finally cleared up.","大约过了五六分钟，这场乌龙终于搞清楚了。",40.94,46.21],["After checking with the man, the customs officers realized that he was actually trying to say,","经过海关关员核实，原来那男子真正想说的是：",47.51,53.74],["“I am a tourist! A tourist!”","“我是游客！游客！”",54.09,57.33],["What a misunderstanding!","真是一场大乌龙！",58.57,60.17],["He was a tourist, not a terrorist!","他是游客，不是恐怖分子！",61.43,63.98],["That experience taught me an important lesson:","那次经历让我懂得了一个道理：",65.23,68.13],["English pronunciation really matters, especially when going through customs!","英语发音真的很重要，尤其是在过海关的时候！",68.47,73.59]];
+function touristStory(p){
+ el('h2','📖 小故事阅读',p);el('h3','A Scary Moment at Customs',p,'story-title');el('p','海关惊魂记',p,'en');el('p','我的亲身经历 · 原声朗读 · 中英文逐词滚动字幕',p,'story-rate');
+ const box=el('div','',p);box.style.cssText='margin:16px auto 20px;max-width:512px';
+ const video=el('video','',box);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster='./story-customs-tourist.jpg';video.src='./story-customs-tourist.mp4';video.setAttribute('aria-label','海关惊魂记：逐词朗读视频');video.style.cssText='display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#103333;border-radius:14px';
+ const hint=el('p','',box,'muted');hint.setAttribute('role','status');
+ video.addEventListener('error',()=>{hint.textContent='视频暂时无法播放，请刷新网页后重试。'});
+ video.addEventListener('play',()=>{if(micBusy()){video.pause();setStatus('请先结束录音。');return}stopScene();cancelSpeech();document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()});if(player){player.pause();player=null}});
+ const controls=el('div','',p),audio=el('audio','',p);audio.hidden=true;audio.preload='metadata';audio.src='./story-customs-tourist.mp3';
+ let limit=null,seekTo=null;
+ function stop(){limit=null;seekTo=null;audio.pause();if(player===audio)player=null}
+ audio.addEventListener('loadedmetadata',()=>{if(seekTo!==null){audio.currentTime=seekTo;seekTo=null}});
+ audio.addEventListener('timeupdate',()=>{if(limit!==null&&seekTo===null&&audio.currentTime>=limit)stop()});
+ audio.addEventListener('ended',stop);audio.addEventListener('error',()=>{stop();hint.textContent='录音暂时无法播放，请检查网络后重试。'});
+ function read(start=0,end=touristStoryData.length){
+  if(micBusy()){setStatus('请先结束录音。');return}stopScene(false);stopPlayback();cancelSpeech();hint.textContent='';
+  const row=touristStoryData[start],last=touristStoryData[end-1];limit=last[3]+.09;seekTo=Math.max(0,row[2]-.03);
+  if(audio.readyState>=1){try{audio.currentTime=seekTo;seekTo=null}catch(e){}}
+  player=audio;audio.play().catch(()=>{stop();hint.textContent='录音暂时无法播放，请再点一次。'});
  }
-};
+ btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,touristStoryData.map(r=>r.slice(0,2)),read);
+}
+window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory};
+
 render();
 })();
 </script>
@@ -1936,6 +1949,7 @@ function lesson10Story(p){
  const source=el('a','安大略省官方驾驶手册 · 交通标志',p);source.href='https://www.ontario.ca/document/official-mto-drivers-handbook/signs';source.target='_blank';source.rel='noopener';
 }
 
+window.gxSharedStoryRenderers.tenth=lesson10Story;
 const previous=render;
 render=function(){
  if(lesson!==9){previous();return}
@@ -1996,5 +2010,48 @@ render();
  el('h3','常见用法文字',p);for(const [en,cn] of [['Once daily','每日一次'],['Twice daily','每日两次'],['With food','随餐'],['On an empty stomach','空腹'],['As needed','按需使用'],['By mouth','口服'],['For external use only','仅供外用'],['Shake well','充分摇匀'],['Store in the refrigerator','冷藏保存']]){const row=el('div','',p,'story-paragraph');el('p',en,row,'en');el('p',cn,row);addReadButton(en,row,'Aria')}
  el('p','参考：加拿大卫生部 Using medications safely；Ontario College of Pharmacists — What to expect at the pharmacy。',p,'muted');const a=el('a','加拿大卫生部药品安全指南',p);a.href='https://www.canada.ca/en/health-canada/services/drugs-medical-devices/using-medications-safely.html';a.target='_blank';a.rel='noopener';const z=el('p','',p);const a2=el('a','安省药剂师学院药房服务指南',z);a2.href='https://ocpinfo.com/public/you-your-pharmacy/what-to-expect-at-the-pharmacy/';a2.target='_blank';a2.rel='noopener';
  };if(lesson===10)render();
+})();
+</script>
+<script>
+(function(){
+ const catalogue=[
+  {id:'first',course:0,title:'一句英语，温暖了我十八年'},
+  {id:'second',course:1,title:'寒冬里的暖意'},
+  {id:'third',course:2,title:'八个老人，一台售票机'},
+  {id:'fourth',course:3,title:'麦当劳里的“手语大师”'},
+  {id:'ninth',course:8,title:'一句简单的英语，竟给我惹来了大麻烦！'},
+  {id:'tourist',course:8,title:'海关惊魂记'},
+  {id:'tenth',course:9,title:'一个STOP牌和一张200加元的罚单'},
+  {id:'pharmacy',course:10,title:'Refill？还是填表？'}
+ ];
+ const selections={};const previous=render;
+ render=function(){
+  const active=tab===12;if(active)tab=4;try{previous()}finally{if(active)tab=12}
+  const nav=$('nav');
+  let b=Array.from(nav.children).find(x=>x.textContent==='小故事阅读'||x.textContent==='英语小故事');
+  if(!b){b=btn('英语小故事',()=>switchTab(12),nav);nav.insertBefore(b,Array.from(nav.children).find(x=>x.textContent==='英语习语')||null)}
+  else b.textContent='英语小故事';
+  if(!active)return;
+  nav.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));b.className='active';
+  const c=$('content');c.replaceChildren();const p=el('section','',c);
+  el('h2','📖 英语小故事',p);el('p','English Short Stories · 全部课程共享',p,'muted');
+  const label=el('label','选择小故事：',p);label.htmlFor='sharedStorySelect';label.style.cssText='display:block;font-weight:700;margin:8px 0';
+  const select=el('select','',p);select.id='sharedStorySelect';select.setAttribute('aria-label','选择英语小故事');select.style.cssText='display:block;width:100%;min-height:52px;font:inherit;color:#14594f;background:white;border:1px solid #17685c;border-radius:10px;padding:10px;margin:0 0 12px';
+  catalogue.forEach((s,i)=>{const o=el('option',String(i+1).padStart(2,'0')+' · '+s.title,select);o.value=String(i)});
+  let selected=selections[lesson]??Math.max(0,catalogue.findIndex(s=>s.course===lesson));
+  const controls=el('div','',p);controls.style.cssText='display:flex;gap:10px;margin:8px 0 12px';
+  const prev=btn('上一篇',()=>choose(selected-1),controls),next=btn('下一篇',()=>choose(selected+1),controls);
+  const body=el('div','',p);body.id='sharedStoryBody';
+  function draw(){
+   stopScene();cancelSpeech();stopPlayback();body.replaceChildren();selections[lesson]=selected;select.value=String(selected);
+   prev.disabled=selected===0;next.disabled=selected===catalogue.length-1;
+   const item=catalogue[selected],renderer=window.gxSharedStoryRenderers[item.id];
+   if(!renderer){el('p','故事暂时无法加载，请刷新网页。',body,'muted');return}
+   renderer(body);const heading=body.firstElementChild;if(heading?.tagName==='H2')heading.remove();
+  }
+  function choose(i){if(!Number.isInteger(i)||i<0||i>=catalogue.length)return;if(micBusy()){select.value=String(selected);setStatus('请先结束录音。');return}selected=i;draw();}
+  select.addEventListener('change',()=>choose(Number(select.value)));draw();
+ };
+ render();
 })();
 </script>
