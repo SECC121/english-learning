@@ -18,24 +18,24 @@ button,a.btn{font:inherit;font-weight:650;text-decoration:none;text-align:center
 <header><div><p>古稀海外学英语</p><h1>手机配音工具</h1></div></header>
 <main>
 <section aria-labelledby="draft-title">
-<h2 id="draft-title">准备英文配音</h2>
-<label for="script">英文文字</label>
-<textarea id="script" maxlength="3000" placeholder="在这里输入或粘贴要配音的英文…" autocapitalize="off" spellcheck="true"></textarea>
-<div class="subrow"><span id="count">0 / 3000</span><button class="secondary" id="sample" type="button">填入示例</button></div>
-<div class="actions split"><button id="copy" class="primary" type="button">复制英文</button><a class="btn" href="https://github.com/SECC121/english-learning/actions/workflows/mobile-voice.yml" target="_blank" rel="noopener">打开配音后台</a></div>
+<h2 id="draft-title">准备中英文配音</h2>
+<label for="script">中英文文字</label>
+<textarea id="script" maxlength="3000" placeholder="在这里输入或粘贴要配音的中文或英文…" autocapitalize="off" spellcheck="true"></textarea>
+<div class="subrow"><span id="count">0 / 3000</span><button class="secondary" id="sample" type="button">英文示例</button><button class="secondary" id="sampleZh" type="button">中文示例</button></div>
+<div class="actions split"><button id="copy" class="primary" type="button">复制文字</button><a class="btn" href="https://github.com/SECC121/english-learning/actions/workflows/mobile-voice.yml" target="_blank" rel="noopener">打开配音后台</a></div>
 <p id="copyStatus" class="status" role="status"></p>
 </section>
 <section aria-labelledby="generate-title">
 <h2 id="generate-title">生成 MP3</h2>
 <ol>
 <li>打开上面的配音后台，用自己的 GitHub 账号登录。</li>
-<li>点击 <strong>Run workflow</strong>，保持分支为 main，粘贴英文。</li>
-<li>选择 <strong>Aria 女声</strong>、<strong>Jacob 男声</strong> 或 <strong>Guy 备用男声</strong>，选择语速，再点击绿色 <strong>Run workflow</strong> 开始。</li>
+<li>点击 <strong>Run workflow</strong>，保持分支为 main，粘贴配音文字。</li>
+<li>根据文字语言选择音色：<br>英文：<strong>Aria 女声、Jacob 男声、Guy 备用男声</strong><br>普通话：<strong>Xiaoxiao 晓晓女声、Yunxi 云希男声</strong><br>选择语速，再点击绿色 <strong>Run workflow</strong> 开始。</li>
 <li>稍等并刷新，看到绿色对勾后打开自己刚刚提交的任务，在 <strong>Artifacts</strong> 下载 MP3 压缩包。</li>
 </ol>
 <a class="btn primary" href="https://github.com/SECC121/english-learning/actions/workflows/mobile-voice.yml" target="_blank" rel="noopener">查看配音任务和下载结果</a>
-<p class="hint"><strong>音色说明：</strong>Aria 已成功生成。Jacob 在当前在线服务的测试中未成功，未自动更换；可以自行选择不同音色的 Guy 作为备用。</p>
-<p class="notice">仅用于可以公开的英语教学内容。GitHub 仓库是公开的，配音任务及音频可能被他人看到；音频压缩包自动在 1 天后过期。此页不需要输入任何 GitHub 密钥。</p>
+<p class="hint"><strong>音色说明：</strong>英文请选择 Aria 或 Jacob，中文请选择 Xiaoxiao 或 Yunxi。Jacob 若生成失败，可自行选择 Guy 备用音色。中英文混合稿建议分段配音。</p>
+<p class="notice">仅用于可以公开的中英文教学内容。GitHub 仓库是公开的，配音任务及音频可能被他人看到；音频压缩包自动在 1 天后过期。此页不需要输入任何 GitHub 密钥。</p>
 </section>
 <section aria-labelledby="preview-title">
 <h2 id="preview-title">试听与保存</h2>
@@ -59,9 +59,10 @@ let currentFile=null, audioURL=null;
 function updateCount(){ $('count').textContent=script.value.length+' / 3000'; }
 script.addEventListener('input',updateCount);
 $('sample').addEventListener('click',()=>{script.value="It's not rocket science. Just practice a little every day.";updateCount();copyStatus.textContent='';});
+$('sampleZh').addEventListener('click',()=>{script.value='欢迎来到古稀海外学英语。活到老，学到老。';updateCount();copyStatus.textContent='';});
 $('copy').addEventListener('click',async()=>{
  const value=script.value.trim();
- if(!value){copyStatus.textContent='请先输入英文。';script.focus();return;}
+ if(!value){copyStatus.textContent='请先输入中文或英文。';script.focus();return;}
  try{await navigator.clipboard.writeText(value);copyStatus.textContent='已复制。打开配音后台后按住文字框粘贴。';}
  catch{script.focus();script.select();script.setSelectionRange(0,script.value.length);copyStatus.textContent='已选中文字，请长按并选择“复制”。';}
 });
@@ -107,7 +108,7 @@ $('file').addEventListener('change',async()=>{
   if(/\.mp3$/i.test(file.name)){localAudio(await file.arrayBuffer(),file.name);}
   else if(/\.zip$/i.test(file.name)){const audio=await extractMp3(file);localAudio(audio.bytes,audio.name);}
   else throw Error('请选择 MP3 或 ZIP。');
-  fileStatus.textContent='可以试听，也可以保存到手机。';
+  fileStatus.textContent='可以试听，也可以保存到手机。在 iPhone 的“文件”中长按 MP3，选择“快速查看”即可播放。';
  }catch(err){fileStatus.textContent=err.message||'无法读取音频。';}
 });
 $('share').addEventListener('click',async()=>{
