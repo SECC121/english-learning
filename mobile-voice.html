@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17364b">
+<title>古稀英语 · 手机配音</title>
+<style>
+:root{color-scheme:light;--ink:#17364b;--muted:#4b6470;--paper:#f6f4ee;--card:#fff;--line:#d7dedc;--accent:#155c57;--focus:#087b80}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:var(--ink);color:#fff;padding:calc(21px + env(safe-area-inset-top)) 20px 24px}header div{max-width:620px;margin:auto}header p{margin:0;color:#cfdfdf;font-size:15px;letter-spacing:.04em}h1{margin:6px 0 0;font-size:30px;line-height:1.25}
+main{max-width:660px;margin:auto;padding:20px 16px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px}section{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 3px 12px #17364b09}h2{font-size:22px;margin:0 0 12px;line-height:1.3}p{margin:9px 0}label{font-weight:600;display:block;margin-bottom:8px}textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #a9b9ba;border-radius:12px;background:#fcfdfc;font:inherit;color:var(--ink);padding:12px}textarea:focus,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.subrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:7px 0 13px}.actions{display:grid;gap:10px}
+button,a.btn{font:inherit;font-weight:650;text-decoration:none;text-align:center;min-height:52px;border-radius:12px;padding:12px 14px;border:1px solid var(--accent);background:white;color:var(--accent);cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px}button.primary,a.primary{background:var(--accent);color:white}button.secondary{border:0;min-height:34px;padding:6px 8px;font-size:14px;background:transparent}button:disabled{opacity:.5;cursor:not-allowed}button:active,a.btn:active{transform:translateY(1px)}.hint{font-size:15px;color:var(--muted)}.notice{border-left:4px solid #c38835;background:#fff6e5;padding:10px 13px;border-radius:7px;font-size:15px;color:#624719;margin-top:12px}ol{margin:8px 0 14px;padding-left:25px}li{padding:4px 0}audio{width:100%;margin:8px 0}input[type=file]{font:inherit;width:100%;padding:9px;border:1px dashed #a9b9ba;border-radius:10px;background:#fbfcfb}.status{min-height:1.5em;color:var(--accent);font-size:15px;margin:9px 0 0}.file-name{overflow-wrap:anywhere;font-weight:600}.footer{text-align:center;font-size:15px;color:var(--muted)}.footer a{color:var(--ink)}[hidden]{display:none!important}
+@media(min-width:540px){.actions.split{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div><p>古稀海外学英语</p><h1>手机配音工具</h1></div></header>
+<main>
+<section aria-labelledby="draft-title">
+<h2 id="draft-title">准备英文配音</h2>
+<label for="script">英文文字</label>
+<textarea id="script" maxlength="3000" placeholder="在这里输入或粘贴要配音的英文…" autocapitalize="off" spellcheck="true"></textarea>
+<div class="subrow"><span id="count">0 / 3000</span><button class="secondary" id="sample" type="button">填入示例</button></div>
+<div class="actions split"><button id="copy" class="primary" type="button">复制英文</button><a class="btn" href="https://github.com/SECC121/english-learning/actions/workflows/mobile-voice.yml" target="_blank" rel="noopener">打开配音后台</a></div>
+<p id="copyStatus" class="status" role="status"></p>
+</section>
+<section aria-labelledby="generate-title">
+<h2 id="generate-title">生成 MP3</h2>
+<ol>
+<li>打开上面的配音后台，用自己的 GitHub 账号登录。</li>
+<li>点击 <strong>Run workflow</strong>，保持分支为 main，粘贴英文。</li>
+<li>选择 <strong>Aria 女声</strong>、<strong>Jacob 男声</strong> 或 <strong>Guy 备用男声</strong>，选择语速，再点击绿色 <strong>Run workflow</strong> 开始。</li>
+<li>稍等并刷新，看到绿色对勾后打开自己刚刚提交的任务，在 <strong>Artifacts</strong> 下载 MP3 压缩包。</li>
+</ol>
+<a class="btn primary" href="https://github.com/SECC121/english-learning/actions/workflows/mobile-voice.yml" target="_blank" rel="noopener">查看配音任务和下载结果</a>
+<p class="hint"><strong>音色说明：</strong>Aria 已成功生成。Jacob 在当前在线服务的测试中未成功，未自动更换；可以自行选择不同音色的 Guy 作为备用。</p>
+<p class="notice">仅用于可以公开的英语教学内容。GitHub 仓库是公开的，配音任务及音频可能被他人看到；音频压缩包自动在 1 天后过期。此页不需要输入任何 GitHub 密钥。</p>
+</section>
+<section aria-labelledby="preview-title">
+<h2 id="preview-title">试听与保存</h2>
+<p class="hint">从手机“文件”中选择下载的 ZIP 压缩包或 MP3。</p>
+<label for="file">选择音频文件</label>
+<input type="file" id="file" accept=".zip,.mp3,application/zip,audio/mpeg">
+<p id="fileStatus" class="status" role="status"></p>
+<div id="result" hidden>
+<p id="fileName" class="file-name"></p>
+<audio id="player" controls preload="metadata"></audio>
+<div class="actions split"><a class="btn primary" id="save" download>保存 MP3</a><button id="share" type="button">分享或导入剪映</button></div>
+</div>
+</section>
+<p class="footer"><a href="./">返回古稀海外学英语</a></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const script=$('script'), copyStatus=$('copyStatus'), fileStatus=$('fileStatus');
+let currentFile=null, audioURL=null;
+function updateCount(){ $('count').textContent=script.value.length+' / 3000'; }
+script.addEventListener('input',updateCount);
+$('sample').addEventListener('click',()=>{script.value="It's not rocket science. Just practice a little every day.";updateCount();copyStatus.textContent='';});
+$('copy').addEventListener('click',async()=>{
+ const value=script.value.trim();
+ if(!value){copyStatus.textContent='请先输入英文。';script.focus();return;}
+ try{await navigator.clipboard.writeText(value);copyStatus.textContent='已复制。打开配音后台后按住文字框粘贴。';}
+ catch{script.focus();script.select();script.setSelectionRange(0,script.value.length);copyStatus.textContent='已选中文字，请长按并选择“复制”。';}
+});
+function clearAudio(){if(audioURL){URL.revokeObjectURL(audioURL);audioURL=null;}currentFile=null;$('player').removeAttribute('src');$('player').load();$('result').hidden=true;}
+function localAudio(bytes,name){
+ const clean=name.split(/[\\/]/).pop().replace(/[^\w.()\-\u4e00-\u9fff ]/g,'_') || 'GuXi-Voice.mp3';
+ currentFile=new File([bytes],clean,{type:'audio/mpeg'});
+ audioURL=URL.createObjectURL(currentFile);$('player').src=audioURL;$('save').href=audioURL;$('save').download=clean;$('fileName').textContent=clean;
+ $('result').hidden=false;
+}
+async function extractMp3(file){
+ const buffer=await file.arrayBuffer(), v=new DataView(buffer);
+ let end=-1;
+ for(let p=v.byteLength-22;p>=Math.max(0,v.byteLength-65557);p--){if(v.getUint32(p,true)===0x06054b50 && p+22+v.getUint16(p+20,true)===v.byteLength){end=p;break;}}
+ if(end<0)throw Error('这个 ZIP 文件无法识别。');
+ const n=v.getUint16(end+10,true);let offset=v.getUint32(end+16,true);
+ const dec=new TextDecoder();
+ for(let i=0;i<n;i++){
+  if(offset+46>v.byteLength||v.getUint32(offset,true)!==0x02014b50)throw Error('ZIP 文件格式不受支持。');
+  const flags=v.getUint16(offset+8,true), method=v.getUint16(offset+10,true), size=v.getUint32(offset+20,true), rawSize=v.getUint32(offset+24,true);
+  const len=v.getUint16(offset+28,true), ext=v.getUint16(offset+30,true), comment=v.getUint16(offset+32,true), local=v.getUint32(offset+42,true);
+  if(offset+46+len+ext+comment>v.byteLength)throw Error('ZIP 文件不完整。');
+  const name=dec.decode(new Uint8Array(buffer,offset+46,len));offset+=46+len+ext+comment;
+  if(!name.toLowerCase().endsWith('.mp3'))continue;
+  if(flags&1||rawSize>40*1024*1024||local+30>v.byteLength||v.getUint32(local,true)!==0x04034b50)throw Error('该 ZIP 请先在手机“文件”中解压。');
+  const start=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true);
+  if(start+size>v.byteLength)throw Error('ZIP 文件不完整。');
+  const bytes=new Uint8Array(buffer,start,size);
+  if(method===0)return {bytes,name};
+  if(method===8&&'DecompressionStream' in window){
+    try{const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));const result=await new Response(stream).arrayBuffer();if(result.byteLength!==rawSize)throw Error();return {bytes:result,name};}
+    catch{throw Error('请先在“文件”App 中点一下 ZIP 解压，再选择 MP3。');}
+  }
+  throw Error('请先在“文件”App 中点一下 ZIP 解压，再选择 MP3。');
+ }
+ throw Error('压缩包里没有 MP3 音频。');
+}
+$('file').addEventListener('change',async()=>{
+ clearAudio();const file=$('file').files[0];if(!file){fileStatus.textContent='';return;}
+ if(file.size>50*1024*1024){fileStatus.textContent='文件过大，请先解压并选择 MP3。';return;}
+ fileStatus.textContent='正在读取…';
+ try{
+  if(/\.mp3$/i.test(file.name)){localAudio(await file.arrayBuffer(),file.name);}
+  else if(/\.zip$/i.test(file.name)){const audio=await extractMp3(file);localAudio(audio.bytes,audio.name);}
+  else throw Error('请选择 MP3 或 ZIP。');
+  fileStatus.textContent='可以试听，也可以保存到手机。';
+ }catch(err){fileStatus.textContent=err.message||'无法读取音频。';}
+});
+$('share').addEventListener('click',async()=>{
+ if(!currentFile)return;
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[currentFile]})){
+  try{await navigator.share({files:[currentFile]});return;}catch(err){if(err.name==='AbortError')return;}
+ }
+ fileStatus.textContent='请点“保存 MP3”，再从剪映中选择已保存的音频。';
+});
+</script>
+</body></html>
