@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       text:
-        description: '1. 粘贴英文配音文字（仅限可公开的教学内容）'
+        description: '1. 粘贴中文或英文配音文字（仅限可公开的教学内容）'
         required: true
         type: string
       voice:
@@ -17,6 +17,8 @@ on:
           - Aria
           - Jacob
           - Guy
+          - Xiaoxiao
+          - Yunxi
       speed:
         description: '3. 选择语速（0% 原速，-15% 慢速）'
         type: choice
@@ -48,7 +50,7 @@ jobs:
       - name: Generate MP3
         env:
           TTS_TEXT: ${{ inputs.text || 'Welcome to our English learning class. You are never too old to learn.' }}
-          TTS_VOICE: ${{ inputs.voice || 'both' }}
+          TTS_VOICE: ${{ inputs.voice || 'all' }}
           TTS_RATE: ${{ inputs.speed || '-15%' }}
         run: |
           python - <<'PY'
@@ -56,19 +58,21 @@ jobs:
           text = os.environ['TTS_TEXT'].strip()
           requested = os.environ['TTS_VOICE']
           rate = os.environ['TTS_RATE']
-          voices = {'Aria': 'en-US-AriaNeural', 'Jacob': 'en-US-JacobNeural', 'Guy': 'en-US-GuyNeural'}
+          voices = {'Aria': 'en-US-AriaNeural', 'Jacob': 'en-US-JacobNeural', 'Guy': 'en-US-GuyNeural',
+                    'Xiaoxiao': 'zh-CN-XiaoxiaoNeural', 'Yunxi': 'zh-CN-YunxiNeural'}
           if not text or len(text) > 3000:
-              raise SystemExit('Please enter 1–3000 characters of English.')
+              raise SystemExit('Please enter 1–3000 characters of Chinese or English.')
           if rate not in {'0%', '-15%', '-25%', '-35%', '+10%'}:
               raise SystemExit('Invalid speed.')
-          if requested not in voices and requested != 'both':
+          if requested not in voices and requested != 'all':
               raise SystemExit('Invalid voice.')
           out = pathlib.Path('output')
           out.mkdir(exist_ok=True)
           source = pathlib.Path('voice-input.txt')
-          source.write_text(text, encoding='utf-8')
           failed = []
-          for label in (list(voices) if requested == 'both' else [requested]):
+          for label in (list(voices) if requested == 'all' else [requested]):
+              sample = '欢迎来到古稀海外学英语。活到老，学到老。' if label in {'Xiaoxiao', 'Yunxi'} else text
+              source.write_text(sample if requested == 'all' else text, encoding='utf-8')
               target = out / (label + '.mp3')
               for attempt in range(2):
                   try:
@@ -87,7 +91,7 @@ jobs:
                   failed.append(label)
                   print('::warning::Voice unavailable: ' + label, flush=True)
           source.unlink(missing_ok=True)
-          if failed and (requested != 'both' or any(v != 'Jacob' for v in failed)):
+          if failed and (requested != 'all' or any(v != 'Jacob' for v in failed)):
               raise SystemExit('Voice unavailable: ' + ', '.join(failed))
           PY
       - name: Save MP3
