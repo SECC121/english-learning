@@ -16,6 +16,7 @@ on:
         options:
           - Aria
           - Jacob
+          - Guy
       speed:
         description: '3. 选择语速（0% 原速，-15% 慢速）'
         type: choice
@@ -51,11 +52,11 @@ jobs:
           TTS_RATE: ${{ inputs.speed || '-15%' }}
         run: |
           python - <<'PY'
-          import os, pathlib, subprocess
+          import os, pathlib, subprocess, time
           text = os.environ['TTS_TEXT'].strip()
           requested = os.environ['TTS_VOICE']
           rate = os.environ['TTS_RATE']
-          voices = {'Aria': 'en-US-AriaNeural', 'Jacob': 'en-US-JacobNeural'}
+          voices = {'Aria': 'en-US-AriaNeural', 'Jacob': 'en-US-JacobNeural', 'Guy': 'en-US-GuyNeural'}
           if not text or len(text) > 3000:
               raise SystemExit('Please enter 1–3000 characters of English.')
           if rate not in {'0%', '-15%', '-25%', '-35%', '+10%'}:
@@ -69,18 +70,24 @@ jobs:
           failed = []
           for label in (list(voices) if requested == 'both' else [requested]):
               target = out / (label + '.mp3')
-              try:
-                  subprocess.run(['edge-tts', '--voice', voices[label],
-                                  '--rate=' + rate, '--file', str(source),
-                                  '--write-media', str(target)], check=True, timeout=180)
-                  if not target.is_file() or target.stat().st_size < 100:
-                      raise RuntimeError('No audio generated')
-                  print(label + ': MP3 ready')
-              except (RuntimeError, subprocess.SubprocessError):
-                  target.unlink(missing_ok=True)
+              for attempt in range(2):
+                  try:
+                      subprocess.run(['edge-tts', '--voice', voices[label],
+                                      '--rate=' + ('+0%' if rate == '0%' else rate), '--file', str(source),
+                                      '--write-media', str(target)], check=True, timeout=90)
+                      if not target.is_file() or target.stat().st_size < 100:
+                          raise RuntimeError('No audio generated')
+                      print(label + ': MP3 ready', flush=True)
+                      break
+                  except (RuntimeError, subprocess.SubprocessError):
+                      target.unlink(missing_ok=True)
+                      if attempt == 0:
+                          time.sleep(4)
+              else:
                   failed.append(label)
+                  print('::warning::Voice unavailable: ' + label, flush=True)
           source.unlink(missing_ok=True)
-          if failed:
+          if failed and (requested != 'both' or any(v != 'Jacob' for v in failed)):
               raise SystemExit('Voice unavailable: ' + ', '.join(failed))
           PY
       - name: Save MP3
