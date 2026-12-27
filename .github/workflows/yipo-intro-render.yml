@@ -1,0 +1,42 @@
+name: 姨婆私房菜 · 开场旁白
+on:
+  push:
+    branches: [yipo-intro-hsiaoyu-20261226]
+    paths: ['.github/workflows/yipo-intro-render.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install edge-tts
+      - name: Generate synchronized HsiaoYu narration
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, time
+          parts = ["大家好，欢迎来到《姨婆私房菜》！","说起奶黄冰皮月饼，那可是姨婆的招牌美食！","无论是华人朋友、加拿大本地朋友，还是印度朋友，","尝过的都赞不绝口。","每逢大大小小的聚餐，冰皮月饼几乎成了我的必带美食；","逢年过节，亲手做上一盒送给亲朋好友，","既精致又别有一番心意。","小小的月饼，包进去的是香甜，送出去的是情谊。","所以，《姨婆私房菜》就从这道最受欢迎的招牌美食开始吧！","今天，我们先来制作奶香浓郁的奶黄馅。"]
+          out = pathlib.Path('output')
+          out.mkdir(exist_ok=True)
+          for i, part in enumerate(parts):
+              p = out / f'{i:02d}.mp3'
+              for attempt in range(3):
+                  try:
+                      subprocess.run(['edge-tts','--voice','zh-TW-HsiaoYuNeural','--rate=+0%','--text',part,'--write-media',str(p)],check=True,timeout=90)
+                      if p.stat().st_size < 100:
+                          raise RuntimeError('Audio missing')
+                      break
+                  except (RuntimeError, subprocess.SubprocessError, OSError):
+                      p.unlink(missing_ok=True)
+                      if attempt == 2:
+                          raise
+                      time.sleep(3)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yipo-HsiaoYu-normal
+          path: output/*.mp3
+          retention-days: 1
