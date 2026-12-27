@@ -1,5 +1,5 @@
 name: 古稀英语 · 手机配音
-run-name: 手机配音 · ${{ inputs.voice || '音色测试' }} · ${{ inputs.speed || '-15%' }}
+run-name: Ryan Episode 04 - Guy -15%
 
 on:
   workflow_dispatch:
@@ -55,9 +55,18 @@ jobs:
         run: python -m pip install edge-tts
       - name: Generate MP3
         env:
-          TTS_TEXT: ${{ inputs.text || 'Welcome to our English learning class. You are never too old to learn.' }}
-          TTS_VOICE: ${{ inputs.voice || 'all' }}
-          TTS_RATE: ${{ inputs.speed || '-15%' }}
+          TTS_TEXT: |
+            The Fox and the Crow.
+            One day, a crow found a piece of cheese.
+            She flew up into a tree.
+            A hungry fox saw the cheese.
+            What a beautiful bird! Can you sing for me?
+            The crow opened her beak to sing. The cheese fell down.
+            The fox grabbed the cheese and ran away.
+            Words to remember. Crow. Fox. Cheese. Beak. Flattery.
+            Moral of the story. Don't trust everyone who says nice things about you.
+          TTS_VOICE: Guy
+          TTS_RATE: '-15%'
         run: |
           python - <<'PY'
           import os, pathlib, subprocess, time
