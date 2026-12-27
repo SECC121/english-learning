@@ -1,0 +1,46 @@
+name: 姨婆私房菜 · 奶黄馅配音
+on:
+  push:
+    branches: [yipo-custard-episode-20261226]
+    paths: ['.github/workflows/yipo-custard-audio.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install edge-tts
+      - name: Generate recipe narration
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, time
+          from concurrent.futures import ThreadPoolExecutor
+          parts = [["intro","奶黄馅需要八种食材。跟着姨婆认识一下它们的英文名称。","zh-TW-HsiaoYuNeural","+0%"],["en0","Eggs","en-US-AriaNeural","-25%"],["zh0","鸡蛋，两个。","zh-TW-HsiaoYuNeural","+0%"],["en1","Milk","en-US-AriaNeural","-25%"],["zh1","牛奶，五十克。","zh-TW-HsiaoYuNeural","+0%"],["en2","Sugar","en-US-AriaNeural","-25%"],["zh2","白糖，五十克。","zh-TW-HsiaoYuNeural","+0%"],["en3","Whipping cream","en-US-AriaNeural","-25%"],["zh3","淡奶油，三十克。","zh-TW-HsiaoYuNeural","+0%"],["en4","Sweetened condensed milk","en-US-AriaNeural","-25%"],["zh4","炼乳，二十克。","zh-TW-HsiaoYuNeural","+0%"],["en5","All-purpose flour","en-US-AriaNeural","-25%"],["zh5","中筋面粉，二十五克。","zh-TW-HsiaoYuNeural","+0%"],["en6","Wheat starch","en-US-AriaNeural","-25%"],["zh6","小麦澄粉，二十五克。","zh-TW-HsiaoYuNeural","+0%"],["en7","Unsalted butter","en-US-AriaNeural","-25%"],["zh7","无盐黄油，三十克。","zh-TW-HsiaoYuNeural","+0%"],["step0","除黄油以外，将鸡蛋、牛奶、白糖、淡奶油、炼乳、中筋面粉和小麦澄粉全部放入碗中，搅拌均匀。","zh-TW-HsiaoYuNeural","+0%"],["step1","用细筛子把混合好的奶黄液过滤到不粘锅里。这样做出来的奶黄馅更加细腻。","zh-TW-HsiaoYuNeural","+0%"],["step2","开中小火加热，加入黄油，一边加热，一边用刮刀不停搅拌。","zh-TW-HsiaoYuNeural","+0%"],["step3","继续搅拌，直到奶黄馅变得浓稠、不粘刮刀，能够聚成一团，就可以关火了。","zh-TW-HsiaoYuNeural","+0%"],["step4","把炒好的奶黄馅放入容器，盖好保鲜膜，防止表面变干。","zh-TW-HsiaoYuNeural","+0%"],["step5","今天的奶黄馅就做好了。下一集，姨婆再教大家制作软糯的冰皮。称重和包制，留到后面再做。","zh-TW-HsiaoYuNeural","+0%"]]
+          out = pathlib.Path('output')
+          out.mkdir(exist_ok=True)
+          def generate(part):
+              name, text, voice, rate = part
+              p = out / (name+'.mp3')
+              for attempt in range(3):
+                  try:
+                      subprocess.run(['edge-tts','--voice',voice,'--rate='+rate,'--text',text,'--write-media',str(p)],check=True,timeout=90)
+                      if p.stat().st_size < 100:
+                          raise RuntimeError('Audio missing')
+                      return
+                  except (RuntimeError, subprocess.SubprocessError, OSError):
+                      p.unlink(missing_ok=True)
+                      if attempt == 2:
+                          raise
+                      time.sleep(3)
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(generate, parts))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yipo-custard-voices
+          path: output/*.mp3
+          retention-days: 1
