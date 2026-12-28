@@ -1579,7 +1579,46 @@ function mooncakeStory(p){
  }
  btn('🔊 全文朗读',()=>read(0,mooncakeStoryData.length,true),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,mooncakeStoryData.map(r=>r.slice(0,2)),read);
 }
-window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory,jointAccount:jointAccountStory,mooncake:mooncakeStory};
+const teaEggStoryData=[["One day, Ryan walked into the kitchen and smelled something wonderful.","一天，Ryan走进厨房，闻到一股诱人的香味。",3.768,9.384],["“Grandma, what are you cooking?” he asked.","“外婆，您在做什么？”他问道。",9.684,13.476],["“Tea eggs!” Grandma replied with a smile.","“茶叶蛋！”外婆微笑着回答。",13.776,18.96],["“Tea eggs?” Ryan's eyes grew wide. “Can eggs drink tea?”","“茶叶蛋？”Ryan惊讶地睁大了眼睛，“难道鸡蛋也会喝茶吗？”",19.26,26.532],["Grandma laughed. “Of course not!","外婆笑了：“当然不会！",26.832,31.296],["We cook the eggs and soak them in a special sauce made with tea, soy sauce and spices.”","我们先把鸡蛋煮好，再浸泡在用茶叶、酱油和香料配制的卤汁中。”",31.596,38.724],["Ryan picked up a beautifully browned tea egg and cut it in half.","Ryan拿起一个卤得色泽诱人的茶叶蛋，将它切成两半。",39.024,44.184],["The golden yolk slowly flowed out.","金黄色的蛋黄慢慢流了出来。",44.484,47.988],["He took a big bite.","他迫不及待地咬了一大口。",48.288,50.784],["“Wow! It's delicious! What's your secret, Grandma?”","“哇！太好吃了！外婆，您有什么秘诀？”",51.084,58.044],["“Timing is everything!” Grandma said proudly.","“掌握时间最重要！”外婆自豪地说道。",58.344,63.528],["“Can you teach me how to make them?”","“您能教我做吗？”",63.828,66.804],["“Of course! But on one condition.","“当然可以！不过有一个条件。",67.104,71.568],["I'll teach you to make tea eggs, and you'll teach me English.”","我教你做茶叶蛋，你教我英语。”",71.868,76.524],["“Deal!” said Ryan.","“一言为定！”Ryan爽快地答应了。",76.824,79.464],["Grandma's eyes twinkled. “And you must learn some Chinese, too!”","外婆眼中闪烁着笑意：“你还得学点中文呢！”",79.764,86.364],["They both burst out laughing.","祖孙俩忍不住哈哈大笑起来。",86.664,89.712],["From that day on, Grandma's kitchen became their little language classroom.","从那天起，外婆的厨房成了他们的小小语言课堂。",90.012,95.796],["They learned from each other, shared delicious food, and enjoyed every moment together.","他们互相学习，分享美食，享受相伴的每一刻。",96.096,102.624],["Good food brings people together.","美食拉近彼此的距离，",102.924,106.14],["Love needs no translation.","爱不需要翻译。",106.44,109.656]]; // TEA_EGGS_TIMINGS
+function teaEggStory(p){
+ el('h2','📖 小故事阅读',p);el('h3','Grandma\'s Famous Tea Eggs',p,'story-title');el('p','姨婆的招牌茶叶蛋',p,'en');el('p','英语小故事 · Aria 标准朗读 · 中英文逐句字幕',p,'story-rate');
+ const box=el('div','',p);box.style.cssText='margin:16px auto 20px;max-width:512px';
+ const video=el('video','',box);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster='./story-tea-eggs-poster.jpg';video.src='./story-tea-eggs.mp4';video.setAttribute('aria-label','姨婆的招牌茶叶蛋：逐句朗读视频');video.style.cssText='display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#103333;border-radius:14px';
+ const hint=el('p','',box,'muted');hint.setAttribute('role','status');
+ video.addEventListener('error',()=>{hint.textContent='视频暂时无法播放，请刷新网页后重试。'});
+ video.addEventListener('play',()=>{if(micBusy()){video.pause();setStatus('请先结束录音。');return}stopScene();cancelSpeech();document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()});if(player){player.pause();player=null}});
+ const controls=el('div','',p),audio=el('audio','',p);audio.hidden=true;audio.preload='metadata';audio.src='./story-tea-eggs.mp3';
+ let limit=null,seekTo=null;
+ function stop(){limit=null;seekTo=null;audio.pause();if(player===audio)player=null}
+ audio.addEventListener('loadedmetadata',()=>{if(seekTo!==null){audio.currentTime=seekTo;seekTo=null}});
+ audio.addEventListener('timeupdate',()=>{if(limit!==null&&seekTo===null&&audio.currentTime>=limit)stop()});
+ audio.addEventListener('ended',stop);audio.addEventListener('error',()=>{stop();hint.textContent='录音暂时无法播放，请检查网络后重试。'});
+ function read(start=0,end=teaEggStoryData.length,full=false){
+  if(micBusy()){setStatus('请先结束录音。');return}stopScene(false);stopPlayback();cancelSpeech();hint.textContent='';
+  const row=teaEggStoryData[start],last=teaEggStoryData[end-1];limit=last[3]+.09;seekTo=full?0:Math.max(0,row[2]-.03);
+  if(audio.readyState>=1){try{audio.currentTime=seekTo;seekTo=null}catch(e){}}
+  player=audio;audio.play().catch(()=>{stop();hint.textContent='录音暂时无法播放，请再点一次。'});
+ }
+ btn('🔊 全文朗读',()=>read(0,teaEggStoryData.length,true),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,teaEggStoryData.map(r=>r.slice(0,2)),read);
+
+ el('h3','重点词汇与实用表达',p);
+ const words=[['smell something wonderful','闻到诱人的香味'],["one's eyes grow wide",'惊讶地睁大眼睛'],['soak','浸泡'],['soy sauce','酱油'],['spices','香料'],['yolk','蛋黄'],['Timing is everything.','掌握时间最重要。'],['on one condition','有一个条件'],['Deal!','一言为定！'],["one's eyes twinkle",'眼中闪烁着笑意'],['burst out laughing','忍不住哈哈大笑'],['Love needs no translation.','爱不需要翻译。']];
+ words.forEach(([en,zh])=>{const card=el('div','',p,'story-paragraph');el('p',en,card,'story-en');el('p',zh,card,'story-cn')});
+ el('h3','阅读理解',p);
+ const questions=[
+  ["What was Grandma making?",["Tea eggs.","Mooncakes.","Fried rice."],0],
+  ["What did Ryan think tea eggs could do?",["Sing a song.","Drink tea.","Learn Chinese."],1],
+  ["What did Grandma say was the secret?",["Timing is everything.","Use lots of sugar.","Cook all day."],0],
+  ["What would Ryan teach Grandma?",["Cooking.","Chinese.","English."],2],
+  ["What does the story tell us?",["Never cook with family.","Food and love bring people together.","Only young people can learn languages."],1]
+ ];
+ const quiz=el('div','',p,'story-quiz');
+ const answers={};
+ function drawQuiz(){quiz.replaceChildren();questions.forEach(([q,opts,correct],i)=>{const card=el('div','',quiz,'story-paragraph');el('p',(i+1)+'. '+q,card,'story-en');opts.forEach((opt,k)=>{const b=btn(String.fromCharCode(65+k)+'. '+opt,()=>{answers[i]=k;drawQuiz()},card);if(answers[i]===k)b.className='active'});if(answers[i]!==undefined)el('p',answers[i]===correct?'👏 太棒了！回答正确！':'再试一次！',card,answers[i]===correct?'answer-celebration':'bad')});el('p','已答对 '+questions.filter((q,i)=>answers[i]===q[2]).length+' / '+questions.length+' 题',quiz,'muted');btn('重新练习',()=>{Object.keys(answers).forEach(k=>delete answers[k]);drawQuiz()},quiz)}
+ drawQuiz();
+}
+
+window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory,jointAccount:jointAccountStory,mooncake:mooncakeStory,teaEggs:teaEggStory};
 
 render();
 })();
@@ -2068,7 +2107,8 @@ render();
   {id:'tenth',course:9,title:'一个STOP牌和一张200加元的罚单'},
   {id:'pharmacy',course:10,title:'Refill？还是填表？'},
   {id:'jointAccount',course:11,title:'联名账户被冻结'},
-  {id:'mooncake',course:null,title:'我的月饼比我还受欢迎！'}
+  {id:'mooncake',course:null,title:'我的月饼比我还受欢迎！'},
+  {id:'teaEggs',course:null,title:'姨婆的招牌茶叶蛋'}
  ];
  const selections={};const previous=render;
  render=function(){
