@@ -1557,11 +1557,13 @@ function jointAccountStory(p){
  }
  btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,jointAccountStoryData.map(r=>r.slice(0,2)),read);
 }
-const mooncakeStoryRows=[["Whenever our seniors’ group has a party, my friends always ask me to bring my homemade snow skin mooncakes.","每当我们长者团体举行聚会时，朋友们总会让我带上亲手制作的冰皮月饼。"],["They are one of my most popular homemade treats.","这是我最受欢迎的拿手美食之一。"],["Unlike traditional mooncakes, snow skin mooncakes do not need to be baked.","与传统月饼不同，冰皮月饼不需要烘烤。"],["They have a soft, chewy skin and a smooth, creamy custard filling.","它们的外皮软糯，奶黄馅细腻香滑。"],["To make the filling, I mix the ingredients, strain the mixture and cook it slowly in a non-stick pan.","制作奶黄馅时，我将材料混合、过滤，然后放入不粘锅中慢慢炒制。"],["Making the snow skin is a little different. I steam the mixture instead of cooking it in a pan.","制作冰皮的方法略有不同，我用蒸的方法，而不是在锅中炒制。"],["I divide the dough and the filling into small portions, each weighing 25 grams.","我将冰皮和奶黄馅分别分成小份，每份25克。"],["Then I wrap the filling in the dough, dust it lightly with cooked glutinous rice flour and press it into a mooncake mold.","然后用冰皮包住奶黄馅，轻轻裹上一层熟糯米粉，再放入月饼模具中压制成形。"],["When I lift the mold, a beautiful little mooncake appears!","当我提起模具时，一个漂亮的小月饼就诞生了！"],["Making mooncakes takes time and patience, but seeing my friends enjoy them makes it all worthwhile.","制作月饼需要时间和耐心，但看到朋友们吃得开心，一切辛苦都值得。"],["To me, cooking is not just about making food. It is also a way of sharing love, happiness and friendship.","对我来说，烹饪不仅仅是制作美食，更是一种分享爱、快乐和友谊的方式。"]];
+const mooncakeStoryRows=[["Every time our seniors have a party, my friends ask me,","每次长者聚会，朋友们总会问我："],["“Will you bring your custard mooncakes?”","“你会带奶黄月饼来吗？”"],["Not “How are you?”","不问“你好吗？”"],["Not “How are your knees?”","也不问“膝盖怎么样？”"],["Just “Mooncakes?”","只问：“月饼呢？”"],["I thought they invited me.","我原以为他们请的是我。"],["Now I think they invite my mooncakes.","现在看来，他们请的是我的月饼。"],["I am just the delivery lady!","我不过是个送货阿姨！"],["People say, “For you, it's a piece of cake!”","人家说：“对你来说，小菜一碟啦！”"],["No, no. Cake is easy.","不，不，蛋糕才容易。"],["This is MOONCAKE!","这可是月饼啊！"],["Twenty-five grams of snow skin.","冰皮25克。"],["Twenty-five grams of custard.","奶黄馅25克。"],["Not twenty-four. Not twenty-six.","不能是24克，也不能是26克。"],["I watch that little scale like a hawk.","我目不转睛地盯着那台小秤。"],["I never watch my own weight like that!","称自己的体重，我都没这么认真！"],["I spend hours making them.","我花几个小时制作。"],["They disappear in two bites.","大家两口就吃没了！"],["So why do I still make them?","那我为什么还要做呢？"],["My tired back asks me the same thing.","我这酸痛的老腰也在问同样的问题。"],["But I love our parties:","可是我喜欢我们的聚会："],["old friends, full mouths, and big laughs.","老朋友相聚，吃得开心，笑声不断。"],["Then someone says, “Bring them next time!”","然后又有人说：“下次再带来啊！”"],["I love those words, “next time.”","我喜欢“下次”这两个字。"],["They mean we hope to meet again.","因为它意味着我们还盼着再次相聚。"],["So yes, my friends, I'll bring the mooncakes.","好吧，朋友们，月饼我会带来。"],["And, if you don't mind…","如果你们不介意……"],["I'll bring me, too.","我把自己也带来！"]];
 function mooncakeStory(p){
  const rows=mooncakeStoryRows;
- el('h2','📖 小故事阅读',p);el('h3',"Grandma's Special Snow Skin Mooncakes",p,'story-title');el('p','姨婆的拿手美食——奶黄冰皮月饼',p,'en');
- el('p','我的生活故事 · 中英文对照 · 浏览器英文朗读',p,'muted');
+ el('h2','📖 小故事阅读',p);el('h3',"My Mooncakes Are More Popular Than Me!",p,'story-title');el('p','我的月饼比我还受欢迎！',p,'en');
+ el('p','我的生活故事 · 中英文对照 · 浏览器英文朗读（Aria 标准录音待补）',p,'muted');
+ const box=el('div','',p);box.style.cssText='margin:16px auto 20px;max-width:512px';
+ const pic=el('img','',box);pic.src='./story-mooncakes.jpg';pic.alt='一盘色彩缤纷的奶黄冰皮月饼';pic.style.cssText='display:block;width:100%;height:auto;border-radius:14px';
  const controls=el('div','',p);
  const read=(start=0,end=rows.length)=>speak(rows.slice(start,end).map(r=>r[0]).join(' '),.8,1,null,'Aria');
  btn('🔊 全文朗读',()=>read(),controls).className='primary';
@@ -2057,7 +2059,7 @@ render();
   {id:'tenth',course:9,title:'一个STOP牌和一张200加元的罚单'},
   {id:'pharmacy',course:10,title:'Refill？还是填表？'},
   {id:'jointAccount',course:11,title:'联名账户被冻结'},
-  {id:'mooncake',course:null,title:'姨婆的拿手美食——奶黄冰皮月饼'}
+  {id:'mooncake',course:null,title:'我的月饼比我还受欢迎！'}
  ];
  const selections={};const previous=render;
  render=function(){
