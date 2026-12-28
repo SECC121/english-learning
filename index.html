@@ -1557,18 +1557,27 @@ function jointAccountStory(p){
  }
  btn('🔊 全文朗读',()=>read(),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,jointAccountStoryData.map(r=>r.slice(0,2)),read);
 }
-const mooncakeStoryRows=[["Every time our seniors have a party, my friends ask me,","每次长者聚会，朋友们总会问我："],["“Will you bring your custard mooncakes?”","“你会带奶黄月饼来吗？”"],["Not “How are you?”","不问“你好吗？”"],["Not “How are your knees?”","也不问“膝盖怎么样？”"],["Just “Mooncakes?”","只问：“月饼呢？”"],["I thought they invited me.","我原以为他们请的是我。"],["Now I think they invite my mooncakes.","现在看来，他们请的是我的月饼。"],["I am just the delivery lady!","我不过是个送货阿姨！"],["People say, “For you, it's a piece of cake!”","人家说：“对你来说，小菜一碟啦！”"],["No, no. Cake is easy.","不，不，蛋糕才容易。"],["This is MOONCAKE!","这可是月饼啊！"],["Twenty-five grams of snow skin.","冰皮25克。"],["Twenty-five grams of custard.","奶黄馅25克。"],["Not twenty-four. Not twenty-six.","不能是24克，也不能是26克。"],["I watch that little scale like a hawk.","我目不转睛地盯着那台小秤。"],["I never watch my own weight like that!","称自己的体重，我都没这么认真！"],["I spend hours making them.","我花几个小时制作。"],["They disappear in two bites.","大家两口就吃没了！"],["So why do I still make them?","那我为什么还要做呢？"],["My tired back asks me the same thing.","我这酸痛的老腰也在问同样的问题。"],["But I love our parties:","可是我喜欢我们的聚会："],["old friends, full mouths, and big laughs.","老朋友相聚，吃得开心，笑声不断。"],["Then someone says, “Bring them next time!”","然后又有人说：“下次再带来啊！”"],["I love those words, “next time.”","我喜欢“下次”这两个字。"],["They mean we hope to meet again.","因为它意味着我们还盼着再次相聚。"],["So yes, my friends, I'll bring the mooncakes.","好吧，朋友们，月饼我会带来。"],["And, if you don't mind…","如果你们不介意……"],["I'll bring me, too.","我把自己也带来！"]];
+const mooncakeStoryData=[["Every time our seniors have a party, my friends ask me,","每次长者聚会，朋友们总会问我：",3.695,7.189],["“Will you bring your custard mooncakes?”","“你会带奶黄月饼来吗？”",7.561,9.489],["Not “How are you?”","不问“你好吗？”",10.643,11.677],["Not “How are your knees?”","也不问“膝盖怎么样？”",12.806,14.183],["Just “Mooncakes?”","只问：“月饼呢？”",15.341,16.501],["I thought they invited me.","我原以为他们请的是我。",17.657,19.077],["Now I think they invite my mooncakes.","现在看来，他们请的是我的月饼。",20.203,22.602],["I am just the delivery lady!","我不过是个送货阿姨！",23.758,25.525],["People say, “For you, it's a piece of cake!”","人家说：“对你来说，小菜一碟啦！”",26.676,29.658],["No, no. Cake is easy.","不，不，蛋糕才容易。",30.831,34.085],["This is MOONCAKE!","这可是月饼啊！",35.229,36.403],["Twenty-five grams of snow skin.","冰皮25克。",37.59,39.787],["Twenty-five grams of custard.","奶黄馅25克。",40.897,42.837],["Not twenty-four. Not twenty-six.","不能是24克，也不能是26克。",44.01,47.707],["I watch that little scale like a hawk.","我目不转睛地盯着那台小秤。",48.865,51.115],["I never watch my own weight like that!","称自己的体重，我都没这么认真！",52.29,54.499],["I spend hours making them.","我花几个小时制作。",55.685,57.412],["They disappear in two bites.","大家两口就吃没了！",58.537,60.362],["So why do I still make them?","那我为什么还要做呢？",61.516,63.182],["My tired back asks me the same thing.","我这酸痛的老腰也在问同样的问题。",64.308,66.781],["But I love our parties:","可是我喜欢我们的聚会：",67.889,69.296],["old friends, full mouths, and big laughs.","老朋友相聚，吃得开心，笑声不断。",69.569,72.643],["Then someone says, “Bring them next time!”","然后又有人说：“下次再带来啊！”",73.778,76.452],["I love those words, “next time.”","我喜欢“下次”这两个字。",77.583,79.788],["They mean we hope to meet again.","因为它意味着我们还盼着再次相聚。",80.911,82.707],["So yes, my friends, I'll bring the mooncakes.","好吧，朋友们，月饼我会带来。",83.815,87.008],["And, if you don't mind…","如果你们不介意……",88.161,89.787],["I'll bring me, too.","我把自己也带来！",90.958,92.404]];
 function mooncakeStory(p){
- const rows=mooncakeStoryRows;
- el('h2','📖 小故事阅读',p);el('h3',"My Mooncakes Are More Popular Than Me!",p,'story-title');el('p','我的月饼比我还受欢迎！',p,'en');
- el('p','我的生活故事 · 中英文对照 · 浏览器英文朗读（Aria 标准录音待补）',p,'muted');
+ el('h2','📖 小故事阅读',p);el('h3','My Mooncakes Are More Popular Than Me!',p,'story-title');el('p','我的月饼比我还受欢迎！',p,'en');el('p','英语小故事 · Aria 标准朗读 · 中英文滚动字幕',p,'story-rate');
  const box=el('div','',p);box.style.cssText='margin:16px auto 20px;max-width:512px';
- const pic=el('img','',box);pic.src='./story-mooncakes.jpg';pic.alt='一盘色彩缤纷的奶黄冰皮月饼';pic.style.cssText='display:block;width:100%;height:auto;border-radius:14px';
- const controls=el('div','',p);
- const read=(start=0,end=rows.length)=>speak(rows.slice(start,end).map(r=>r[0]).join(' '),.8,1,null,'Aria');
- btn('🔊 全文朗读',()=>read(),controls).className='primary';
- btn('停止朗读',()=>{cancelSpeech();stopPlayback()},controls);
- storyLanguageToggle(p,controls);renderStoryParagraphs(p,rows,read);
+ const video=el('video','',box);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster='./story-mooncakes-poster.jpg';video.src='./story-mooncakes.mp4';video.setAttribute('aria-label','我的月饼比我还受欢迎！：逐词朗读视频');video.style.cssText='display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#103333;border-radius:14px';
+ const hint=el('p','',box,'muted');hint.setAttribute('role','status');
+ video.addEventListener('error',()=>{hint.textContent='视频暂时无法播放，请刷新网页后重试。'});
+ video.addEventListener('play',()=>{if(micBusy()){video.pause();setStatus('请先结束录音。');return}stopScene();cancelSpeech();document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()});if(player){player.pause();player=null}});
+ const controls=el('div','',p),audio=el('audio','',p);audio.hidden=true;audio.preload='metadata';audio.src='./story-mooncakes.mp3';
+ let limit=null,seekTo=null;
+ function stop(){limit=null;seekTo=null;audio.pause();if(player===audio)player=null}
+ audio.addEventListener('loadedmetadata',()=>{if(seekTo!==null){audio.currentTime=seekTo;seekTo=null}});
+ audio.addEventListener('timeupdate',()=>{if(limit!==null&&seekTo===null&&audio.currentTime>=limit)stop()});
+ audio.addEventListener('ended',stop);audio.addEventListener('error',()=>{stop();hint.textContent='录音暂时无法播放，请检查网络后重试。'});
+ function read(start=0,end=mooncakeStoryData.length,full=false){
+  if(micBusy()){setStatus('请先结束录音。');return}stopScene(false);stopPlayback();cancelSpeech();hint.textContent='';
+  const row=mooncakeStoryData[start],last=mooncakeStoryData[end-1];limit=last[3]+.09;seekTo=full?0:Math.max(0,row[2]-.03);
+  if(audio.readyState>=1){try{audio.currentTime=seekTo;seekTo=null}catch(e){}}
+  player=audio;audio.play().catch(()=>{stop();hint.textContent='录音暂时无法播放，请再点一次。'});
+ }
+ btn('🔊 全文朗读',()=>read(0,mooncakeStoryData.length,true),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,mooncakeStoryData.map(r=>r.slice(0,2)),read);
 }
 window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory,jointAccount:jointAccountStory,mooncake:mooncakeStory};
 
