@@ -1,0 +1,82 @@
+name: Ryan Episode 05 - Guy -15%
+on:
+  push:
+    branches: [ryan-05-voice]
+    paths: ['.github/workflows/ryan05-voice.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing voice engine
+        run: python -m pip install edge-tts
+      - name: Generate story audio and subtitle timing
+        run: |
+          mkdir -p output
+          cat > story.txt <<'STORY'
+          The Little Frog and His iPad
+
+          Once upon a time, there was a little frog who loved his iPad.
+
+          Every day, he lay in bed with his legs crossed, swiping through pictures and watching videos.
+
+          “Why go outside?” he said proudly. “I’ve got the whole world right here!”
+
+          One sunny morning, his friend, a little fox, came to visit.
+
+          She was wearing a yellow helmet and carrying a backpack.
+
+          “Come on!” said the fox. “Let’s go and explore the world!”
+
+          “Why bother?” replied the frog. “I can travel around the world without getting out of bed!”
+
+          “Have you ever been to the seaside?” asked the fox.
+
+          “Of course! I went there this morning… on my iPad!”
+
+          “Do you know how big the ocean is?”
+
+          “Easy! It’s exactly the size of my iPad!”
+
+          “And how high is a mountain?”
+
+          “Not very high. I can make it smaller with two fingers!”
+
+          The fox couldn’t help smiling.
+
+          “But have you ever climbed a mountain? Splashed in the ocean? Smelled the flowers in a forest?”
+
+          The frog shook his head.
+
+          “No, but I’ve seen them all on my iPad!”
+
+          “Seeing is one thing,” said the fox. “Feeling is another. Come with me!”
+
+          At last, the frog put down his iPad, hopped out of bed and followed the fox.
+
+          Together they climbed a mountain, walked through a forest and splashed in the ocean.
+
+          The frog felt the wind on his face, smelled the sweet flowers and heard the birds singing.
+
+          “Wow!” he cried. “The real world is even more wonderful than the pictures!”
+
+          Then the frog grew very quiet and thoughtful.
+
+          “The mountains are so high, and the ocean is so huge,” he said.
+
+          “So how can they all fit inside my little iPad?”
+
+          “That’s a great question!” said the fox. “Let’s go and ask Ryan!”
+          STORY
+          edge-tts --voice en-US-GuyNeural --rate=-15% --file story.txt --write-media output/Ryan_05_Guy.mp3 --write-subtitles output/Ryan_05_Guy.srt
+      - name: Save audio and timing
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ryan-05-Guy
+          path: output/
+          retention-days: 1
