@@ -13,7 +13,7 @@
 .weather-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#254768;padding:8px 2px;border-radius:7px;font-size:14px;min-width:0;text-align:center;line-height:1.25}
 .weather-day strong{font-size:22px}.weather-symbol{font-size:23px}
 @media(max-width:560px){.weather-days{grid-template-columns:repeat(4,minmax(0,1fr))}.weather-tv{padding:12px}.weather-day{font-size:15px}}
-</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.44</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
+</style><style>.scene{background:#e5f3fa;border-radius:14px;padding:10px;text-align:center}.scene svg{width:100%;max-height:300px}.scene .mouth{transform-box:fill-box;transform-origin:center}.scene .talking .mouth{animation:mouth .24s alternate infinite}.scene .talking .halo{stroke:#e39b22;stroke-width:5}.scene .subtitle{background:#173d36;color:white;border-radius:12px;padding:12px;min-height:115px}.scene .subtitle .en{font-size:24px}.scene select{font:inherit;padding:8px;max-width:100%}@keyframes mouth{from{transform:scaleY(.35)}to{transform:scaleY(1.5)}}@media(prefers-reduced-motion:reduce){.scene .talking .mouth{animation:none}}</style><style>.answer-celebration{color:#087a36;font-size:inherit;font-weight:650;line-height:1.5}</style><main><header><h1>古稀海外学英语</h1><p id="siteMotto" style="margin:5px 0 10px;color:#fff2b5;font-size:clamp(18px,4.5vw,23px);line-height:1.6;font-weight:650">活到老，学到老，快乐学英语</p><div id="siteVisits" style="font-size:18px;line-height:1.5;margin:4px 0 10px;color:#e2f5ed" role="status" aria-live="polite" title="每次打开或刷新网站，访问热度增加一点">访问热度：<strong id="siteVisitCount" style="font-size:22px;color:#fff2b5;font-variant-numeric:tabular-nums">统计中…</strong></div><span id="lessonTitle" hidden></span> <small id="appVersion">V9.45</small></header><div id="updateBar" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:8px 0 4px"><div id="updateStatus" role="status" aria-live="polite" style="font-size:16px;line-height:1.5;flex:1 1 130px;color:#506760"></div><button id="checkUpdate" type="button" style="margin:0;font-size:18px;font-weight:700;min-height:48px;padding:8px 14px;border:1px solid #17685c;background:white;color:#17685c">🔄 检查更新</button></div><style>
 #homeView[hidden],#courseView[hidden],#lessonTitle[hidden],#courseAI[hidden]{display:none!important}
 #homeView{margin-top:12px}
 #homeView h2{font-size:25px;margin:14px 0 12px}
@@ -899,7 +899,7 @@ render();
 
 <script>
 (function(){
-  const version='V9.44';
+  const version='V9.45';
   document.getElementById('appVersion').textContent=version;
   const button=document.getElementById('checkUpdate'), status=document.getElementById('updateStatus'), bar=document.getElementById('updateBar');
   const current=new URL(location.href);
@@ -1150,7 +1150,7 @@ render=function(){
  }
 };
 integrateListening();
-document.getElementById('appVersion').textContent='V9.44';
+document.getElementById('appVersion').textContent='V9.45';
 render();
 })();
 </script>
@@ -1618,7 +1618,40 @@ function teaEggStory(p){
  drawQuiz();
 }
 
-window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory,jointAccount:jointAccountStory,mooncake:mooncakeStory,teaEggs:teaEggStory};
+const doughStoryData=[["Grandma’s Battle with Dough","姨婆的面食之旅",0.23,1.85],["Grandma grew up in southern China.","姨婆在中国南方长大。",2.98,5.12],["She was a good cook, but making food from dough was a different story.","她的厨艺还不错，可做面食就是另一回事了。",6.27,10.45],["After moving to Toronto, she often enjoyed the delicious steamed buns and dumplings made by her neighbours from Changchun.","来到多伦多后，她经常品尝来自长春的邻居做的香喷喷的馒头和饺子。",11.61,19.3],["One day, Grandma decided to make them herself.","有一天，姨婆决定自己动手做。",20.42,23.53],["“How hard can it be?” she thought.","她心想：“能有多难呢？”",24.84,26.94],["Round One: Rock-Hard Buns","第一回合：铁蛋馒头",28.11,30.3],["Grandma’s first steamed buns were as hard as rocks.","姨婆第一次蒸的馒头硬得像石头。",31.44,34.66],["The kitchen was a mess, with flour everywhere.","厨房一片狼藉，到处都是面粉。",35.81,38.75],["Her family suggested, “Why not just buy them from the supermarket?”","家人建议道：“干吗不直接去超市买呢？”",39.93,44.08],["But Grandma refused to give up.","但姨婆不肯放弃。",45.27,47.14],["At least her buns were good for weightlifting!","至少她的馒头可以用来练举重！",48.34,50.81],["Round Two: Baozi Trouble","第二回合：再做包子我与你急！",51.94,53.96],["Next, Grandma tried making baozi.","接下来，姨婆尝试做包子。",55.1,57.69],["On her first try, the filling burst out.","第一次，包子露馅了。",58.83,61.55],["On her second try, the dough didn’t rise.","第二次，面没发起来。",62.73,65.49],["On her third try... six out of seven baozi collapsed!","第三次……七个包子塌了六个！",66.64,70.39],["Grandpa broke one open and peered inside.","老头掰开一个包子，仔细往里看。",71.57,74.3],["“Is this a baozi or a plain bun? Where’s the filling?”","“这到底是包子，还是馒头？馅儿呢？”",75.5,79.61],["Grandma didn’t know whether to laugh or cry.","姨婆哭笑不得。",80.76,83.37],["“If you make baozi again,” Grandpa warned, “I’m going to get mad!”","“你再做包子，”老头警告说，“我就与你急！”",84.53,88.57],["Round Three: Beautiful on the Inside","第三回合：心灵美饺子",89.75,92.27],["This time, Grandma decided to make dumplings.","这一次，姨婆决定做饺子。",93.46,96.73],["She rolled out the wrappers, and Grandpa filled and folded them.","姨婆擀皮，老头包饺子。",97.88,101.74],["They made a great team!","老两口配合得真不错！",102.87,104.34],["The dumplings came in all shapes and sizes.","饺子各种形状、大小不一。",105.45,108.27],["Some were fat, some were thin, and none of them would win a beauty contest.","有的胖，有的瘦，没一个能在选美比赛中获奖。",109.42,114.08],["But when Grandpa took his first bite, his eyes lit up.","但老头刚吃第一口，眼睛就亮了。",115.25,118.73],["“Wow! These are delicious!”","“哇！太好吃了！”",119.93,122.91],["Grandma smiled proudly.","姨婆自豪地笑了。",124.06,125.72],["Their hard work had finally paid off!","功夫终于不负有心人！",126.86,129.04],["Who says dumplings have to be beautiful?","谁说饺子非得长得漂亮？",130.4,132.67],["It’s what’s inside that counts!","内在美才是最重要的！",133.81,135.66],["Not pretty on the outside, but wonderful on the inside!","外表不够美，贵在心灵美！",136.81,140.4]];
+function doughStory(p){
+ el('h2','📖 小故事阅读',p);el('h3','Grandma’s Battle with Dough',p,'story-title');el('p','姨婆的面食之旅',p,'en');el('p','英语小故事 · Aria 慢速朗读（−15%） · 中英文逐句字幕',p,'story-rate');
+ const box=el('div','',p);box.style.cssText='margin:16px auto 20px;max-width:512px';
+ const video=el('video','',box);video.controls=true;video.playsInline=true;video.preload='metadata';video.poster='./story-dough-poster.jpg';video.src='./story-dough.mp4';video.setAttribute('aria-label','姨婆的面食之旅：逐句朗读视频');video.style.cssText='display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#103333;border-radius:14px';
+ const hint=el('p','',box,'muted');hint.setAttribute('role','status');
+ video.addEventListener('error',()=>{hint.textContent='视频暂时无法播放，请刷新网页后重试。'});
+ video.addEventListener('play',()=>{if(micBusy()){video.pause();setStatus('请先结束录音。');return}stopScene();cancelSpeech();document.querySelectorAll('video').forEach(v=>{if(v!==video)v.pause()});if(player){player.pause();player=null}});
+ const controls=el('div','',p),audio=el('audio','',p);audio.hidden=true;audio.preload='metadata';audio.src='./story-dough.mp3';
+ let limit=null,seekTo=null;
+ function stop(){limit=null;seekTo=null;audio.pause();if(player===audio)player=null}
+ audio.addEventListener('loadedmetadata',()=>{if(seekTo!==null){audio.currentTime=seekTo;seekTo=null}});
+ audio.addEventListener('timeupdate',()=>{if(limit!==null&&seekTo===null&&audio.currentTime>=limit)stop()});
+ audio.addEventListener('ended',stop);audio.addEventListener('error',()=>{stop();hint.textContent='录音暂时无法播放，请检查网络后重试。'});
+ function read(start=0,end=doughStoryData.length,full=false){
+  if(micBusy()){setStatus('请先结束录音。');return}stopScene(false);stopPlayback();cancelSpeech();hint.textContent='';
+  const row=doughStoryData[start],last=doughStoryData[end-1];limit=last[3]+.09;seekTo=full?0:Math.max(0,row[2]-.03);
+  if(audio.readyState>=1){try{audio.currentTime=seekTo;seekTo=null}catch(e){}}
+  player=audio;audio.play().catch(()=>{stop();hint.textContent='录音暂时无法播放，请再点一次。'});
+ }
+ btn('🔊 全文朗读',()=>read(0,doughStoryData.length,true),controls).className='primary';btn('停止朗读',()=>{stop();cancelSpeech();stopPlayback()},controls);storyLanguageToggle(p,controls);renderStoryParagraphs(p,doughStoryData.map(r=>r.slice(0,2)),read);
+
+ el('h3','重点词汇与实用表达',p);
+ const words=[["battle","战斗；较量"],["dough","面团"],["a different story","那可就是另一回事了"],["How hard can it be?","能有多难呢？"],["as hard as rocks","硬得像石头"],["refuse to give up","不肯放弃"],["weightlifting","举重"],["filling","馅料"],["burst out","冲出；爆出"],["collapse","塌陷"],["whether to laugh or cry","哭笑不得"],["all shapes and sizes","各种形状和大小"],["one’s eyes lit up","眼睛顿时一亮"],["hard work pays off","功夫不负有心人"],["It’s what’s inside that counts!","内在美才是最重要的！"]];
+ words.forEach(([en,zh])=>{const card=el('div','',p,'story-paragraph');el('p',en,card,'story-en');el('p',zh,card,'story-cn')});
+ el('h3','阅读理解',p);
+ const questions=[["Where did Grandma grow up?",["In southern China.","In Toronto.","In Changchun."],0],["What were Grandma’s first steamed buns like?",["Soft and sweet.","As hard as rocks.","Very small."],1],["What happened on her third baozi attempt?",["All seven were perfect.","The filling was too salty.","Six out of seven collapsed."],2],["How did Grandma and Grandpa make dumplings?",["Grandma rolled out wrappers; Grandpa filled and folded them.","Grandpa made everything alone.","They bought them at the supermarket."],0],["What is the main message of the story?",["Dumplings must look beautiful.","Hard work pays off, and it's what's inside that counts.","Never try new things."],1]];
+ const quiz=el('div','',p,'story-quiz');
+ const answers={};
+ function drawQuiz(){quiz.replaceChildren();questions.forEach(([q,opts,correct],i)=>{const card=el('div','',quiz,'story-paragraph');el('p',(i+1)+'. '+q,card,'story-en');opts.forEach((opt,k)=>{const b=btn(String.fromCharCode(65+k)+'. '+opt,()=>{answers[i]=k;drawQuiz()},card);if(answers[i]===k)b.className='active'});if(answers[i]!==undefined)el('p',answers[i]===correct?'👏 太棒了！回答正确！':'再试一次！',card,answers[i]===correct?'answer-celebration':'bad')});el('p','已答对 '+questions.filter((q,i)=>answers[i]===q[2]).length+' / '+questions.length+' 题',quiz,'muted');btn('重新练习',()=>{Object.keys(answers).forEach(k=>delete answers[k]);drawQuiz()},quiz)}
+ drawQuiz();
+}
+
+window.gxSharedStoryRenderers={first:story,second:lesson2Story,third:lesson3Story,fourth:lesson4Story,ninth:lesson9Story,pharmacy:pharmacyStory,tourist:touristStory,jointAccount:jointAccountStory,mooncake:mooncakeStory,teaEggs:teaEggStory,dough:doughStory};
 
 render();
 })();
@@ -2108,7 +2141,8 @@ render();
   {id:'pharmacy',course:10,title:'Refill？还是填表？'},
   {id:'jointAccount',course:11,title:'联名账户被冻结'},
   {id:'mooncake',course:null,title:'我的月饼比我还受欢迎！'},
-  {id:'teaEggs',course:null,title:'姨婆的招牌茶叶蛋'}
+  {id:'teaEggs',course:null,title:'姨婆的招牌茶叶蛋'},
+  {id:'dough',course:null,title:'姨婆的面食之旅'}
  ];
  const selections={};const previous=render;
  render=function(){
