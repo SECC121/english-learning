@@ -1,0 +1,62 @@
+name: Ryan Episode 06 - Lightning Man Guy -15%
+on:
+  push:
+    branches: [ryan-06-lightning-voice-20261230]
+    paths: ['.github/workflows/ryan06-voice.yml']
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install voice engine
+        run: python -m pip install edge-tts
+      - name: Narrate the story
+        run: |
+          mkdir -p output
+          cat > story.tsv <<'STORY'
+          01	Lightning Man was livestreaming when two “tech experts” came to visit.
+          02	Lightning Man! This is our latest AI-powered invisible suit.
+          03	There's only one in the whole world! Only really smart people can see it!
+          04	Lightning Man took off his old suit. The two experts waved their hands.
+          05	All done! Wow! You look amazing!
+          06	Lightning Man looked down. There was nothing there!
+          07	But millions of people were watching! Wow! So cool!
+          08	Comments flooded the screen.
+          09	Amazing! Looking good! Only fools wouldn't like it!
+          10	Just then, Little Fox arrived, wearing her yellow helmet and carrying her backpack.
+          11	She looked at the screen and shouted,
+          12	Lightning Man! You're only wearing your shorts!
+          13	Lightning Man waved his hand. You just don't understand high-tech stuff!
+          14	Suddenly, the alarm went off! Troublemaking robots were attacking!
+          15	Lightning Man rushed forward. Check out my AI suit!
+          16	Splat! A big blob of sticky mud covered him from head to toe.
+          17	Why isn't my suit working?
+          18	Likes don't make it true.
+          STORY
+          python - <<'PY'
+          import asyncio, pathlib, edge_tts
+          async def main():
+              lines = pathlib.Path('story.tsv').read_text().splitlines()
+              for line in lines:
+                  idx, text = line.split('\t', 1)
+                  for attempt in range(3):
+                      try:
+                          await edge_tts.Communicate(text, voice="en-US-GuyNeural", rate="-15%").save(f"output/{idx}.mp3")
+                          break
+                      except Exception:
+                          if attempt == 2:
+                              raise
+                          await asyncio.sleep(2)
+          asyncio.run(main())
+          PY
+      - name: Save voice segments
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ryan-06-Guy
+          path: output/
+          retention-days: 1
