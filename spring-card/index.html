@@ -78,6 +78,17 @@ footer{max-width:1180px;margin:auto;padding:18px 30px 28px;color:#9c7864;border-
 dialog{border:0;border-radius:20px;background:#fffaf4;padding:20px;max-width:min(92vw,520px);max-height:92dvh;overflow:auto;color:var(--ink);box-shadow:0 10px 60px #0004}
 dialog::backdrop{background:#24150ab0}dialog h2{margin-bottom:5px}dialog p{margin:8px 0 12px;font-size:16px}dialog img{display:block;width:100%;max-height:60vh;object-fit:contain;background:#eee;border-radius:6px;margin:12px 0}
 .mobile-preview{display:none}.dialog-actions{display:flex;gap:10px;flex-wrap:wrap}.dialog-actions button,.dialog-actions a{flex:1;border-radius:12px;min-height:49px;text-align:center;padding:10px 14px;text-decoration:none;font-weight:700;font-size:17px}.dialog-actions a{background:var(--red);color:white}.dialog-actions button{background:#fff;border:1px solid #ddd;color:var(--ink)}
+[hidden]{display:none!important}.video-info{margin:12px 0 0;font-size:16px;color:#705a4b;background:#fbf1e7;padding:10px 12px;border-radius:10px}
+#videoShelf{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+#videoShelf video{display:block;width:1px;height:1px}
+.video-controls{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;margin-top:14px}
+.video-controls .secondary{grid-column:1/-1;font-size:18px;min-height:50px}
+.audio-choice{display:flex;align-items:center;gap:8px;font-size:15px;color:#674d41;cursor:pointer}
+.audio-choice input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.video-time{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cancel-export{min-height:46px;font-size:16px;margin-top:10px}
+button:disabled{opacity:.65;cursor:not-allowed}.status:empty{display:none}
+dialog video{display:block;width:100%;max-height:58vh;background:#18100b;border-radius:8px;margin:12px 0;object-fit:contain}.dialog-actions button{white-space:nowrap}
 @media(max-width:800px){main{padding:24px 16px 32px}.head{padding:13px 16px}.brand{font-size:16px;gap:8px}.seal{width:35px;height:35px}.year{font-size:13px}.intro{display:block;margin-bottom:20px}.intro p{font-size:16px}.privacy{margin-top:10px;white-space:normal}.workspace{display:flex;flex-direction:column;gap:18px}.editor,.preview{width:100%;padding:18px;border-radius:18px}.preview{position:static}.step{padding-bottom:21px;margin-bottom:21px}.templates{gap:8px}.template{padding:5px 5px 8px}.template strong{font-size:14px}.stage{max-width:420px}.preview-head{margin-bottom:12px}.mobile-preview{display:flex;margin-top:20px}}
 @media(max-width:360px){.year{display:none}.template strong{font-size:13px}.editor,.preview{padding:13px}.brand{font-size:15px}}
 </style>
@@ -85,15 +96,16 @@ dialog::backdrop{background:#24150ab0}dialog h2{margin-bottom:5px}dialog p{margi
 <body>
 <header><div class="head"><div class="brand"><span class="seal">福</span>姨婆 · 春节贺卡制作器</div><span class="year">2027 · 丁未羊年</span></div></header>
 <main>
-<div class="intro"><div><h1>把新春祝福，送给牵挂的人</h1><p>选一张照片，写一句心意，做成自己的春节贺卡。</p></div><div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>照片仅在本机处理</div></div>
+<div class="intro"><div><h1>把新春祝福，送给牵挂的人</h1><p>选一张照片或一段视频，写一句心意，做成自己的春节贺卡。</p></div><div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>照片仅在本机处理</div></div>
 <div class="workspace">
 <section class="editor" aria-label="制作贺卡">
 <div class="step">
-<h2><span class="num">1</span>上传自己的照片</h2>
-<input type="file" id="file" accept="image/*">
-<button class="upload" id="upload" type="button"><span class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 6"/></svg></span><span><strong id="uploadLabel">点击选择照片</strong><small>个人照、夫妻合影、全家福均可</small></span></button>
-<div class="photo-meta" id="photoMeta"><span id="photoName"></span><button class="linkbtn" id="remove" type="button">移除照片</button></div>
+<h2><span class="num">1</span>上传自己的照片或视频</h2>
+<input type="file" id="file" accept="image/*,video/*">
+<button class="upload" id="upload" type="button"><span class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 6"/></svg></span><span><strong id="uploadLabel">选择照片或视频</strong><small>照片或拜年短视频均可（视频最长30秒）</small></span></button>
+<div class="photo-meta" id="photoMeta"><span id="photoName"></span><button class="linkbtn" id="remove" type="button">移除素材</button></div>
 <div class="fit" id="fit"><button class="on" data-fit="contain" aria-pressed="true">完整显示</button><button data-fit="cover" aria-pressed="false">填满相框</button></div>
+<p class="video-info" id="videoInfo" hidden></p><div id="videoShelf" aria-hidden="true"></div>
 <div id="fileError" role="status" style="color:#a2242e;font-size:15px"></div>
 </div>
 <div class="step">
@@ -120,14 +132,15 @@ dialog::backdrop{background:#24150ab0}dialog h2{margin-bottom:5px}dialog p{margi
 <section class="preview" id="preview" aria-label="贺卡预览">
 <div class="preview-head"><h2>我的贺卡</h2><span class="live">实时预览</span></div>
 <div class="stage"><canvas id="card" width="1080" height="1440" role="img" aria-label="春节贺卡的实时预览"></canvas></div>
-<div class="actions"><button class="primary" id="save"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>保存高清贺卡</button><button class="secondary" id="share"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M12 16V3m-4 4 4-4 4 4"/><path d="M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>分享贺卡</button></div>
-<p class="hint">保存成图片，即可发送给亲友。无需AI会员。</p>
+<div class="video-controls" id="videoControls" hidden><button class="secondary" id="playVideo" type="button">播放视频预览</button><label class="audio-choice"><input type="checkbox" id="keepAudio" checked> 保留原视频声音</label><span id="videoTime" class="video-time">0:00 / 0:00</span></div>
+<div class="actions"><button class="primary" id="save"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span id="saveLabel">保存高清贺卡</span></button><button class="secondary" id="share"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M12 16V3m-4 4 4-4 4 4"/><path d="M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><span id="shareLabel">分享贺卡</span></button></div>
+<button class="secondary cancel-export" id="cancelExport" type="button" hidden>取消制作视频</button><p class="hint" id="saveHint">保存成图片，即可发送给亲友。无需AI会员。</p>
 <div id="status" class="status" role="status"></div>
 </section>
 </div>
 </main>
 <footer>姨婆点滴分享 · 愿大家新春快乐，平安喜乐！</footer>
-<dialog id="saveDialog"><h2>贺卡制作完成！</h2><p>点击下载图片；手机也可以长按下面的贺卡，选择存储图片。</p><img id="savedImage" alt="您制作的春节贺卡"><div class="dialog-actions"><a id="download" download="我的2027春节贺卡.png">下载图片</a><button id="closeDialog">返回</button></div></dialog>
+<dialog id="saveDialog"><h2 id="resultTitle">贺卡制作完成！</h2><p id="resultHint">点击下载图片；手机也可以长按下面的贺卡，选择存储图片。</p><img id="savedImage" alt="您制作的春节贺卡"><video id="savedVideo" controls playsinline hidden></video><div class="dialog-actions"><a id="download" download="我的2027春节贺卡.png">下载图片</a><button id="shareResult" type="button" hidden>分享文件</button><button id="closeDialog">返回</button></div></dialog>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -138,6 +151,9 @@ const palette={
  jade:{top:"#f7f4e7",bottom:"#d9e4d4",gold:"#7a4b36",line:"#64806a",text:"#284b3e",soft:"#5a6c53",photo:"#9eb39f",pattern:"#52735b",type:"jade"}
 };
 let current="red",photo=null,fit="contain",photoUrl=null,request=0,savedURL=null;
+let kind="photo",clipDuration=0,previewRAF=0,exporting=false,cancelRecord=null,audioGraph=null,savedBlob=null,savedName="";
+const VIDEO_LIMIT=30;
+const videoBase=document.createElement("canvas"); videoBase.width=W;videoBase.height=H;
 const fontSerif='"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
 const fontSans='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
 function rounded(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
@@ -155,7 +171,7 @@ function backdrop(c,p){let g=c.createLinearGradient(0,0,850,1440);g.addColorStop
  else {branch(c,63,62,1,p);branch(c,1017,62,-1,p)}
 }
 function photoBox(c,p,image,mode,small){const x=94,y=360,w=892,h=641; c.save();c.shadowColor="#250e1c55";c.shadowBlur=26;c.shadowOffsetY=8;rounded(c,x-9,y-9,w+18,h+18,25);c.fillStyle=p.gold;c.fill();c.restore();c.fillStyle=p.photo;rounded(c,x,y,w,h,17);c.fill();c.save();rounded(c,x,y,w,h,17);c.clip();
- if(image){const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height; if(mode==="cover"){const scale=Math.max(w/iw,h/ih);c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale)}else{const scale=Math.max(w/iw,h/ih);c.save();c.filter="blur(28px)";c.globalAlpha=.45;c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale);c.restore();const z=Math.min(w/iw,h/ih);c.drawImage(image,x+(w-iw*z)/2,y+(h-ih*z)/2,iw*z,ih*z)}}
+ if(image){const iw=image.videoWidth||image.naturalWidth||image.width,ih=image.videoHeight||image.naturalHeight||image.height; if(mode==="cover"){const scale=Math.max(w/iw,h/ih);c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale)}else{const scale=Math.max(w/iw,h/ih);c.save();c.filter=image.videoWidth?"none":"blur(28px)";c.globalAlpha=image.videoWidth ? .18 : .45;c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale);c.restore();const z=Math.min(w/iw,h/ih);c.drawImage(image,x+(w-iw*z)/2,y+(h-ih*z)/2,iw*z,ih*z)}}
  else {let g=c.createLinearGradient(x,y,x+w,y+h);const clr=p.type==="red"?["#f2d3bd","#d6a787"]:p.type==="gold"?["#f4e2bd","#d4ba8a"]:["#e1e9d9","#b5cbb6"];g.addColorStop(0,clr[0]);g.addColorStop(1,clr[1]);c.fillStyle=g;c.fillRect(x,y,w,h); c.strokeStyle=p.type==="red"?"#ac6c5e":p.line;c.lineWidth=7;rounded(c,x+w/2-50,y+h/2-90,100,86,12);c.stroke();c.beginPath();c.arc(x+w/2-21,y+h/2-63,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(x+w/2-45,y+h/2-15);c.lineTo(x+w/2-16,y+h/2-40);c.lineTo(x+w/2+6,y+h/2-22);c.lineTo(x+w/2+25,y+h/2-49);c.lineTo(x+w/2+48,y+h/2-20);c.stroke(); text(c,small?"您的照片":"上传您的照片",x+w/2,y+h/2+46,38,p.type==="red"?"#854d41":p.text,"600",fontSans);}
  c.restore();c.strokeStyle=p.type==="jade"?"#8e7761":p.line;c.lineWidth=2;rounded(c,x-5,y-5,w+10,h+10,22);c.stroke();
 }
@@ -168,22 +184,171 @@ function draw(canvas,style,img,mode,title,greeting,signature,small=false){const 
  if(signature)text(c,signature,540,1300,30,p.soft,"500",fontSans);
  c.strokeStyle=p.line;c.lineWidth=2;c.beginPath();c.moveTo(320,1349);c.lineTo(478,1349);c.moveTo(602,1349);c.lineTo(760,1349);c.stroke();text(c,"福",540,1349,41,p.gold,"600");
 }
-function render(){const greeting=$("greeting").value;$("count").textContent=greeting.length+" / 72";draw($("card"),current,photo,fit,$("headline").value,greeting,$("signature").value)}
+function paintVideo(canvas,base,v,mode=fit){
+ const c=canvas.getContext("2d");c.setTransform(1,0,0,1,0,0);c.drawImage(base,0,0);c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+ if(v.readyState>=2&&v.videoWidth)photoBox(c,palette[current],v,mode,false);
+}
+function render(){
+ const greeting=$("greeting").value;$("count").textContent=greeting.length+" / 72";
+ if(kind==="video"&&photo){draw(videoBase,current,null,fit,$("headline").value,greeting,$("signature").value);paintVideo($("card"),videoBase,photo);updatePlayback();}
+ else draw($("card"),current,photo,fit,$("headline").value,greeting,$("signature").value)
+}
+function clock(seconds){const t=Math.max(0,Math.floor(seconds||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
+function updatePlayback(){
+ if(kind!=="video"||!photo)return;
+ $("playVideo").textContent=photo.paused?"播放视频预览":"暂停视频预览";
+ $("videoTime").textContent=clock(Math.min(clipDuration,photo.currentTime))+" / "+clock(clipDuration);
+}
+function stopPreview(){if(previewRAF)cancelAnimationFrame(previewRAF);previewRAF=0}
+function previewLoop(){
+ stopPreview();
+ function tick(){if(kind!=="video"||!photo||!photo.videoWidth||exporting)return;paintVideo($("card"),videoBase,photo);updatePlayback();if(photo.currentTime>=clipDuration-.015)photo.pause();if(!photo.paused)previewRAF=requestAnimationFrame(tick);}
+ previewRAF=requestAnimationFrame(tick)
+}
+function soundPreview(){
+ if(kind!=="video"||!photo)return;
+ if(audioGraph){photo.muted=false;audioGraph.monitor.gain.value=$("keepAudio").checked?1:0;}
+ else photo.muted=!$("keepAudio").checked;
+}
+function clearMedia(){
+ stopPreview();
+ if(kind==="video"&&photo){photo.pause();photo.removeAttribute("src");photo.load();photo.remove()}
+ if(audioGraph){audioGraph.context.close().catch(()=>{});audioGraph=null}
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photo=photoUrl=null;kind="photo";clipDuration=0;
+}
+function updateMode(){
+ const v=kind==="video"&&photo;
+ $("videoControls").hidden=!v;$("videoInfo").hidden=!v;
+ $("uploadLabel").textContent=photo?(v?"更换视频":"更换照片"):"选择照片或视频";
+ $("saveLabel").textContent=v?"生成并保存视频贺卡":"保存高清贺卡";
+ $("shareLabel").textContent=v?"制作并分享视频":"分享贺卡";
+ $("saveHint").textContent=v?"制作视频需要播放一遍，请保持网页打开。":"保存成图片，即可发送给亲友。无需AI会员。";
+ if(v){const d=photo.duration;$("videoInfo").textContent=d>VIDEO_LIMIT?"原视频 "+clock(d)+"，将使用开头30秒制作。":"视频时长 "+clock(d)+"，可直接制作动态贺卡。";updatePlayback();}
+}
+function acceptMedia(m,url,f,nextKind,seq){
+ if(seq!==request){if(nextKind==="video"){m.src="";m.remove()}URL.revokeObjectURL(url);return}
+ clearMedia();photo=m;photoUrl=url;kind=nextKind;
+ if(nextKind==="video"){clipDuration=Math.min(m.duration,VIDEO_LIMIT);m.loop=false;m.addEventListener("play",()=>{if(!exporting)previewLoop();updatePlayback()});m.addEventListener("pause",()=>{if(!exporting){paintVideo($("card"),videoBase,m);updatePlayback()}});m.addEventListener("seeked",()=>{if(!exporting){paintVideo($("card"),videoBase,m);updatePlayback()}});m.addEventListener("ended",updatePlayback);soundPreview();}
+ $("photoName").textContent=f.name;$("photoMeta").classList.add("show");$("fit").classList.add("show");$("fileError").textContent="";updateMode();render()
+}
 document.querySelectorAll(".template").forEach(b=>{draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true);b.addEventListener("click",()=>{current=b.dataset.style;document.querySelectorAll(".template").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));render()})});
 $("upload").onclick=()=>$("file").click();
-$("file").onchange=()=>{const f=$("file").files[0];if(!f)return;const seq=++request;$("fileError").textContent="";$("status").textContent="";if(f.size>60*1024*1024){$("fileError").textContent="照片太大，请选择60MB以内的照片。";$("file").value="";return} const url=URL.createObjectURL(f);const i=new Image();i.onload=()=>{if(seq!==request){URL.revokeObjectURL(url);return}if(photoUrl)URL.revokeObjectURL(photoUrl);photo=i;photoUrl=url;$("photoName").textContent=f.name;$("photoMeta").classList.add("show");$("fit").classList.add("show");$("uploadLabel").textContent="更换照片";render()};i.onerror=()=>{URL.revokeObjectURL(url);if(seq===request){$("fileError").textContent="无法打开这张照片，请尝试 JPG 或 PNG 格式。";$("file").value=""}};i.src=url;};
-$("remove").onclick=()=>{request++;if(photoUrl)URL.revokeObjectURL(photoUrl);photo=photoUrl=null;$("file").value="";$("fileError").textContent="";$("photoMeta").classList.remove("show");$("fit").classList.remove("show");$("uploadLabel").textContent="点击选择照片";render()};
+$("file").onchange=()=>{
+ const f=$("file").files[0];if(!f||exporting)return;
+ const seq=++request;const isVideo=f.type.startsWith("video/")||/\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i.test(f.name);
+ $("fileError").textContent="";$("status").textContent="";
+ if(f.size>(isVideo?150:60)*1024*1024){$("fileError").textContent=isVideo?"视频太大，请选择150MB以内的短视频。":"照片太大，请选择60MB以内的照片。";$("file").value="";return}
+ const url=URL.createObjectURL(f);
+ if(isVideo){
+  $("fileError").textContent="正在读取视频，请稍候……";const v=document.createElement("video");v.preload="auto";v.playsInline=true;v.setAttribute("playsinline","");v.muted=true;$("videoShelf").append(v);
+  let handled=false;
+  const failure=()=>{if(handled)return;handled=true;v.removeAttribute("src");v.load();v.remove();URL.revokeObjectURL(url);if(seq===request){$("fileError").textContent="无法读取此视频，请尝试常见的 MP4 或 MOV 视频。";$("file").value=""}};
+  const loaded=()=>{if(handled)return;if(!Number.isFinite(v.duration)||v.duration<=0||!v.videoWidth){failure();return}handled=true;acceptMedia(v,url,f,"video",seq)};
+  v.addEventListener("loadeddata",loaded,{once:true});v.addEventListener("canplay",loaded,{once:true});v.addEventListener("error",failure,{once:true});v.src=url;v.load();
+  setTimeout(()=>{if(!handled)failure()},15000);
+ }else{
+  const i=new Image();i.onload=()=>acceptMedia(i,url,f,"photo",seq);i.onerror=()=>{URL.revokeObjectURL(url);if(seq===request){$("fileError").textContent="无法打开这张照片，请尝试 JPG 或 PNG 格式。";$("file").value=""}};i.src=url;
+ }
+};
+$("remove").onclick=()=>{request++;clearMedia();$("file").value="";$("fileError").textContent="";$("photoMeta").classList.remove("show");$("fit").classList.remove("show");updateMode();render()};
+$("playVideo").onclick=async()=>{
+ if(kind!=="video"||!photo||exporting)return;const v=photo;
+ if(!v.paused){v.pause();updatePlayback();return}
+ if(v.ended||v.currentTime>=clipDuration-.02)v.currentTime=0;
+ try{soundPreview();if(audioGraph)await audioGraph.context.resume();await v.play();previewLoop()}catch(e){$("status").textContent="播放失败，请尝试其他视频格式。"}
+};
+$("keepAudio").onchange=soundPreview;
 document.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>{fit=b.dataset.fit;document.querySelectorAll("[data-fit]").forEach(t=>{t.classList.toggle("on",t===b);t.setAttribute("aria-pressed",String(t===b))});render()});
 for(const id of ["headline","greeting","signature"])$(id).addEventListener("input",render);
 document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{$("greeting").value=b.dataset.text;render()});
 function blob(){return new Promise((res,rej)=>{$("card").toBlob(b=>b?res(b):rej(new Error("image")),"image/png")})}
-function requirement(){if(photo)return true;$("status").textContent="请先上传一张照片。";$("upload").scrollIntoView({behavior:"smooth",block:"center"});$("upload").focus({preventScroll:true});return false}
-async function showSave(b){if(savedURL)URL.revokeObjectURL(savedURL);savedURL=URL.createObjectURL(b||await blob());$("savedImage").src=savedURL;$("download").href=savedURL;if(!$("saveDialog").open)$("saveDialog").showModal()}
-$("save").onclick=async()=>{if(!requirement())return;try{await showSave()}catch(e){$("status").textContent="保存失败，请再试一次。"}};
-$("share").onclick=async()=>{if(!requirement())return;try{const b=await blob();const f=new File([b],"我的2027春节贺卡.png",{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"新春快乐！"});}else{await showSave(b);$("status").textContent="请先保存图片，再发送给亲友。"}}catch(e){if(e.name!=="AbortError"){try{await showSave();}catch(_){$("status").textContent="分享失败，请尝试保存图片。"}}}};
+function requirement(){if(photo)return true;$("status").textContent="请先选择一张照片或一段视频。";$("upload").scrollIntoView({behavior:"smooth",block:"center"});$("upload").focus({preventScroll:true});return false}
+function setExporting(active){
+ exporting=active;$("cancelExport").hidden=!active;
+ for(const el of document.querySelectorAll(".editor button,.editor input,.editor textarea, #save, #share, #playVideo, #keepAudio"))el.disabled=active;
+ $("saveLabel").textContent=active?"正在制作视频……":(kind==="video"?"生成并保存视频贺卡":"保存高清贺卡")
+}
+function makeAudio(v){
+ if(!audioGraph){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error("当前浏览器不支持保留视频声音，请取消保留原声后重试。");
+  const context=new AC(),source=context.createMediaElementSource(v),monitor=context.createGain(),destination=context.createMediaStreamDestination();
+  source.connect(destination);source.connect(monitor);monitor.connect(context.destination);monitor.gain.value=0;
+  audioGraph={context,source,monitor,destination};
+ }
+ audioGraph.monitor.gain.value=0;v.muted=false;
+ const res=audioGraph.context.resume();return {track:audioGraph.destination.stream.getAudioTracks()[0].clone(),resume:res}
+}
+function createRecorder(stream,withSound){
+ const candidates=withSound?["video/mp4;codecs=avc1.4D0029,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]:["video/mp4;codecs=avc1.4D0029","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+ for(const mime of candidates){try{if(!MediaRecorder.isTypeSupported||MediaRecorder.isTypeSupported(mime))return new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3200000,audioBitsPerSecond:128000})}catch(_){}}
+ throw new Error("这个浏览器暂不支持导出视频。请使用最新版 Safari、Chrome 或 Edge。");
+}
+async function recordVideo(){
+ if(exporting)return null;const v=photo;
+ if(!v||kind!=="video")throw new Error("请先选择一段视频。");
+ const out=document.createElement("canvas");out.width=720;out.height=960;
+ if(typeof out.captureStream!=="function"||typeof MediaRecorder==="undefined")throw new Error("当前浏览器不支持制作视频贺卡。请在 Safari、Chrome 或 Edge 中打开本网页。");
+ stopPreview();v.pause();setExporting(true);$("status").textContent="正在准备视频，请保持网页打开……";
+ let stream,recorder,timer,limitTimer,audioTrack,abortReason=null;
+ try{
+  const base=document.createElement("canvas");base.width=out.width;base.height=out.height;
+  draw(base,current,null,fit,$("headline").value,$("greeting").value,$("signature").value);
+  paintVideo(out,base,v);stream=out.captureStream(24);
+  const withSound=$("keepAudio").checked;
+  if(withSound){const a=makeAudio(v);audioTrack=a.track;stream.addTrack(audioTrack);a.resume.catch(()=>{if(cancelRecord)cancelRecord(new Error("无法取得原视频声轨，请取消保留原声后重试。"));});}
+  else{v.muted=true;if(audioGraph)audioGraph.monitor.gain.value=0;}
+  recorder=createRecorder(stream,withSound);
+  const output=await new Promise((resolve,reject)=>{
+   const chunks=[];let finished=false;
+   function stop(err){if(finished)return;finished=true;abortReason=err||null;clearInterval(timer);clearTimeout(limitTimer);v.pause();if(recorder.state!=="inactive"){try{recorder.stop()}catch(e){reject(err||e)}}else{reject(err||new Error("视频导出中断，请重试。"))}}
+   cancelRecord=(reason)=>stop(reason||new Error("CANCELLED"));
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   recorder.onerror=e=>stop(e.error||new Error("视频编码失败，请重试。"));
+   recorder.onstop=()=>{if(abortReason){reject(abortReason);return}const b=new Blob(chunks,{type:recorder.mimeType||chunks[0]?.type||"video/webm"});b.size?resolve(b):reject(new Error("未生成有效的视频，请重试。"))};
+   if(Math.abs(v.currentTime)>.01)v.currentTime=0;
+   try{recorder.start(250);v.play().catch(()=>stop(new Error("无法播放视频。请先预览，再尝试导出。")))}catch(e){stop(e);return}
+   const tick=()=>{
+    if(finished)return;
+    paintVideo(out,base,v);paintVideo($("card"),videoBase,v);
+    const pct=Math.min(100,Math.floor(Math.min(v.currentTime,clipDuration)/clipDuration*100));
+    $("status").textContent="正在制作视频 "+pct+"% · 请保持网页打开";
+    $("videoTime").textContent=clock(Math.min(v.currentTime,clipDuration))+" / "+clock(clipDuration);
+    if(v.ended||v.currentTime>=clipDuration-.005)stop(null)
+   };
+   timer=setInterval(tick,42);limitTimer=setTimeout(()=>stop(new Error("视频制作超时，请保持网页打开并重试。")),(clipDuration+25)*1000)
+  });
+  $("status").textContent="视频贺卡制作完成！";return output
+ }finally{
+  clearInterval(timer);clearTimeout(limitTimer);cancelRecord=null;v.pause();
+  if(recorder&&recorder.state!=="inactive"){try{recorder.stop()}catch(_){}}
+  if(stream)stream.getTracks().forEach(t=>t.stop());else if(audioTrack)audioTrack.stop();
+  setExporting(false);soundPreview();render()
+ }
+}
+$("cancelExport").onclick=()=>{if(cancelRecord)cancelRecord(new Error("CANCELLED"))};
+function canShareFile(b,name){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([b],name,{type:b.type})]}))}catch(_){return false}}
+async function showSave(b,isVideo=false){
+ if(savedURL)URL.revokeObjectURL(savedURL);savedBlob=b||await blob();savedURL=URL.createObjectURL(savedBlob);
+ const mp4=savedBlob.type.toLowerCase().startsWith("video/mp4");
+ savedName=isVideo?"我的2027春节视频贺卡."+(mp4?"mp4":"webm"):"我的2027春节贺卡.png";
+ $("savedImage").hidden=isVideo;$("savedVideo").hidden=!isVideo;
+ if(isVideo){$("savedVideo").src=savedURL;$("savedImage").removeAttribute("src");$("resultTitle").textContent="视频贺卡制作完成！";$("resultHint").textContent=mp4?"可以播放检查、下载或分享这段 MP4 视频。":"当前浏览器导出的是 WebM 视频，部分聊天软件可能不支持；如需 MP4，请尝试其他浏览器。";}
+ else{$("savedVideo").pause();$("savedVideo").removeAttribute("src");$("savedImage").src=savedURL;$("resultTitle").textContent="贺卡制作完成！";$("resultHint").textContent="点击下载图片；手机也可以长按下面的贺卡，选择存储图片。"}
+ $("download").href=savedURL;$("download").download=savedName;$("download").textContent=isVideo?"下载视频":"下载图片";
+ $("shareResult").hidden=!canShareFile(savedBlob,savedName);
+ if(!$("saveDialog").open)$("saveDialog").showModal()
+}
+async function shareResult(){if(!savedBlob)return;try{await navigator.share({files:[new File([savedBlob],savedName,{type:savedBlob.type})],title:"新春快乐！"})}catch(e){if(e.name!=="AbortError")$("resultHint").textContent="无法直接分享，请下载文件后再发送。"}}
+$("shareResult").onclick=shareResult;
+async function saveVideo(){try{const b=await recordVideo();if(b)await showSave(b,true)}catch(e){$("status").textContent=e.message==="CANCELLED"?"已取消视频制作。":(e.message||"视频制作失败，请重试。")}}
+$("save").onclick=async()=>{if(!requirement()||exporting)return;if(kind==="video"){await saveVideo();return}try{await showSave()}catch(e){$("status").textContent="保存失败，请再试一次。"}};
+$("share").onclick=async()=>{if(!requirement()||exporting)return;if(kind==="video"){await saveVideo();return}try{const b=await blob();const f=new File([b],"我的2027春节贺卡.png",{type:"image/png"});if(canShareFile(b,f.name)){await navigator.share({files:[f],title:"新春快乐！"});}else{await showSave(b);$("status").textContent="请先保存图片，再发送给亲友。"}}catch(e){if(e.name!=="AbortError"){try{await showSave()}catch(_){$("status").textContent="分享失败，请尝试保存图片。"}}}};
 $("closeDialog").onclick=()=>$("saveDialog").close();
+$("saveDialog").addEventListener("close",()=>$("savedVideo").pause());
 $("viewCard").onclick=()=>$("preview").scrollIntoView({behavior:"smooth",block:"start"});
 render();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.querySelectorAll(".template").forEach(b=>draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true));render()});
 </script>
 </body></html>
+
