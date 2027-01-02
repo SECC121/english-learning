@@ -46,6 +46,8 @@ h2{font-size:22px;line-height:1.35;margin:0 0 15px;display:flex;align-items:cent
 .fit.show{display:flex}
 .fit button,.preset{border:1px solid #dbc6b5;background:#fffaf5;border-radius:12px;padding:8px 12px;color:#6e473a;font-size:16px;min-height:42px}
 .fit button.on{border-color:var(--red);color:var(--red);background:#fae6df}
+.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;color:#7b5948}.gallery-head #selectedTemplate{color:var(--red);font-weight:650;text-align:right}
+.template-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.template-tab{border:1px solid #e1cbb6;border-radius:10px;background:#fff8ee;color:#765247;font-size:15px;font-weight:650;padding:8px 10px;min-height:44px}.template-tab[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}.template{transition:transform .15s,background .15s,border .15s}.template:hover{transform:translateY(-2px)}.template strong{min-height:22px}
 .templates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .template{padding:7px 7px 10px;background:#fff;border:2px solid #e9dcd0;border-radius:14px;min-width:0;position:relative;color:#58423b;transition:background .15s,border .15s}
 .template canvas{display:block;width:100%;height:auto;border-radius:7px}
@@ -96,7 +98,7 @@ dialog video{display:block;width:100%;max-height:58vh;background:#18100b;border-
 <body>
 <header><div class="head"><div class="brand"><span class="seal">福</span>姨婆 · 春节贺卡制作器</div><span class="year">2027 · 丁未羊年</span></div></header>
 <main>
-<div class="intro"><div><h1>把新春祝福，送给牵挂的人</h1><p>选一张照片或一段视频，写一句心意，做成自己的春节贺卡。</p></div><div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>照片仅在本机处理</div></div>
+<div class="intro"><div><h1>把新春祝福，送给牵挂的人</h1><p>选一张照片或一段视频，写一句心意，做成自己的春节贺卡。</p></div><div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>照片和视频仅在本机处理</div></div>
 <div class="workspace">
 <section class="editor" aria-label="制作贺卡">
 <div class="step">
@@ -110,11 +112,9 @@ dialog video{display:block;width:100%;max-height:58vh;background:#18100b;border-
 </div>
 <div class="step">
 <h2><span class="num">2</span>挑选贺卡款式</h2>
-<div class="templates" id="templates">
-<button class="template" aria-pressed="true" data-style="red"><canvas width="216" height="288" aria-hidden="true"></canvas><strong>喜庆中国红</strong></button>
-<button class="template" aria-pressed="false" data-style="gold"><canvas width="216" height="288" aria-hidden="true"></canvas><strong>典雅富贵金</strong></button>
-<button class="template" aria-pressed="false" data-style="jade"><canvas width="216" height="288" aria-hidden="true"></canvas><strong>清新中国风</strong></button>
-</div></div>
+<div class="gallery-head"><span>30款精美贺卡</span><span id="selectedTemplate">已选：喜庆中国红</span></div>
+<div class="template-tabs" id="templateTabs" aria-label="贺卡分类"></div>
+<div class="templates" id="templates" aria-label="模板款式"></div></div>
 <div class="step">
 <h2><span class="num">3</span>写上您的祝福</h2>
 <div class="field"><label class="field-label" for="headline">贺卡标题</label><input id="headline" type="text" maxlength="12" value="羊年吉祥"></div>
@@ -150,6 +150,127 @@ const palette={
  gold:{top:"#fff2cc",bottom:"#d3a55c",gold:"#99602a",line:"#a36937",text:"#692e20",soft:"#815035",photo:"#d2b176",pattern:"#8b5424",type:"gold"},
  jade:{top:"#f7f4e7",bottom:"#d9e4d4",gold:"#7a4b36",line:"#64806a",text:"#284b3e",soft:"#5a6c53",photo:"#9eb39f",pattern:"#52735b",type:"jade"}
 };
+const groups=["喜庆新春","花开富贵","羊年生肖","东方雅韵","时尚典雅"];
+const catalog=[
+ ["red","喜庆中国红",0,"legacy","#9e1824","#5f101a","#f8d797","#e3a957","#fff1c6","#f4c887","#6d1820","#edb66c","lantern","classic"],
+ ["gold","典雅富贵金",0,"legacy","#fff2cc","#d3a55c","#99602a","#a36937","#692e20","#815035","#d2b176","#8b5424","plum","classic"],
+ ["jade","清新中国风",0,"legacy","#f7f4e7","#d9e4d4","#7a4b36","#64806a","#284b3e","#5a6c53","#9eb39f","#52735b","plum","classic"],
+ ["nightlantern","万家灯火",0,"night","#6e152b","#360b18","#fed993","#d9a55b","#ffe4ad","#eabf80","#54192a","#d89955","lantern","wide"],
+ ["paperfu","福满门庭",0,"paper","#a9222b","#821827","#ffdf9c","#f8c872","#fff0cc","#ffda95","#c55952","#e7aa61","paper","inset"],
+ ["knot","团圆如意",0,"silk","#c9452e","#8c2020","#ffde9c","#ffcc84","#fff2d6","#ffe0af","#b6553e","#f6bf75","knot","wide"],
+ ["peony","牡丹富贵",1,"silk","#791c38","#3e132a","#f8d6a3","#cb9f71","#ffebc6","#e9bfa3","#803a50","#c78e91","peony","classic"],
+ ["redplum","春梅报喜",1,"paper","#f8ece2","#f3c7bd","#ad3b47","#bf6a61","#792532","#8d4443","#d59d9b","#ad625c","plum","wide"],
+ ["peach","桃花满枝",1,"silk","#fff5ef","#e9b0b5","#b06473","#bd7f86","#773846","#97525e","#d7acae","#c77282","peach","inset"],
+ ["orchid","兰韵清芬",1,"paper","#f4e9f5","#d6c4df","#805587","#9c7aa8","#4b365c","#6c5277","#c8b3d3","#826797","orchid","portrait"],
+ ["lotus","荷风送福",1,"water","#e8f1e6","#b8d6ce","#386c5a","#679b88","#224f48","#4b7666","#a0c4b3","#689e90","lotus","wide"],
+ ["osmanthus","金桂满堂",1,"paper","#fff1c9","#dfb269","#9b6428","#b58242","#704820","#875b31","#d9b578","#b88b45","osmanthus","inset"],
+ ["ramgold","金羊献瑞",2,"night","#8b1623","#450c14","#ffe1a0","#e9af56","#fff0ce","#edc783","#7a2529","#e8ab56","ram","classic"],
+ ["three","三羊开泰",2,"silk","#f3dbb3","#d99677","#985122","#b47537","#733e27","#925732","#cf8372","#b27642","three","wide"],
+ ["ramcloud","祥云瑞羊",2,"water","#244d49","#122f31","#f2ce85","#c49b62","#fff0c4","#d8c099","#315a55","#c49b62","ramcloud","inset"],
+ ["ramcut","剪纸福羊",2,"paper","#f9e4c8","#ebc098","#ac222d","#b94239","#8b1c26","#a3423c","#c4927a","#b94239","ramcut","classic"],
+ ["meadow","牧野迎春",2,"water","#eef2d5","#c5d5a1","#51734c","#84a06c","#335b3b","#6b8051","#acc49a","#77975f","meadow","wide"],
+ ["cutesheep","萌羊贺岁",2,"paper","#fff4dc","#edc6a5","#a85a43","#db977c","#86452e","#a66a4e","#edbaa4","#bd826b","cute","inset"],
+ ["mountain","水墨远山",3,"paper","#f7f3e6","#d5e0d7","#617e72","#80968a","#31483f","#64766c","#b6c6ba","#82998a","mountain","wide"],
+ ["bamboo","竹报平安",3,"paper","#e8f0d9","#c0d1a9","#426946","#7e9b68","#2a563c","#577451","#aec39d","#729460","bamboo","portrait"],
+ ["porcelain","青花雅韵",3,"porcelain","#f6f6ec","#dbe7eb","#325c90","#4b77a5","#244b77","#4a6c94","#bad0df","#4d78a2","porcelain","classic"],
+ ["fan","折扇迎春",3,"silk","#35455b","#202d44","#e8c68c","#caa777","#ffecd0","#d9c5a8","#53617a","#d7b884","fan","inset"],
+ ["moon","明月梅影",3,"night","#233653","#1a1b36","#f4d6a0","#b79880","#fff0d4","#cebdad","#3b4769","#c0aa99","moon","wide"],
+ ["rivers","锦绣山河",3,"water","#e6e6c7","#a9c7b6","#5b7757","#8ca77a","#34594a","#657d61","#a3bba8","#6e9679","rivers","wide"],
+ ["blackgold","鎏金华夜",4,"deco","#25212b","#121016","#f1d39a","#d4ad69","#ffe8b7","#c8b18e","#39313b","#e2be7a","deco","wide"],
+ ["rosegold","粉金浪漫",4,"silk","#fff1e6","#dfb5ae","#9f6860","#b98a7b","#724840","#996d61","#d6ada2","#c08879","ribbon","inset"],
+ ["emerald","宝石翡翠",4,"deco","#154d48","#102d32","#f3dcaf","#c9b283","#fff1ca","#d4c9ac","#375b59","#a7c9ac","gem","portrait"],
+ ["purple","紫气东来",4,"silk","#60446e","#30213e","#f1d0ba","#bc9bba","#fff0df","#dec4dd","#6b547d","#caa3c5","ribbon","wide"],
+ ["minimal","朱砂极简",4,"minimal","#fcf4ea","#eeded2","#a32b35","#b84f4e","#7c252c","#a75854","#e5c2b7","#bd6660","seal","inset"],
+ ["stars","星河新岁",4,"night","#153450","#101e36","#f9d9a4","#c0ab86","#fff3d6","#c5ced8","#334b68","#d0bc99","stars","wide"]
+];
+for(const [id,name,group,style,top,bottom,gold,line,textColor,soft,photo,pattern,motif,layout] of catalog){
+ if(!palette[id])palette[id]={top,bottom,gold,line,text:textColor,soft,photo,pattern,type:"custom"};
+ Object.assign(palette[id],{id,name,group,style,motif,layout});
+}
+const frameLayouts={classic:[94,360,892,641],wide:[72,350,936,650],inset:[125,344,830,650],portrait:[155,322,770,672]};
+function cardFrame(p){return frameLayouts[p.layout]||frameLayouts.classic;}
+function randSeed(n){let t=n>>>0;return ()=>{t=(1664525*t+1013904223)>>>0;return t/4294967296;}}
+function circle(c,x,y,r,fill,stroke=null,line=1){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=line;c.stroke()}}
+function star(c,x,y,r,color){c.save();c.translate(x,y);c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,z=i%2?r*.24:r;c.lineTo(Math.cos(a)*z,Math.sin(a)*z)}c.closePath();c.fillStyle=color;c.fill();c.restore()}
+function line(c,x1,y1,x2,y2,color,w=2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function softGlow(c,x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,"#ffffff00");c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function leaf(c,x,y,len,width,rot,color){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-width,-len*.35,-width,-len*.85,0,-len);c.bezierCurveTo(width,-len*.85,width,-len*.35,0,0);c.fillStyle=color;c.fill();c.globalAlpha*=.6;line(c,0,0,0,-len*.86,"#f3e4c8",1);c.restore()}
+function peony(c,x,y,r,p,variant=0){
+ c.save();c.translate(x,y);const leafColor=variant===1?"#6e8d72":"#54725c";
+ leaf(c,-r*.23,r*.72,r*1.2,r*.26,-1.85,leafColor);leaf(c,r*.12,r*.63,r*1.26,r*.24,1.65,leafColor);leaf(c,0,r*.28,r*1.12,r*.25,.75,leafColor);
+ const cols=variant===1?["#efb0b4","#f5c2bc","#fbe1d0"]:["#9d3b53","#c25f75","#f5b0b4"];
+ for(let ring=0;ring<4;ring++){let n=14-ring*2,rad=r*(1-ring*.19);for(let j=0;j<n;j++){let a=(j/n*2*Math.PI)+(ring*.24);c.save();c.rotate(a);let g=c.createLinearGradient(0,-rad,0,0);g.addColorStop(0,cols[ring%3]);g.addColorStop(1,variant===1?"#cb6f84":"#6d223f");c.beginPath();c.moveTo(0,-rad*.1);c.bezierCurveTo(-rad*.65,-rad*.61,-rad*.4,-rad*1.08,0,-rad);c.bezierCurveTo(rad*.41,-rad*1.08,rad*.65,-rad*.61,0,-rad*.1);c.fillStyle=g;c.fill();c.strokeStyle="#fbe0c275";c.lineWidth=1.1;c.stroke();c.restore()}}
+ circle(c,0,0,r*.18,"#d2a453");for(let i=0;i<12;i++){const a=i*Math.PI/6;circle(c,Math.cos(a)*r*.15,Math.sin(a)*r*.15,r*.035,"#ffe5a0")}c.restore()
+}
+function floweringBranch(c,x,y,s,flip,p,kind="plum"){
+ c.save();c.translate(x,y);c.scale(flip*s,s);
+ c.lineCap="round";c.strokeStyle=kind==="orchid"?"#6f8866":"#76503e";c.lineWidth=7;c.beginPath();c.moveTo(0,-33);c.bezierCurveTo(50,34,116,85,184,130);c.stroke();c.lineWidth=3.5;
+ const tips=[[24,9,86,-7],[55,47,47,112],[100,75,148,36],[145,108,190,91],[142,106,132,161]];
+ for(const a of tips){c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo((a[0]+a[2])/2+8,a[1],a[2],a[3]);c.stroke()}
+ const color=kind==="peach"?"#d96e8a":kind==="orchid"?"#b68ac7":kind==="osmanthus"?"#dda64a":"#be4c57";
+ for(let i=0;i<tips.length;i++){let a=tips[i],xx=a[2],yy=a[3],r=kind==="osmanthus"?11:20+(i%2)*5;
+ if(kind==="osmanthus"){for(let j=0;j<5;j++)flower(c,xx+(j%3)*10,yy+Math.floor(j/3)*12,r,color,"#ffe7a8")}
+ else{flower(c,xx,yy,r,color,"#f7dba0");flower(c,xx-16,yy+22,r*.55,kind==="orchid"?"#d9b7dd":"#f0b4b6","#f7dba0")}
+ if(kind==="orchid"||kind==="osmanthus")leaf(c,xx-7,yy+13,34,9,.85,"#729371")}
+ c.restore()
+}
+function lotusFlower(c,x,y,r,p){c.save();c.translate(x,y);leaf(c,-r*.3,r*.55,r*1.05,r*.3,-1.3,"#648f75");leaf(c,r*.3,r*.55,r*1.05,r*.3,1.3,"#76a494");for(let ring=0;ring<3;ring++){const n=7-ring*2;for(let j=0;j<n;j++){const a=-1.3+j*(2.6/(n-1));c.save();c.rotate(a);c.beginPath();c.moveTo(0,25);c.bezierCurveTo(-r*.45,-r*.1,-r*.24,-r*.66,0,-r*(.9-ring*.18));c.bezierCurveTo(r*.24,-r*.66,r*.45,-r*.1,0,25);const g=c.createLinearGradient(0,-r,0,25);g.addColorStop(0,ring===2?"#ffe4d5":"#e7a3b3");g.addColorStop(1,"#b75f87");c.fillStyle=g;c.fill();c.strokeStyle="#f4cfce";c.lineWidth=1.6;c.stroke();c.restore()}}circle(c,0,-5,10,"#e3b964");c.restore()}
+function fanShape(c,x,y,r,angle,p){c.save();c.translate(x,y);c.rotate(angle);const a=-Math.PI*.95,b=-Math.PI*.05;const g=c.createLinearGradient(0,-r,0,0);g.addColorStop(0,p.gold);g.addColorStop(1,p.line);c.beginPath();c.moveTo(0,0);c.arc(0,0,r,a,b);c.closePath();c.fillStyle=g;c.globalAlpha=.86;c.fill();c.globalAlpha=1;for(let i=0;i<=16;i++){let t=a+(b-a)*i/16;line(c,0,0,Math.cos(t)*r,Math.sin(t)*r,p.text,1.3)}c.beginPath();c.arc(0,0,r,a,b);c.strokeStyle=p.text;c.lineWidth=2;c.stroke();circle(c,0,0,8,p.text);c.restore()}
+function knotMotif(c,x,y,s,p){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=p.gold;c.lineWidth=6;c.lineCap="round";c.lineJoin="round";for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(0,-23);c.bezierCurveTo(-75,-100,-102,29,-21,20);c.lineTo(0,0);c.bezierCurveTo(50,-35,44,-67,0,-46);c.stroke()}diamond(c,0,0,21,p.gold);diamond(c,0,0,13,p.bottom);line(c,0,68,0,111,p.gold,4);for(let j=-4;j<=4;j++)line(c,0,105,j*7,153,p.gold,3);c.restore()}
+function cutWindow(c,x,y,r,p){c.save();c.translate(x,y);circle(c,0,0,r,null,p.gold,4);circle(c,0,0,r-12,null,p.gold,2);for(let i=0;i<8;i++){c.rotate(Math.PI/4);c.beginPath();c.moveTo(0,-r+18);c.bezierCurveTo(-24,-r*.55,-32,-r*.2,0,-r*.05);c.bezierCurveTo(32,-r*.2,24,-r*.55,0,-r+18);c.strokeStyle=p.gold;c.lineWidth=3;c.stroke()}diamond(c,0,0,r*.25,p.gold);diamond(c,0,0,r*.15,p.bottom);c.restore()}
+function ram(c,x,y,s,p,flip=1,mode="ram"){
+ c.save();c.translate(x,y);c.scale(s*flip,s);
+ const body=mode==="cute"?"#fff3dd":p.gold,ink=mode==="cute"?"#9c675a":p.bottom,edge=mode==="cute"?"#d5a78e":p.line;
+ c.lineJoin="round";c.lineCap="round";
+ if(mode==="cute"){for(const q of [[-40,0,36],[-12,-22,37],[22,-18,35],[47,3,30],[-15,24,36],[23,25,28]])circle(c,q[0],q[1],q[2],body,edge,2);ellipse(c,45,14,22,27,ink);circle(c,51,8,3,"#432e2d");ellipse(c,26,-7,10,16,edge,-.5);ellipse(c,64,-7,9,15,edge,.5);line(c,-21,47,-25,66,ink,5);line(c,21,47,17,66,ink,5);circle(c,61,20,4,"#e7a08f");}
+ else {
+  c.fillStyle=body;c.beginPath();c.moveTo(-68,-6);c.bezierCurveTo(-50,-43,-6,-42,24,-28);c.bezierCurveTo(37,-38,42,-62,59,-65);c.bezierCurveTo(77,-61,80,-40,69,-24);c.lineTo(57,0);c.bezierCurveTo(47,13,32,12,25,8);c.lineTo(16,43);c.lineTo(20,65);c.lineTo(7,65);c.lineTo(0,32);c.lineTo(-28,32);c.lineTo(-37,64);c.lineTo(-52,64);c.lineTo(-44,29);c.bezierCurveTo(-70,19,-75,11,-68,-6);c.closePath();c.fill();c.strokeStyle=edge;c.lineWidth=2;c.stroke();
+  c.strokeStyle=body;c.lineWidth=10;c.beginPath();c.moveTo(51,-50);c.bezierCurveTo(12,-89,46,-106,78,-77);c.bezierCurveTo(104,-51,77,-22,65,-40);c.bezierCurveTo(55,-58,77,-64,79,-50);c.stroke();
+  c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(-54,0);c.bezierCurveTo(-25,-30,13,-23,24,-5);c.stroke();circle(c,63,-36,3.5,ink);
+  if(mode==="ramcut"){for(let j=0;j<3;j++){flower(c,-42+j*24,5,8,ink,body)}}
+ }
+ c.restore();
+}
+function ellipse(c,x,y,rx,ry,color,rot=0){c.save();c.translate(x,y);c.rotate(rot);c.beginPath();c.ellipse(0,0,rx,ry,0,0,Math.PI*2);c.fillStyle=color;c.fill();c.restore()}
+function hills(c,p,y=1350,scale=1){c.save();c.translate(0,y);c.scale(1,scale);for(let j=0;j<3;j++){const rise=74+j*65;c.beginPath();c.moveTo(0,180);c.lineTo(0,-rise*.3);for(let i=0;i<6;i++){let x=i*205;const a=(i+j)%3;c.quadraticCurveTo(x+95,-rise*(.7+a*.22),x+205,-rise*.18)}c.lineTo(W,180);c.closePath();c.fillStyle=j%2?p.line:p.pattern;c.globalAlpha=.13+j*.075;c.fill()}c.restore()}
+function bambooArt(c,x,y,s,flip,p){c.save();c.translate(x,y);c.scale(s*flip,s);for(let k=0;k<3;k++){let a=k*35;line(c,a,-10,a+20,220,p.gold,7-k);for(let i=0;i<4;i++){const yy=20+i*46;line(c,a+3,yy,a+14,yy,p.line,3);leaf(c,a+10,yy+4,51-i*3,8,(i%2?1:-1)*1.55,p.pattern);leaf(c,a+8,yy+6,40,8,(i%2?1:-1)*.8,p.gold)}}c.restore()}
+function porcelainMedal(c,x,y,r,p){c.save();c.translate(x,y);circle(c,0,0,r,"#fcfbef",p.line,4);circle(c,0,0,r*.88,null,p.line,2);for(let i=0;i<8;i++){c.save();c.rotate(i*Math.PI/4);leaf(c,0,-r*.18,r*.61,r*.1,0,p.gold);c.restore()}flower(c,0,0,r*.28,p.gold,p.line);c.restore()}
+function geomCorner(c,x,y,sx,sy,p){c.save();c.translate(x,y);c.scale(sx,sy);c.strokeStyle=p.line;for(let i=0;i<4;i++){c.lineWidth=i===0?5:2;c.beginPath();c.moveTo(0,150-i*22);c.lineTo(0,30+i*13);c.lineTo(30+i*13,0);c.lineTo(150-i*22,0);c.stroke()}diamond(c,48,48,16,p.gold);c.restore()}
+function customBorder(c,p){if(p.style==="minimal"){c.strokeStyle=p.line;c.lineWidth=9;c.strokeRect(38,38,W-76,H-76);c.lineWidth=1.5;c.strokeRect(54,54,W-108,H-108);return}if(p.style==="deco"){c.strokeStyle=p.line;c.lineWidth=2;c.strokeRect(40,40,W-80,H-80);for(const [x,y,sx,sy]of[[68,68,1,1],[1012,68,-1,1],[68,1372,1,-1],[1012,1372,-1,-1]])geomCorner(c,x,y,sx,sy,p);return}if(p.style==="porcelain"){c.strokeStyle=p.line;c.lineWidth=9;rounded(c,37,37,1006,1366,38);c.stroke();c.lineWidth=2;rounded(c,53,53,974,1334,30);c.stroke();for(let i=0;i<10;i++){diamond(c,78+i*102,58,7,p.line);diamond(c,78+i*102,H-58,7,p.line)}return}border(c,p)}
+function customBackdrop(c,p){
+ const g=c.createLinearGradient(0,0,W*.78,H);g.addColorStop(0,p.top);g.addColorStop(.55,p.top);g.addColorStop(1,p.bottom);c.fillStyle=g;c.fillRect(0,0,W,H);
+ const random=randSeed(p.id.split("").reduce((t,a)=>t+a.charCodeAt(0),0));
+ c.save();if(p.style==="paper"||p.style==="porcelain"){
+  c.globalAlpha=.08;for(let i=0;i<460;i++){const x=random()*W,y=random()*H;circle(c,x,y,.5+random()*2.1,p.pattern)}
+ }else if(p.style==="silk"||p.style==="water"){c.globalAlpha=.13;for(let i=0;i<4;i++){c.beginPath();c.moveTo(-150,140+i*55);c.bezierCurveTo(200,250+i*65,1000,270+i*30,W+200,80+i*65);c.strokeStyle=p.gold;c.lineWidth=3+i*2;c.stroke();c.beginPath();c.moveTo(-150,1170+i*55);c.bezierCurveTo(300,1210+i*65,820,1490+i*30,W+200,1180+i*65);c.stroke()}}else if(p.style==="night"){c.globalAlpha=.6;for(let i=0;i<80;i++){const x=random()*W,y=random()*H;if(x<150||x>930||y<155||y>1270){if(i%6===0)star(c,x,y,5+random()*10,p.gold);else circle(c,x,y,1+random()*3,p.gold)}}}else if(p.style==="deco"){c.globalAlpha=.11;for(let i=0;i<16;i++){line(c,W/2,190,i*85-90,0,p.line,2);line(c,W/2,1250,i*85-90,H,p.line,2)}}c.restore();
+ if(["mountain","meadow","rivers"].includes(p.motif)){hills(c,p,1380,1.1);c.save();c.globalAlpha=.18;hills(c,p,320,.7);c.restore();}
+ customBorder(c,p);
+ const L=117,R=963,T=145;
+ if(p.motif==="lantern"){lantern(c,L,T,.92,p);lantern(c,R,T,.92,p);lantern(c,208,82,.5,p);lantern(c,872,82,.5,p);for(const q of [[70,285],[1015,260],[140,1220],[940,1260]])star(c,q[0],q[1],12,p.gold)}
+ else if(p.motif==="paper"){cutWindow(c,133,150,74,p);cutWindow(c,947,150,74,p);cutWindow(c,110,1290,48,p);cutWindow(c,970,1290,48,p);}
+ else if(p.motif==="knot"){knotMotif(c,135,150,.66,p);knotMotif(c,945,150,.66,p);c.save();c.globalAlpha=.55;cloud(c,155,1220,.95,p.gold);cloud(c,925,1220,.95,p.gold);c.restore()}
+ else if(p.motif==="peony"){peony(c,L,139,111,p);peony(c,R,130,92,p);peony(c,91,1275,63,p);peony(c,989,1275,63,p)}
+ else if(["plum","peach","orchid","osmanthus"].includes(p.motif)){floweringBranch(c,64,56,.94,1,p,p.motif);floweringBranch(c,1016,56,.94,-1,p,p.motif);if(p.motif==="peach"){peony(c,105,1274,62,p,1);peony(c,975,1274,62,p,1)}else{flower(c,112,1270,25,p.line,p.gold);flower(c,968,1270,25,p.line,p.gold)}}
+ else if(p.motif==="lotus"){lotusFlower(c,L,153,90,p);lotusFlower(c,R,153,90,p);lotusFlower(c,104,1305,63,p);lotusFlower(c,976,1305,63,p)}
+ else if(["ram","three","ramcloud","ramcut","meadow","cute"].includes(p.motif)){
+  if(p.motif==="ram"||p.motif==="ramcut"||p.motif==="ramcloud"){circle(c,L,154,76,null,p.line,3);circle(c,R,154,76,null,p.line,3);}
+  const md=p.motif==="cute"?"cute":p.motif==="ramcut"?"ramcut":"ram";
+  ram(c,L,155,.73,p,1,md);ram(c,R,155,.73,p,-1,md);
+  if(p.motif==="three"){ram(c,100,1285,.53,p,1);ram(c,980,1285,.53,p,-1)}
+  if(p.motif==="ramcloud"){cloud(c,135,266,.75,p.line);cloud(c,945,266,.75,p.line)}
+  if(p.motif==="meadow"){for(let i=0;i<5;i++){flower(c,85+i*13,1260+i%2*15,9,p.line,p.gold);flower(c,995-i*13,1260+i%2*15,9,p.line,p.gold)}}
+ }
+ else if(p.motif==="mountain"||p.motif==="rivers"){circle(c,130,125,46,p.gold);circle(c,952,133,44,p.line);c.save();c.globalAlpha=.60;cloud(c,132,211,.90,p.pattern);cloud(c,946,211,.90,p.pattern);c.restore()}
+ else if(p.motif==="bamboo"){bambooArt(c,72,60,.87,1,p);bambooArt(c,1008,60,.87,-1,p);bambooArt(c,70,1185,.55,1,p);bambooArt(c,1010,1185,.55,-1,p)}
+ else if(p.motif==="porcelain"){porcelainMedal(c,L,153,73,p);porcelainMedal(c,R,153,73,p);porcelainMedal(c,106,1285,45,p);porcelainMedal(c,974,1285,45,p)}
+ else if(p.motif==="fan"){fanShape(c,138,215,126,-.45,p);fanShape(c,942,215,126,.45,p);fanShape(c,117,1330,72,-.55,p);fanShape(c,963,1330,72,.55,p)}
+ else if(p.motif==="moon"){circle(c,142,130,56,"#f6dda5");floweringBranch(c,1015,65,.9,-1,p,"plum");for(const q of [[205,85],[95,220],[925,250]])star(c,q[0],q[1],9,p.gold)}
+ else if(p.motif==="deco"||p.motif==="gem"){for(const [x,y]of[[132,140],[948,140],[110,1290],[970,1290]]){diamond(c,x,y,59,p.line);diamond(c,x,y,49,p.top);diamond(c,x,y,29,p.gold);diamond(c,x,y,13,p.top)}}
+ else if(p.motif==="ribbon"){for(const [x,y,flip]of[[100,130,1],[980,130,-1],[80,1270,1],[1000,1270,-1]]){c.save();c.translate(x,y);c.scale(flip,1);for(let j=0;j<4;j++){c.beginPath();c.moveTo(-45,-90+j*16);c.bezierCurveTo(130,-82+j*15,-32,70+j*12,150,90+j*12);c.strokeStyle=p.line;c.lineWidth=2+j;c.globalAlpha=.7-j*.1;c.stroke()}c.restore();star(c,x,y,20,p.gold)}}
+ else if(p.motif==="seal"){for(const [x,y]of[[123,145],[957,145]]){rounded(c,x-39,y-39,78,78,7);c.fillStyle=p.gold;c.fill();text(c,"福",x,y,46,"#fdf0d9","700")}}
+ else if(p.motif==="stars"){for(const [x,y]of[[130,145],[950,145],[115,1260],[965,1260]]){circle(c,x,y,55,null,p.line,1.4);star(c,x,y,37,p.gold);circle(c,x,y,8,p.text)}}
+}
+
 let current="red",photo=null,fit="contain",photoUrl=null,request=0,savedURL=null;
 let kind="photo",clipDuration=0,previewRAF=0,exporting=false,cancelRecord=null,audioGraph=null,savedBlob=null,savedName="";
 const VIDEO_LIMIT=30;
@@ -165,20 +286,20 @@ function flower(c,x,y,r,color,center){c.save();c.translate(x,y);for(let i=0;i<5;
 function lantern(c,x,y,s,p){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=p.line;c.lineWidth=3;c.beginPath();c.moveTo(0,-220);c.lineTo(0,-60);c.stroke();let g=c.createLinearGradient(-65,0,65,0);g.addColorStop(0,"#8c1620");g.addColorStop(.5,"#df3c34");g.addColorStop(1,"#87151d");c.fillStyle=g;c.beginPath();c.ellipse(0,0,64,57,0,0,Math.PI*2);c.fill();c.strokeStyle="#eaaa54";c.lineWidth=3;c.stroke();for(let n of [24,44]){c.beginPath();c.ellipse(0,0,n,57,0,0,Math.PI*2);c.stroke();}c.fillStyle="#eac06b";c.fillRect(-31,-60,62,8);c.fillRect(-31,52,62,8);c.strokeStyle="#eac06b";c.beginPath();c.moveTo(0,60);c.lineTo(0,100);c.stroke();for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(0,86);c.lineTo(k*5,112);c.stroke();}c.restore()}
 function branch(c,x,y,flip,p){c.save();c.translate(x,y);c.scale(flip,1);c.strokeStyle=p.type==="jade"?"#7b5039":"#8e5531";c.lineWidth=7;c.lineCap="round";c.beginPath();c.moveTo(0,0);c.bezierCurveTo(63,68,98,77,194,102);c.stroke();c.lineWidth=4;for(const [a,b,d,e] of [[40,35,71,-10],[95,68,158,30],[130,85,126,143],[65,50,42,94]]){c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()}for(const [a,b,r] of [[71,-10,22],[158,30,25],[126,143,19],[42,94,17],[194,102,18],[107,73,12]]) flower(c,a,b,r,p.type==="jade"?"#bd5354":"#b36c46","#eecb83");c.restore()}
 function border(c,p){c.strokeStyle=p.line;c.lineWidth=4;rounded(c,35,35,1010,1370,30);c.stroke();c.globalAlpha=.75;c.lineWidth=1.5;rounded(c,49,49,982,1342,25);c.stroke();c.globalAlpha=1;for(const [x,y,sx,sy] of [[62,62,1,1],[1018,62,-1,1],[62,1378,1,-1],[1018,1378,-1,-1]]){c.save();c.translate(x,y);c.scale(sx,sy);c.strokeStyle=p.line;c.lineWidth=4;c.beginPath();c.moveTo(0,78);c.lineTo(0,0);c.lineTo(78,0);c.moveTo(14,65);c.lineTo(14,14);c.lineTo(65,14);c.stroke();diamond(c,36,36,10,p.line);c.restore()}}
-function backdrop(c,p){let g=c.createLinearGradient(0,0,850,1440);g.addColorStop(0,p.top);g.addColorStop(.48,p.top);g.addColorStop(1,p.bottom);c.fillStyle=g;c.fillRect(0,0,W,H);c.save();c.globalAlpha=.10;c.strokeStyle=p.pattern;c.lineWidth=2;for(let y=40;y<1440;y+=52)for(let x=-50;x<1120;x+=80){c.beginPath();c.arc(x+(Math.round(y/52)%2)*40,y,36,Math.PI,Math.PI*2);c.arc(x+40+(Math.round(y/52)%2)*40,y,36,Math.PI,Math.PI*2);c.stroke()}c.restore();border(c,p);c.save();c.globalAlpha=.44;cloud(c,145,240,.67,p.pattern);cloud(c,935,240,.67,p.pattern);cloud(c,125,1190,.75,p.pattern);cloud(c,962,1190,.66,p.pattern);c.restore();
+function backdrop(c,p){if(p.style!=="legacy"){customBackdrop(c,p);return}let g=c.createLinearGradient(0,0,850,1440);g.addColorStop(0,p.top);g.addColorStop(.48,p.top);g.addColorStop(1,p.bottom);c.fillStyle=g;c.fillRect(0,0,W,H);c.save();c.globalAlpha=.10;c.strokeStyle=p.pattern;c.lineWidth=2;for(let y=40;y<1440;y+=52)for(let x=-50;x<1120;x+=80){c.beginPath();c.arc(x+(Math.round(y/52)%2)*40,y,36,Math.PI,Math.PI*2);c.arc(x+40+(Math.round(y/52)%2)*40,y,36,Math.PI,Math.PI*2);c.stroke()}c.restore();border(c,p);c.save();c.globalAlpha=.44;cloud(c,145,240,.67,p.pattern);cloud(c,935,240,.67,p.pattern);cloud(c,125,1190,.75,p.pattern);cloud(c,962,1190,.66,p.pattern);c.restore();
  if(p.type==="red"){lantern(c,135,140,.78,p);lantern(c,946,142,.78,p);lantern(c,229,89,.46,p);lantern(c,851,89,.46,p)}
  else if(p.type==="gold"){c.save();c.globalAlpha=.8;branch(c,61,65,1,p);branch(c,1019,65,-1,p);c.restore();for(let i=0;i<8;i++){diamond(c,105+i*16,270+(i%3)*12,3+i%2,p.line);diamond(c,975-i*16,270+(i%3)*12,3+i%2,p.line)}}
  else {branch(c,63,62,1,p);branch(c,1017,62,-1,p)}
 }
-function photoBox(c,p,image,mode,small){const x=94,y=360,w=892,h=641; c.save();c.shadowColor="#250e1c55";c.shadowBlur=26;c.shadowOffsetY=8;rounded(c,x-9,y-9,w+18,h+18,25);c.fillStyle=p.gold;c.fill();c.restore();c.fillStyle=p.photo;rounded(c,x,y,w,h,17);c.fill();c.save();rounded(c,x,y,w,h,17);c.clip();
+function photoBox(c,p,image,mode,small){const [x,y,w,h]=cardFrame(p); c.save();c.shadowColor="#250e1c55";c.shadowBlur=26;c.shadowOffsetY=8;rounded(c,x-9,y-9,w+18,h+18,25);c.fillStyle=p.gold;c.fill();c.restore();c.fillStyle=p.photo;rounded(c,x,y,w,h,17);c.fill();c.save();rounded(c,x,y,w,h,17);c.clip();
  if(image){const iw=image.videoWidth||image.naturalWidth||image.width,ih=image.videoHeight||image.naturalHeight||image.height; if(mode==="cover"){const scale=Math.max(w/iw,h/ih);c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale)}else{const scale=Math.max(w/iw,h/ih);c.save();c.filter=image.videoWidth?"none":"blur(28px)";c.globalAlpha=image.videoWidth ? .18 : .45;c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale);c.restore();const z=Math.min(w/iw,h/ih);c.drawImage(image,x+(w-iw*z)/2,y+(h-ih*z)/2,iw*z,ih*z)}}
- else {let g=c.createLinearGradient(x,y,x+w,y+h);const clr=p.type==="red"?["#f2d3bd","#d6a787"]:p.type==="gold"?["#f4e2bd","#d4ba8a"]:["#e1e9d9","#b5cbb6"];g.addColorStop(0,clr[0]);g.addColorStop(1,clr[1]);c.fillStyle=g;c.fillRect(x,y,w,h); c.strokeStyle=p.type==="red"?"#ac6c5e":p.line;c.lineWidth=7;rounded(c,x+w/2-50,y+h/2-90,100,86,12);c.stroke();c.beginPath();c.arc(x+w/2-21,y+h/2-63,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(x+w/2-45,y+h/2-15);c.lineTo(x+w/2-16,y+h/2-40);c.lineTo(x+w/2+6,y+h/2-22);c.lineTo(x+w/2+25,y+h/2-49);c.lineTo(x+w/2+48,y+h/2-20);c.stroke(); text(c,small?"您的照片":"上传您的照片",x+w/2,y+h/2+46,38,p.type==="red"?"#854d41":p.text,"600",fontSans);}
+ else {let g=c.createLinearGradient(x,y,x+w,y+h);const clr=p.type==="red"?["#f2d3bd","#d6a787"]:p.type==="gold"?["#f4e2bd","#d4ba8a"]:p.id==="jade"?["#e1e9d9","#b5cbb6"]:[p.photo,p.bottom];g.addColorStop(0,clr[0]);g.addColorStop(1,clr[1]);c.fillStyle=g;c.fillRect(x,y,w,h); c.strokeStyle=p.type==="red"?"#ac6c5e":p.line;c.lineWidth=7;rounded(c,x+w/2-50,y+h/2-90,100,86,12);c.stroke();c.beginPath();c.arc(x+w/2-21,y+h/2-63,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(x+w/2-45,y+h/2-15);c.lineTo(x+w/2-16,y+h/2-40);c.lineTo(x+w/2+6,y+h/2-22);c.lineTo(x+w/2+25,y+h/2-49);c.lineTo(x+w/2+48,y+h/2-20);c.stroke(); text(c,small?"您的照片":"上传照片或视频",x+w/2,y+h/2+46,38,p.type==="red"?"#854d41":p.text,"600",fontSans);}
  c.restore();c.strokeStyle=p.type==="jade"?"#8e7761":p.line;c.lineWidth=2;rounded(c,x-5,y-5,w+10,h+10,22);c.stroke();
 }
 function splitLines(c,str,maxWidth,size){c.font="600 "+size+"px "+fontSans;const lines=[];for(const para of str.split(/\r?\n/)){if(!para){lines.push("");continue}let line="";for(const ch of Array.from(para)){if(line&&c.measureText(line+ch).width>maxWidth){lines.push(line);line=ch}else line+=ch;}lines.push(line)}return lines}
 function draw(canvas,style,img,mode,title,greeting,signature,small=false){const c=canvas.getContext("2d");const p=palette[style];c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);c.clearRect(0,0,W,H);backdrop(c,p);
  text(c,"2027  ·  丁未羊年",540,110,34,p.soft,"600",fontSans);
- let ts=126;do{c.font="700 "+ts+"px "+fontSerif;if(c.measureText(title).width<=850)break;ts-=4}while(ts>45);text(c,title||" ",540,210,ts,p.text,"700");c.strokeStyle=p.line;c.lineWidth=2;c.beginPath();c.moveTo(335,296);c.lineTo(500,296);c.moveTo(580,296);c.lineTo(745,296);c.stroke();diamond(c,540,296,11,p.line);diamond(c,515,296,5,p.line);diamond(c,565,296,5,p.line);
+ let ts=126;do{c.font="700 "+ts+"px "+fontSerif;if(c.measureText(title).width<=(p.style==="legacy"?850:720))break;ts-=4}while(ts>45);text(c,title||" ",540,210,ts,p.text,"700");c.strokeStyle=p.line;c.lineWidth=2;c.beginPath();c.moveTo(335,296);c.lineTo(500,296);c.moveTo(580,296);c.lineTo(745,296);c.stroke();diamond(c,540,296,11,p.line);diamond(c,515,296,5,p.line);diamond(c,565,296,5,p.line);
  photoBox(c,p,img,mode,small);
  let parts=greeting.trim().split(/\r?\n/).filter(s=>s.trim());if(parts.length>4)parts=[...parts.slice(0,3),parts.slice(3).join(" ")];greeting=parts.join("\n");let fs=50, lines=splitLines(c,greeting,850,fs);while(lines.length>4&&fs>27){fs-=2;lines=splitLines(c,greeting,850,fs)}if(lines.length>5){fs=24;lines=splitLines(c,greeting,850,fs)}const spacing=Math.min(65,fs*1.48);const mid=signature?1140:1170; lines.forEach((s,i)=>text(c,s,540,mid+(i-(lines.length-1)/2)*spacing,fs,p.text,"600",fontSans));
  if(signature)text(c,signature,540,1300,30,p.soft,"500",fontSans);
@@ -232,7 +353,27 @@ function acceptMedia(m,url,f,nextKind,seq){
  if(nextKind==="video"){clipDuration=Math.min(m.duration,VIDEO_LIMIT);m.loop=false;m.addEventListener("play",()=>{if(!exporting)previewLoop();updatePlayback()});m.addEventListener("pause",()=>{if(!exporting){paintVideo($("card"),videoBase,m);updatePlayback()}});m.addEventListener("seeked",()=>{if(!exporting){paintVideo($("card"),videoBase,m);updatePlayback()}});m.addEventListener("ended",updatePlayback);soundPreview();}
  $("photoName").textContent=f.name;$("photoMeta").classList.add("show");$("fit").classList.add("show");$("fileError").textContent="";updateMode();render()
 }
-document.querySelectorAll(".template").forEach(b=>{draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true);b.addEventListener("click",()=>{current=b.dataset.style;document.querySelectorAll(".template").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));render()})});
+let currentGroup=0;
+function updateSelected(){
+ $("selectedTemplate").textContent="已选："+palette[current].name;
+ document.querySelectorAll(".template").forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.style===current)));
+}
+function paintThumbs(){document.querySelectorAll(".template").forEach(b=>draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true));}
+function showGroup(group){
+ currentGroup=group;const tabs=$("templateTabs");
+ tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.group)===group)));
+ const grid=$("templates");grid.replaceChildren();
+ for(const item of catalog.filter(t=>t[2]===group)){
+  const b=document.createElement("button");b.type="button";b.className="template";b.dataset.style=item[0];b.setAttribute("aria-pressed",String(item[0]===current));
+  const canvas=document.createElement("canvas");canvas.width=216;canvas.height=288;canvas.setAttribute("aria-hidden","true");
+  const label=document.createElement("strong");label.textContent=item[1];b.append(canvas,label);grid.append(b);b.addEventListener("click",()=>{if(exporting)return;current=item[0];updateSelected();render()})
+ }
+ paintThumbs();updateSelected();
+}
+for(let i=0;i<groups.length;i++){
+ const b=document.createElement("button");b.type="button";b.className="template-tab";b.dataset.group=String(i);b.textContent=groups[i];b.setAttribute("aria-pressed",String(i===0));b.addEventListener("click",()=>{if(!exporting)showGroup(i)});$("templateTabs").append(b)
+}
+showGroup(0);
 $("upload").onclick=()=>$("file").click();
 $("file").onchange=()=>{
  const f=$("file").files[0];if(!f||exporting)return;
@@ -251,7 +392,7 @@ $("file").onchange=()=>{
   const i=new Image();i.onload=()=>acceptMedia(i,url,f,"photo",seq);i.onerror=()=>{URL.revokeObjectURL(url);if(seq===request){$("fileError").textContent="无法打开这张照片，请尝试 JPG 或 PNG 格式。";$("file").value=""}};i.src=url;
  }
 };
-$("remove").onclick=()=>{request++;clearMedia();$("file").value="";$("fileError").textContent="";$("photoMeta").classList.remove("show");$("fit").classList.remove("show");updateMode();render()};
+$("remove").onclick=()=>{request++;clearMedia();$("file").value="";$("fileError").textContent="";$("status").textContent="";$("photoMeta").classList.remove("show");$("fit").classList.remove("show");updateMode();render()};
 $("playVideo").onclick=async()=>{
  if(kind!=="video"||!photo||exporting)return;const v=photo;
  if(!v.paused){v.pause();updatePlayback();return}
@@ -348,7 +489,8 @@ $("closeDialog").onclick=()=>$("saveDialog").close();
 $("saveDialog").addEventListener("close",()=>$("savedVideo").pause());
 $("viewCard").onclick=()=>$("preview").scrollIntoView({behavior:"smooth",block:"start"});
 render();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.querySelectorAll(".template").forEach(b=>draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true));render()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{paintThumbs();render()});
 </script>
 </body></html>
+
 
