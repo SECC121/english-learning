@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#9b2329">
+<title>姨婆 · 春节贺卡制作器</title>
+<meta name="description" content="上传照片、选择款式、填写祝福语，制作属于自己的春节贺卡。">
+<style>
+:root{color-scheme:light;--ink:#382727;--muted:#725e58;--red:#a2242e;--deep:#751922;--paper:#fffaf4;--line:#eadbd0;--gold:#c9914a}
+*{box-sizing:border-box}
+body{margin:0;background:#faf5ed;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-size:18px;line-height:1.6}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d99045;outline-offset:3px}
+header{background:#fffaf3;border-bottom:1px solid #e5d4c3}
+.head{max-width:1180px;margin:auto;padding:17px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;color:var(--deep);font-size:19px}
+.seal{display:grid;place-items:center;width:40px;height:40px;background:var(--red);color:#ffdf9a;border:2px solid #c45a48;border-radius:9px;box-shadow:inset 0 0 0 2px #a2242e,inset 0 0 0 3px #efd092;font-family:serif;font-size:23px}
+.year{color:#936344;font-size:15px;letter-spacing:1px}
+main{max-width:1180px;margin:0 auto;padding:35px 30px 48px}
+.intro{margin-bottom:26px;display:flex;justify-content:space-between;align-items:end;gap:22px}
+h1{color:var(--deep);font-size:clamp(30px,4vw,44px);line-height:1.22;margin:0 0 9px;letter-spacing:-1px}
+.intro p{margin:0;color:#795e51;font-size:18px}
+.privacy{display:flex;gap:8px;align-items:center;color:#705a4b;font-size:15px;white-space:nowrap}
+.privacy svg{width:18px;height:18px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.88fr);gap:28px;align-items:start}
+.editor,.preview{background:#fffdf9;border:1px solid #eadbd0;border-radius:24px;box-shadow:0 7px 24px #70432f0b}
+.editor{padding:26px 26px 28px}
+.step{padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.step:last-child{padding-bottom:0;margin-bottom:0;border:0}
+h2{font-size:22px;line-height:1.35;margin:0 0 15px;display:flex;align-items:center;gap:11px;font-weight:750}
+.num{display:grid;place-items:center;flex-shrink:0;width:33px;height:33px;border-radius:50%;background:#f9e5db;color:var(--red);font-size:19px}
+.upload{background:#fff6ef;border:2px dashed #d4a28e;border-radius:16px;min-height:104px;display:flex;align-items:center;justify-content:center;gap:15px;cursor:pointer;text-align:left;padding:14px 20px;color:var(--deep);width:100%}
+.upload:hover{background:#feeee3}
+.u-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:13px;background:#f4d9cb;flex-shrink:0}
+.u-icon svg{width:26px;height:26px}
+.upload strong{display:block;font-size:20px}
+.upload small{color:#806259;font-size:15px;display:block;line-height:1.5}
+#file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.photo-meta{display:none;margin:12px 0 0;align-items:center;justify-content:space-between;gap:12px}
+.photo-meta.show{display:flex}
+.photo-meta span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--red);padding:8px 2px;font-weight:650;white-space:nowrap}
+.fit{display:none;margin-top:13px;gap:9px;flex-wrap:wrap}
+.fit.show{display:flex}
+.fit button,.preset{border:1px solid #dbc6b5;background:#fffaf5;border-radius:12px;padding:8px 12px;color:#6e473a;font-size:16px;min-height:42px}
+.fit button.on{border-color:var(--red);color:var(--red);background:#fae6df}
+.templates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.template{padding:7px 7px 10px;background:#fff;border:2px solid #e9dcd0;border-radius:14px;min-width:0;position:relative;color:#58423b;transition:background .15s,border .15s}
+.template canvas{display:block;width:100%;height:auto;border-radius:7px}
+.template strong{font-size:15px;display:block;margin-top:8px;line-height:1.4;text-align:center;overflow-wrap:anywhere}
+.template[aria-pressed=true]{border-color:var(--red);background:#fff3ed}
+.template[aria-pressed=true]:after{content:"✓";position:absolute;display:grid;place-items:center;right:12px;top:12px;background:#a2242e;color:#fff;width:25px;height:25px;border:2px solid #fff;border-radius:50%;font-weight:bold;font-size:15px}
+.field{margin-top:14px}
+label.field-label{display:block;font-weight:650;margin:0 0 7px;font-size:17px}
+input[type=text],textarea{width:100%;border:1.5px solid #dbc9b8;background:#fff;color:#382727;border-radius:12px;padding:12px 14px;min-height:51px}
+textarea{min-height:112px;resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.preset:hover{border-color:var(--red);color:var(--red)}
+.count{text-align:right;font-size:14px;color:#806b60;margin-top:2px}
+.preview{padding:24px;position:sticky;top:20px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 18px}
+.preview-head h2{margin:0;font-size:21px}
+.live{font-size:14px;color:#7b6a5a;display:flex;gap:6px;align-items:center}
+.live:before{content:"";background:#4b8657;width:8px;height:8px;border-radius:50%}
+.stage{max-width:450px;margin:auto;box-shadow:0 10px 26px #42242227;border-radius:5px;overflow:hidden}
+#card{display:block;width:100%;height:auto}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.primary,.secondary{width:100%;border:0;border-radius:13px;min-height:56px;padding:12px 20px;font-size:20px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:10px}
+.primary{background:var(--red);color:white;box-shadow:0 4px 0 #711b22}
+.primary:hover{background:#871f27}
+.secondary{border:1.5px solid #dfcbbd;background:#fffaf4;color:#8b2931;font-size:18px;box-shadow:none}
+.primary svg,.secondary svg{width:23px;height:23px}
+.hint,.status{font-size:15px;margin:11px 0 0;text-align:center;color:#806a58}
+.status{color:#a2242e;min-height:1em}
+footer{max-width:1180px;margin:auto;padding:18px 30px 28px;color:#9c7864;border-top:1px solid #ebdfd2;font-size:15px;text-align:center}
+dialog{border:0;border-radius:20px;background:#fffaf4;padding:20px;max-width:min(92vw,520px);max-height:92dvh;overflow:auto;color:var(--ink);box-shadow:0 10px 60px #0004}
+dialog::backdrop{background:#24150ab0}dialog h2{margin-bottom:5px}dialog p{margin:8px 0 12px;font-size:16px}dialog img{display:block;width:100%;max-height:60vh;object-fit:contain;background:#eee;border-radius:6px;margin:12px 0}
+.mobile-preview{display:none}.dialog-actions{display:flex;gap:10px;flex-wrap:wrap}.dialog-actions button,.dialog-actions a{flex:1;border-radius:12px;min-height:49px;text-align:center;padding:10px 14px;text-decoration:none;font-weight:700;font-size:17px}.dialog-actions a{background:var(--red);color:white}.dialog-actions button{background:#fff;border:1px solid #ddd;color:var(--ink)}
+@media(max-width:800px){main{padding:24px 16px 32px}.head{padding:13px 16px}.brand{font-size:16px;gap:8px}.seal{width:35px;height:35px}.year{font-size:13px}.intro{display:block;margin-bottom:20px}.intro p{font-size:16px}.privacy{margin-top:10px;white-space:normal}.workspace{display:flex;flex-direction:column;gap:18px}.editor,.preview{width:100%;padding:18px;border-radius:18px}.preview{position:static}.step{padding-bottom:21px;margin-bottom:21px}.templates{gap:8px}.template{padding:5px 5px 8px}.template strong{font-size:14px}.stage{max-width:420px}.preview-head{margin-bottom:12px}.mobile-preview{display:flex;margin-top:20px}}
+@media(max-width:360px){.year{display:none}.template strong{font-size:13px}.editor,.preview{padding:13px}.brand{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="seal">福</span>姨婆 · 春节贺卡制作器</div><span class="year">2027 · 丁未羊年</span></div></header>
+<main>
+<div class="intro"><div><h1>把新春祝福，送给牵挂的人</h1><p>选一张照片，写一句心意，做成自己的春节贺卡。</p></div><div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>照片仅在本机处理</div></div>
+<div class="workspace">
+<section class="editor" aria-label="制作贺卡">
+<div class="step">
+<h2><span class="num">1</span>上传自己的照片</h2>
+<input type="file" id="file" accept="image/*">
+<button class="upload" id="upload" type="button"><span class="u-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 6"/></svg></span><span><strong id="uploadLabel">点击选择照片</strong><small>个人照、夫妻合影、全家福均可</small></span></button>
+<div class="photo-meta" id="photoMeta"><span id="photoName"></span><button class="linkbtn" id="remove" type="button">移除照片</button></div>
+<div class="fit" id="fit"><button class="on" data-fit="contain" aria-pressed="true">完整显示</button><button data-fit="cover" aria-pressed="false">填满相框</button></div>
+<div id="fileError" role="status" style="color:#a2242e;font-size:15px"></div>
+</div>
+<div class="step">
+<h2><span class="num">2</span>挑选贺卡款式</h2>
+<div class="templates" id="templates">
+<button class="template" aria-pressed="true" data-style="red"><canvas width="216" height="288" aria-hidden="true"></canvas><strong>喜庆中国红</strong></button>
+<button class="template" aria-pressed="false" data-style="gold"><canvas width="216" height="288" aria-hidden="true"></canvas><strong>典雅富贵金</strong></button>
+<button class="template" aria-pressed="false" data-style="jade"><canvas width="216" height="288" aria-hidden="true"></canvas><strong>清新中国风</strong></button>
+</div></div>
+<div class="step">
+<h2><span class="num">3</span>写上您的祝福</h2>
+<div class="field"><label class="field-label" for="headline">贺卡标题</label><input id="headline" type="text" maxlength="12" value="羊年吉祥"></div>
+<div class="field"><label class="field-label" for="greeting">祝福语</label><textarea id="greeting" maxlength="72">祝您新春快乐、身体健康！\n阖家幸福，万事如意！</textarea><div id="count" class="count">0 / 72</div></div>
+<div class="presets" aria-label="祝福语范例">
+<button class="preset" data-text="祝您新春快乐、身体健康！\n阖家幸福，万事如意！">万事如意</button>
+<button class="preset" data-text="新的一年，愿我们平安喜乐，\n健康相伴，幸福常在！">健康平安</button>
+<button class="preset" data-text="羊年大吉！\n愿您福满家门，岁岁欢喜！">羊年大吉</button>
+</div>
+<div class="field"><label class="field-label" for="signature">落款（可不填）</label><input id="signature" type="text" maxlength="20" placeholder="例如：小陈一家 敬贺"></div>
+<button class="secondary mobile-preview" id="viewCard" type="button">查看我的贺卡</button>
+</div>
+</section>
+<section class="preview" id="preview" aria-label="贺卡预览">
+<div class="preview-head"><h2>我的贺卡</h2><span class="live">实时预览</span></div>
+<div class="stage"><canvas id="card" width="1080" height="1440" role="img" aria-label="春节贺卡的实时预览"></canvas></div>
+<div class="actions"><button class="primary" id="save"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>保存高清贺卡</button><button class="secondary" id="share"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M12 16V3m-4 4 4-4 4 4"/><path d="M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg>分享贺卡</button></div>
+<p class="hint">保存成图片，即可发送给亲友。无需AI会员。</p>
+<div id="status" class="status" role="status"></div>
+</section>
+</div>
+</main>
+<footer>姨婆点滴分享 · 愿大家新春快乐，平安喜乐！</footer>
+<dialog id="saveDialog"><h2>贺卡制作完成！</h2><p>点击下载图片；手机也可以长按下面的贺卡，选择存储图片。</p><img id="savedImage" alt="您制作的春节贺卡"><div class="dialog-actions"><a id="download" download="我的2027春节贺卡.png">下载图片</a><button id="closeDialog">返回</button></div></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const W=1080,H=1440;
+const palette={
+ red:{top:"#9e1824",bottom:"#5f101a",gold:"#f8d797",line:"#e3a957",text:"#fff1c6",soft:"#f4c887",photo:"#6d1820",pattern:"#edb66c",type:"red"},
+ gold:{top:"#fff2cc",bottom:"#d3a55c",gold:"#99602a",line:"#a36937",text:"#692e20",soft:"#815035",photo:"#d2b176",pattern:"#8b5424",type:"gold"},
+ jade:{top:"#f7f4e7",bottom:"#d9e4d4",gold:"#7a4b36",line:"#64806a",text:"#284b3e",soft:"#5a6c53",photo:"#9eb39f",pattern:"#52735b",type:"jade"}
+};
+let current="red",photo=null,fit="contain",photoUrl=null,request=0,savedURL=null;
+const fontSerif='"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif';
+const fontSans='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+function rounded(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function text(c,txt,x,y,size,color,weight="600",font=fontSerif){c.font=weight+" "+size+"px "+font;c.fillStyle=color;c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y)}
+function poly(c,pts,fill){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill()}
+function diamond(c,x,y,r,color){poly(c,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]], color)}
+function cloud(c,x,y,s,color){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=color;c.lineWidth=2.3;c.lineCap="round";c.beginPath();c.moveTo(-99,10);c.lineTo(-56,10);c.bezierCurveTo(-75,-22,-20,-35,2,-9);c.bezierCurveTo(5,-51,68,-41,64,-6);c.bezierCurveTo(104,-12,102,20,72,20);c.lineTo(-34,20);c.stroke();c.beginPath();c.moveTo(-78,31);c.lineTo(39,31);c.stroke();c.restore();}
+function flower(c,x,y,r,color,center){c.save();c.translate(x,y);for(let i=0;i<5;i++){c.rotate(Math.PI*2/5);c.beginPath();c.ellipse(0,-r*.55,r*.43,r*.63,0,0,Math.PI*2);c.fillStyle=color;c.fill();}c.beginPath();c.arc(0,0,r*.22,0,Math.PI*2);c.fillStyle=center;c.fill();c.restore()}
+function lantern(c,x,y,s,p){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=p.line;c.lineWidth=3;c.beginPath();c.moveTo(0,-220);c.lineTo(0,-60);c.stroke();let g=c.createLinearGradient(-65,0,65,0);g.addColorStop(0,"#8c1620");g.addColorStop(.5,"#df3c34");g.addColorStop(1,"#87151d");c.fillStyle=g;c.beginPath();c.ellipse(0,0,64,57,0,0,Math.PI*2);c.fill();c.strokeStyle="#eaaa54";c.lineWidth=3;c.stroke();for(let n of [24,44]){c.beginPath();c.ellipse(0,0,n,57,0,0,Math.PI*2);c.stroke();}c.fillStyle="#eac06b";c.fillRect(-31,-60,62,8);c.fillRect(-31,52,62,8);c.strokeStyle="#eac06b";c.beginPath();c.moveTo(0,60);c.lineTo(0,100);c.stroke();for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(0,86);c.lineTo(k*5,112);c.stroke();}c.restore()}
+function branch(c,x,y,flip,p){c.save();c.translate(x,y);c.scale(flip,1);c.strokeStyle=p.type==="jade"?"#7b5039":"#8e5531";c.lineWidth=7;c.lineCap="round";c.beginPath();c.moveTo(0,0);c.bezierCurveTo(63,68,98,77,194,102);c.stroke();c.lineWidth=4;for(const [a,b,d,e] of [[40,35,71,-10],[95,68,158,30],[130,85,126,143],[65,50,42,94]]){c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()}for(const [a,b,r] of [[71,-10,22],[158,30,25],[126,143,19],[42,94,17],[194,102,18],[107,73,12]]) flower(c,a,b,r,p.type==="jade"?"#bd5354":"#b36c46","#eecb83");c.restore()}
+function border(c,p){c.strokeStyle=p.line;c.lineWidth=4;rounded(c,35,35,1010,1370,30);c.stroke();c.globalAlpha=.75;c.lineWidth=1.5;rounded(c,49,49,982,1342,25);c.stroke();c.globalAlpha=1;for(const [x,y,sx,sy] of [[62,62,1,1],[1018,62,-1,1],[62,1378,1,-1],[1018,1378,-1,-1]]){c.save();c.translate(x,y);c.scale(sx,sy);c.strokeStyle=p.line;c.lineWidth=4;c.beginPath();c.moveTo(0,78);c.lineTo(0,0);c.lineTo(78,0);c.moveTo(14,65);c.lineTo(14,14);c.lineTo(65,14);c.stroke();diamond(c,36,36,10,p.line);c.restore()}}
+function backdrop(c,p){let g=c.createLinearGradient(0,0,850,1440);g.addColorStop(0,p.top);g.addColorStop(.48,p.top);g.addColorStop(1,p.bottom);c.fillStyle=g;c.fillRect(0,0,W,H);c.save();c.globalAlpha=.10;c.strokeStyle=p.pattern;c.lineWidth=2;for(let y=40;y<1440;y+=52)for(let x=-50;x<1120;x+=80){c.beginPath();c.arc(x+(Math.round(y/52)%2)*40,y,36,Math.PI,Math.PI*2);c.arc(x+40+(Math.round(y/52)%2)*40,y,36,Math.PI,Math.PI*2);c.stroke()}c.restore();border(c,p);c.save();c.globalAlpha=.44;cloud(c,145,240,.67,p.pattern);cloud(c,935,240,.67,p.pattern);cloud(c,125,1190,.75,p.pattern);cloud(c,962,1190,.66,p.pattern);c.restore();
+ if(p.type==="red"){lantern(c,135,140,.78,p);lantern(c,946,142,.78,p);lantern(c,229,89,.46,p);lantern(c,851,89,.46,p)}
+ else if(p.type==="gold"){c.save();c.globalAlpha=.8;branch(c,61,65,1,p);branch(c,1019,65,-1,p);c.restore();for(let i=0;i<8;i++){diamond(c,105+i*16,270+(i%3)*12,3+i%2,p.line);diamond(c,975-i*16,270+(i%3)*12,3+i%2,p.line)}}
+ else {branch(c,63,62,1,p);branch(c,1017,62,-1,p)}
+}
+function photoBox(c,p,image,mode,small){const x=94,y=360,w=892,h=641; c.save();c.shadowColor="#250e1c55";c.shadowBlur=26;c.shadowOffsetY=8;rounded(c,x-9,y-9,w+18,h+18,25);c.fillStyle=p.gold;c.fill();c.restore();c.fillStyle=p.photo;rounded(c,x,y,w,h,17);c.fill();c.save();rounded(c,x,y,w,h,17);c.clip();
+ if(image){const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height; if(mode==="cover"){const scale=Math.max(w/iw,h/ih);c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale)}else{const scale=Math.max(w/iw,h/ih);c.save();c.filter="blur(28px)";c.globalAlpha=.45;c.drawImage(image,x+(w-iw*scale)/2,y+(h-ih*scale)/2,iw*scale,ih*scale);c.restore();const z=Math.min(w/iw,h/ih);c.drawImage(image,x+(w-iw*z)/2,y+(h-ih*z)/2,iw*z,ih*z)}}
+ else {let g=c.createLinearGradient(x,y,x+w,y+h);const clr=p.type==="red"?["#f2d3bd","#d6a787"]:p.type==="gold"?["#f4e2bd","#d4ba8a"]:["#e1e9d9","#b5cbb6"];g.addColorStop(0,clr[0]);g.addColorStop(1,clr[1]);c.fillStyle=g;c.fillRect(x,y,w,h); c.strokeStyle=p.type==="red"?"#ac6c5e":p.line;c.lineWidth=7;rounded(c,x+w/2-50,y+h/2-90,100,86,12);c.stroke();c.beginPath();c.arc(x+w/2-21,y+h/2-63,9,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(x+w/2-45,y+h/2-15);c.lineTo(x+w/2-16,y+h/2-40);c.lineTo(x+w/2+6,y+h/2-22);c.lineTo(x+w/2+25,y+h/2-49);c.lineTo(x+w/2+48,y+h/2-20);c.stroke(); text(c,small?"您的照片":"上传您的照片",x+w/2,y+h/2+46,38,p.type==="red"?"#854d41":p.text,"600",fontSans);}
+ c.restore();c.strokeStyle=p.type==="jade"?"#8e7761":p.line;c.lineWidth=2;rounded(c,x-5,y-5,w+10,h+10,22);c.stroke();
+}
+function splitLines(c,str,maxWidth,size){c.font="600 "+size+"px "+fontSans;const lines=[];for(const para of str.split(/\r?\n/)){if(!para){lines.push("");continue}let line="";for(const ch of Array.from(para)){if(line&&c.measureText(line+ch).width>maxWidth){lines.push(line);line=ch}else line+=ch;}lines.push(line)}return lines}
+function draw(canvas,style,img,mode,title,greeting,signature,small=false){const c=canvas.getContext("2d");const p=palette[style];c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);c.clearRect(0,0,W,H);backdrop(c,p);
+ text(c,"2027  ·  丁未羊年",540,110,34,p.soft,"600",fontSans);
+ let ts=126;do{c.font="700 "+ts+"px "+fontSerif;if(c.measureText(title).width<=850)break;ts-=4}while(ts>45);text(c,title||" ",540,210,ts,p.text,"700");c.strokeStyle=p.line;c.lineWidth=2;c.beginPath();c.moveTo(335,296);c.lineTo(500,296);c.moveTo(580,296);c.lineTo(745,296);c.stroke();diamond(c,540,296,11,p.line);diamond(c,515,296,5,p.line);diamond(c,565,296,5,p.line);
+ photoBox(c,p,img,mode,small);
+ let parts=greeting.trim().split(/\r?\n/).filter(s=>s.trim());if(parts.length>4)parts=[...parts.slice(0,3),parts.slice(3).join(" ")];greeting=parts.join("\n");let fs=50, lines=splitLines(c,greeting,850,fs);while(lines.length>4&&fs>27){fs-=2;lines=splitLines(c,greeting,850,fs)}if(lines.length>5){fs=24;lines=splitLines(c,greeting,850,fs)}const spacing=Math.min(65,fs*1.48);const mid=signature?1140:1170; lines.forEach((s,i)=>text(c,s,540,mid+(i-(lines.length-1)/2)*spacing,fs,p.text,"600",fontSans));
+ if(signature)text(c,signature,540,1300,30,p.soft,"500",fontSans);
+ c.strokeStyle=p.line;c.lineWidth=2;c.beginPath();c.moveTo(320,1349);c.lineTo(478,1349);c.moveTo(602,1349);c.lineTo(760,1349);c.stroke();text(c,"福",540,1349,41,p.gold,"600");
+}
+function render(){const greeting=$("greeting").value;$("count").textContent=greeting.length+" / 72";draw($("card"),current,photo,fit,$("headline").value,greeting,$("signature").value)}
+document.querySelectorAll(".template").forEach(b=>{draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true);b.addEventListener("click",()=>{current=b.dataset.style;document.querySelectorAll(".template").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));render()})});
+$("upload").onclick=()=>$("file").click();
+$("file").onchange=()=>{const f=$("file").files[0];if(!f)return;const seq=++request;$("fileError").textContent="";$("status").textContent="";if(f.size>60*1024*1024){$("fileError").textContent="照片太大，请选择60MB以内的照片。";$("file").value="";return} const url=URL.createObjectURL(f);const i=new Image();i.onload=()=>{if(seq!==request){URL.revokeObjectURL(url);return}if(photoUrl)URL.revokeObjectURL(photoUrl);photo=i;photoUrl=url;$("photoName").textContent=f.name;$("photoMeta").classList.add("show");$("fit").classList.add("show");$("uploadLabel").textContent="更换照片";render()};i.onerror=()=>{URL.revokeObjectURL(url);if(seq===request){$("fileError").textContent="无法打开这张照片，请尝试 JPG 或 PNG 格式。";$("file").value=""}};i.src=url;};
+$("remove").onclick=()=>{request++;if(photoUrl)URL.revokeObjectURL(photoUrl);photo=photoUrl=null;$("file").value="";$("fileError").textContent="";$("photoMeta").classList.remove("show");$("fit").classList.remove("show");$("uploadLabel").textContent="点击选择照片";render()};
+document.querySelectorAll("[data-fit]").forEach(b=>b.onclick=()=>{fit=b.dataset.fit;document.querySelectorAll("[data-fit]").forEach(t=>{t.classList.toggle("on",t===b);t.setAttribute("aria-pressed",String(t===b))});render()});
+for(const id of ["headline","greeting","signature"])$(id).addEventListener("input",render);
+document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{$("greeting").value=b.dataset.text;render()});
+function blob(){return new Promise((res,rej)=>{$("card").toBlob(b=>b?res(b):rej(new Error("image")),"image/png")})}
+function requirement(){if(photo)return true;$("status").textContent="请先上传一张照片。";$("upload").scrollIntoView({behavior:"smooth",block:"center"});$("upload").focus({preventScroll:true});return false}
+async function showSave(b){if(savedURL)URL.revokeObjectURL(savedURL);savedURL=URL.createObjectURL(b||await blob());$("savedImage").src=savedURL;$("download").href=savedURL;if(!$("saveDialog").open)$("saveDialog").showModal()}
+$("save").onclick=async()=>{if(!requirement())return;try{await showSave()}catch(e){$("status").textContent="保存失败，请再试一次。"}};
+$("share").onclick=async()=>{if(!requirement())return;try{const b=await blob();const f=new File([b],"我的2027春节贺卡.png",{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"新春快乐！"});}else{await showSave(b);$("status").textContent="请先保存图片，再发送给亲友。"}}catch(e){if(e.name!=="AbortError"){try{await showSave();}catch(_){$("status").textContent="分享失败，请尝试保存图片。"}}}};
+$("closeDialog").onclick=()=>$("saveDialog").close();
+$("viewCard").onclick=()=>$("preview").scrollIntoView({behavior:"smooth",block:"start"});
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{document.querySelectorAll(".template").forEach(b=>draw(b.querySelector("canvas"),b.dataset.style,null,"contain","羊年吉祥","新春快乐 · 万事如意","",true));render()});
+</script>
+</body></html>
